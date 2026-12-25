@@ -65,20 +65,20 @@ routemates/
 
 The two folders are separate, but they run as one website. Flask serves the files in `frontend/`, so one free host is enough.
 
-### How this relates to the earlier starter
+### Where the later files come from
 
-The earlier `routemates-starter.zip` keeps everything in one folder. This structure replaces it. Leave the zip aside for now; its files can move in when their phase begins:
+`docs/starter/backend/` holds empty outlines for the data structures, algorithms, matching variants and student storage, and the test for the course rules. Do not copy them now. Phase 6 tells you when.
 
-| In the starter | New place | Phase |
+| Files | Go into | Phase |
 | --- | --- | --- |
-| templates/, static/ | frontend/ | 4 |
-| data/, scripts/ | backend/ | 5 |
-| core/, algorithms/, matching/, storage/, app.py | backend/ | 6 |
-| tests/ | backend/ | 6 |
-| benchmark/ | backend/ | 7 |
-| docs/ | docs/ in the main folder | When you have diagrams or screenshots |
+| Pages, styling, JavaScript | frontend/ | 4 |
+| Map export script and CSV files | backend/scripts/, backend/data/ | 5 |
+| The outlines from docs/starter/backend/ | backend/ | 6 |
+| app.py, config.py, services/, routes/ | backend/ | 6 |
+| Benchmark script | backend/benchmark/ | 7 |
+| Diagrams, screenshots, test results | docs/ | When you have them |
 
-`app.py` and its test will need a small change so that Flask finds the pages in `frontend/`.
+An older `routemates-starter.zip` used a different folder layout. Do not use it.
 
 ## 3. Write the Three README Files
 
@@ -98,8 +98,9 @@ contact anyone.
 
 ## Status
 
-Planning and documentation stage. This repository holds the phase documents only.
-There is no application code, no website and no test or benchmark result yet.
+Planning and documentation stage. This repository holds the phase documents.
+There is no working application code, no website and no test or benchmark result
+yet. The files in docs/starter/ are empty outlines that raise NotImplementedError.
 Everything below describes the plan. Update this section after each phase.
 
 ## Project
@@ -127,6 +128,7 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 ## Folders
 
 - docs/phases/ : the plan and instructions for each phase
+- docs/starter/ : empty outlines of the DSA files, to be written by the students in Phase 6
 - frontend/ : pages, styling, JavaScript and the map (added in Phase 2)
 - backend/ : data structures, algorithms, matching, database, Flask (added in Phase 2)
 
@@ -276,6 +278,8 @@ __pycache__/
 .pytest_cache/
 *.db
 *.db-journal
+*.csv.new
+*.csv.old
 .env
 cache/
 .vscode/

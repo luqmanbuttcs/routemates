@@ -58,7 +58,17 @@ backend/
 └── tests/
 ```
 
-The earlier `routemates-starter.zip` already has empty functions with names and short descriptions for `core/`, `algorithms/`, `matching/` and `storage/`. Copy those folders into `backend/`, with `tests/test_course_rules.py` and `pytest.ini`, and fill them in. The functions contain no solutions. You will need to add the optional radius, pruning and early stop to the Dijkstra function yourself.
+The starter files are in this repository, in `docs/starter/backend/`. They are empty outlines: each function has a name and a short description, and raises `NotImplementedError` until you write it. They contain no solutions.
+
+Copy them into `backend/` once, before you write any code. From the main `routemates` folder, run:
+
+```
+xcopy docs\starter\backend backend /E /I
+```
+
+This adds `core/`, `algorithms/`, `matching/`, `storage/`, `tests/test_course_rules.py` and `pytest.ini`. From then on, work only in `backend/`. If xcopy asks to overwrite a file, answer No, because your version is newer.
+
+The outlines are a suggestion. You may change a name or a parameter, as long as you change it everywhere. You will need to add the optional radius, pruning and early stop to the Dijkstra function yourself. `services/`, `routes/`, `app.py` and `config.py` are not in the starter, because AI may help you build them.
 
 ### Rules for core/, algorithms/ and matching/
 
@@ -68,7 +78,7 @@ The earlier `routemates-starter.zip` already has empty functions with names and 
 - No Flask, SQLite or file reading in these folders.
 - Every function has a short comment with its time complexity.
 
-`test_course_rules.py` fails if most of these banned shortcuts appear. It does not check for `hash()`, so watch that one yourself.
+`test_course_rules.py` fails if one of these banned shortcuts appears, including `hash()`. It can’t recognise every possible trick, so the rules still depend on you.
 
 Tests are different. Files in `tests/` may use dicts, `sorted()` and a graph library, because an independent check must not depend on your own code.
 
@@ -152,7 +162,7 @@ Objective: Keep student records safe and connect the structures to real actions.
 
 | Module | Required functionality |
 | --- | --- |
-| 1. Map loader | Read nodes.csv, edges.csv, areas.csv and map_info.csv. Give each junction a number from 0, using your hash table to look up its id. Use `uet_id` as UET everywhere. Build the graph and the reversed graph. Stop with a clear message if a road names an unknown junction or has a negative length |
+| 1. Map loader | Read nodes.csv, edges.csv, areas.csv and map_info.csv. Give each junction a number from 0, using your hash table to look up its id. Use `uet_id` as UET everywhere. Build the graph and the reversed graph. Stop with a clear message if a road names an unknown junction or has a negative length, or if the number of junctions, the number of roads or their total length differs from map_info.csv |
 | 2. Student storage | Save, update, delete and load students in SQLite, with the registration number as the unique key |
 | 3. Student service | Load all students into your hash table at the start. Searches use the hash table, not SQL |
 | 4. Undo service | Push the opposite of each change to the stack. Undo works for add, edit and delete, and for R and L |

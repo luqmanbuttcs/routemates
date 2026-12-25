@@ -9,8 +9,9 @@ contact anyone.
 
 ## Status
 
-Planning and documentation stage. This repository holds the phase documents only.
-There is no application code, no website and no test or benchmark result yet.
+Planning and documentation stage. This repository holds the phase documents.
+There is no working application code, no website and no test or benchmark result
+yet. The files in docs/starter/ are empty outlines that raise NotImplementedError.
 Everything below describes the plan. Update this section after each phase.
 
 ## Project
@@ -38,6 +39,7 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 ## Folders
 
 - docs/phases/ : the plan and instructions for each phase
+- docs/starter/ : empty outlines of the DSA files, to be written by the students in Phase 6
 - frontend/ : pages, styling, JavaScript and the map (added in Phase 2)
 - backend/ : data structures, algorithms, matching, database, Flask (added in Phase 2)
 
