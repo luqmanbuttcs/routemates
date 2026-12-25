@@ -82,27 +82,34 @@ The earlier `routemates-starter.zip` keeps everything in one folder. This struct
 
 ## 3. Write the Three README Files
 
-Copy each block into its file. The AI tool reads these files to understand the project, so keep them up to date.
+The main README.md already exists in the repository with the text below. Create the other two and copy each block into its file. The AI tool reads these files to understand the project, so keep them up to date.
 
 ### README.md (main folder)
 
 ```text
 # RouteMates
 
-RouteMates is a website that helps UET Lahore students find carpool partners
-whose road route to campus fits their own. It ranks passengers by detour: the
+RouteMates is a planned website that will help UET Lahore students find carpool partners
+whose road route to campus fits their own. It will rank passengers by detour: the
 extra road distance a driver covers to pick someone up.
 
-It suggests candidates only. It does not check travel times, book seats or
+It will suggest candidates only. It will not check travel times, book seats or
 contact anyone.
 
-Status: planning documents only. Update this line after each phase.
+## Status
+
+Planning and documentation stage. This repository holds the phase documents only.
+There is no application code, no website and no test or benchmark result yet.
+Everything below describes the plan. Update this section after each phase.
+
+## Project
 
 DSA final lab project (CSC-200L), UET Lahore
+
 - Muhammad Luqman Butt (2025-CS-350)
 - Fareena Zafar (2025-CS-343)
 
-## How it works
+## How it will work
 
 1. The roads around UET are loaded as a weighted graph.
 2. Reverse Dijkstra runs once from UET and gives every junction's distance to campus.
@@ -110,17 +117,20 @@ DSA final lab project (CSC-200L), UET Lahore
 4. The request joins a queue, and the matching engine finds passengers within R and L.
 5. Merge sort ranks them by detour, and the website shows the list and the route on a map.
 
-detour(d, p) = dist(d, p) + dist(p, UET) - dist(d, UET)
+The main formula:
+
+    detour(d, p) = dist(d, p) + dist(p, UET) - dist(d, UET)
 
 A passenger p matches driver d when dist(d, p) <= R and detour(d, p) <= L.
 Ranking: smallest detour, then smallest pickup distance, then registration number.
 
 ## Folders
 
-- frontend/ : pages, styling, JavaScript and the map (see frontend/README.md)
-- backend/  : data structures, algorithms, matching, database, Flask (see backend/README.md)
+- docs/phases/ : the plan and instructions for each phase
+- frontend/ : pages, styling, JavaScript and the map (added in Phase 2)
+- backend/ : data structures, algorithms, matching, database, Flask (added in Phase 2)
 
-## Tools
+## Planned tools
 
 - Backend: Python 3.12, Flask, SQLite
 - Frontend: HTML, CSS, JavaScript, Leaflet with OpenStreetMap
@@ -128,14 +138,14 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 
 ## Phases
 
-1. Research and product understanding
-2. Folder structure and installations
-3. UI/UX design
-4. Frontend
-5. External platforms
-6. Backend
-7. Testing and fixing
-8. Deployment
+1. [Research and product understanding](docs/phases/RouteMates%20Phase%201%20Research%20and%20Product%20Understanding.md)
+2. [Folder structure and installations](docs/phases/RouteMates%20Phase%202%20Folder%20Structure%20and%20Installations.md)
+3. [UI/UX design](docs/phases/RouteMates%20Phase%203%20UI%20UX%20Design.md)
+4. [Frontend](docs/phases/RouteMates%20Phase%204%20Frontend.md)
+5. [External platforms](docs/phases/RouteMates%20Phase%205%20External%20Platforms.md)
+6. [Backend](docs/phases/RouteMates%20Phase%206%20Backend.md)
+7. [Testing and fixing](docs/phases/RouteMates%20Phase%207%20Testing%20and%20Fixing.md)
+8. [Deployment](docs/phases/RouteMates%20Phase%208%20Deployment.md)
 
 ## Rules for everyone, including AI tools
 
@@ -146,7 +156,7 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 - Work only on the current phase.
 - Never commit passwords, keys or real students' data.
 
-## Known limits
+## Known limits of the design
 
 - There is no login, so every visitor can read and change all records.
   Use made-up students only. Real use would first need login, permissions and
@@ -326,7 +336,7 @@ git commit -m "Set up folder structure and README files"
 git push
 ```
 
-`git status` should list exactly five new files, if the phase documents are already pushed. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
+`git status` should list exactly four new files, if the phase documents and the main README are already pushed. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
 
 4. Refresh the repository page. You should see `docs`, `frontend`, `backend`, `README.md` and `.gitignore`. Open both folders and check that their README files show the content.
 5. In the repository, open Settings > Collaborators and invite Fareena.

@@ -136,7 +136,7 @@ Check the real database, not only the message on the screen. Python can read the
 | B3 Delete, then undo | The row disappears, then returns with the same values |  |  |
 | B4 Same registration number twice | Only one row |  |  |
 | B5 Restart the server | All students are still there; the queue and undo history are empty |  |  |
-| B6 Road distances | Two routes have about the same length on openstreetmap.org directions |  |  |
+| B6 Road distances | Five routes from different areas to UET, one of them using a one-way road, have about the same length on openstreetmap.org directions and use roads that a car can really drive |  |  |
 
 For B6, small differences are normal, because the map was exported on one day and leaves out service lanes. If you exported with `--roads main`, expect larger differences.
 

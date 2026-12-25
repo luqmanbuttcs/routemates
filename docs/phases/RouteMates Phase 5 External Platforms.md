@@ -88,20 +88,66 @@ from pathlib import Path
 
 import networkx as nx
 import osmnx as ox
+import requests
 
 UET = (31.5799, 74.3561)   # latitude, longitude
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 MAIN = "motorway|trunk|primary|secondary|tertiary|unclassified"
-KINDS = {"all": MAIN + "|residential|living_street", "main": MAIN}
+ALL = MAIN + "|residential|living_street"
+KINDS = {"main": MAIN, "all": ALL, "service": ALL + "|service"}
+
+CAR_TAGS = ["motorcar", "motor_vehicle", "vehicle", "access"]   # most specific first
+MAX_UET_OFFSET_M = 1000
 
 
 def road_filter(roads):
-    """Public roads a car may use. Footpaths, bus lanes and service lanes are not in the list."""
+    """The road types to download. Footpaths, tracks and bus-only roads are not in the list."""
     return (
         f'["highway"~"^({KINDS[roads]})(_link)?$"]["area"!~"yes"]'
-        '["access"!~"private"]["motor_vehicle"!~"no"]["motorcar"!~"no"]'
+        '["service"!~"parking|driveway|drive-through|emergency_access|private"]'
     )
+
+
+def open_to_cars(road):
+    """In OpenStreetMap the most specific tag wins: motorcar=yes beats access=private."""
+    for tag in CAR_TAGS:
+        if tag in road:
+            return road[tag] not in ("no", "private")
+    return True
+
+
+def download(roads, distance):
+    """Get the roads, remove the ones closed to cars, then join road pieces between junctions."""
+    ox.settings.useful_tags_way = list(set(ox.settings.useful_tags_way) | set(CAR_TAGS))
+    try:
+        graph = ox.graph_from_point(
+            UET, dist=distance, custom_filter=road_filter(roads), simplify=False, retain_all=True)
+    except requests.exceptions.RequestException as error:
+        raise SystemExit(f"Could not reach the OpenStreetMap server. Try again later. ({error})")
+    except ValueError as error:   # OSMnx raises this when the answer holds no roads
+        raise SystemExit(f"OpenStreetMap returned no usable roads. Check UET and --distance. ({error})")
+
+    closed = [(a, b, k) for a, b, k, d in graph.edges(keys=True, data=True) if not open_to_cars(d)]
+    graph.remove_edges_from(closed)
+    graph.remove_nodes_from(list(nx.isolates(graph)))
+    if graph.number_of_edges() == 0:
+        raise SystemExit("No road in this area is open to cars. No file was changed.")
+    return ox.simplify_graph(graph), len(closed)
+
+
+def find_uet(graph):
+    """The junction nearest to UET that at least half of the map can drive to."""
+    away = {n: ox.distance.great_circle(*UET, d["y"], d["x"]) for n, d in graph.nodes(data=True)}
+    skipped = 0
+    for node in sorted(away, key=lambda n: (away[n], n)):
+        if away[node] > MAX_UET_OFFSET_M:
+            break
+        can_reach = len(nx.ancestors(graph, node)) + 1
+        if can_reach * 2 >= len(graph):
+            return node, away[node], skipped, len(graph) - can_reach
+        skipped += 1
+    raise SystemExit(f"No usable junction within {MAX_UET_OFFSET_M} m of UET. No file was changed.")
 
 
 def text(value):
@@ -129,35 +175,32 @@ def write(name, header, rows):
         out.writerows(rows)
 
 
-def save(graph, roads, distance):
+def save(graph, closed, roads, distance):
     pieces = sorted(nx.weakly_connected_components(graph), key=len, reverse=True)
     graph = graph.subgraph(pieces[0])
+    uet, offset, skipped, cut_off = find_uet(graph)
 
-    # UET's junction must be one that cars can both reach and leave.
-    core = max(nx.strongly_connected_components(graph), key=len)
-    away = {n: ox.distance.great_circle(*UET, graph.nodes[n]["y"], graph.nodes[n]["x"]) for n in core}
-    uet = min(core, key=lambda n: (away[n], n))
-    cut_off = len(graph) - len(nx.ancestors(graph, uet)) - 1
-
-    write("nodes.csv", ["id", "lat", "lon"],
-          [[n, d["y"], d["x"]] for n, d in graph.nodes(data=True)])
-    write("edges.csv", ["from_id", "to_id", "length_m", "name", "kind", "points"],
-          [[a, b, math.ceil(d["length"]), text(d.get("name")), text(d.get("highway")),
-            ";".join(f"{lat} {lon}" for lat, lon in road_points(graph, a, b, d))]
-           for a, b, d in graph.edges(data=True)])
-
+    # Prepare everything first, so that an error never leaves half-written files.
+    nodes = [[n, d["y"], d["x"]] for n, d in graph.nodes(data=True)]
+    edges = [[a, b, math.ceil(d["length"]), text(d.get("name")), text(d.get("highway")),
+              ";".join(f"{lat} {lon}" for lat, lon in road_points(graph, a, b, d))]
+             for a, b, d in graph.edges(data=True)]
     info = [
         ["export_date", date.today().isoformat()],
         ["roads", roads],
         ["distance_m", distance],
         ["uet_id", uet],
-        ["uet_junction_offset_m", round(away[uet])],
-        ["junctions", len(graph)],
-        ["directed_edges", graph.number_of_edges()],
+        ["uet_junction_offset_m", round(offset)],
+        ["nearer_junctions_skipped", skipped],
+        ["junctions", len(nodes)],
+        ["directed_edges", len(edges)],
+        ["road_pieces_removed_closed_to_cars", closed],
         ["separate_pieces_found", len(pieces)],
         ["junctions_dropped_with_small_pieces", sum(len(p) for p in pieces[1:])],
         ["junctions_that_cannot_reach_uet", cut_off],
     ]
+    write("nodes.csv", ["id", "lat", "lon"], nodes)
+    write("edges.csv", ["from_id", "to_id", "length_m", "name", "kind", "points"], edges)
     write("map_info.csv", ["key", "value"], info)
     for key, value in info:
         print(f"{key}: {value}")
@@ -168,11 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--roads", choices=list(KINDS), default="all")
     parser.add_argument("--distance", type=int, default=15000, help="metres from UET to each side")
     args = parser.parse_args()
-    save(
-        ox.graph_from_point(UET, dist=args.distance, custom_filter=road_filter(args.roads), retain_all=True),
-        args.roads,
-        args.distance,
-    )
+    save(*download(args.roads, args.distance), args.roads, args.distance)
 ```
 
 4. Run it. It needs the internet and may take several minutes:
@@ -187,9 +226,19 @@ if __name__ == "__main__":
 **Which roads are included, and why**
 
 - Students live on small streets, so the script includes `residential`, `living_street` and `unclassified` roads. An earlier version of this document kept only motorway to tertiary roads. Homes would then have been attached to a main road that could be far away.
-- Footpaths, cycle paths, service lanes and tracks are left out, because they are not in the list. Roads marked private or closed to cars are removed too.
+- Footpaths, cycle paths and tracks are left out, because they are not in the list.
+- Roads closed to cars are removed after the download. OpenStreetMap has four tags for this, and the most specific one wins: `motorcar`, then `motor_vehicle`, then `vehicle`, then `access`. A road with `access=private` and `motorcar=yes` therefore stays, and a road with `motor_vehicle=private` goes.
+- Service roads are left out by default. Most of them are fuel station lanes, private yards and similar shortcuts that a route should not use. Some are real public streets, so `--roads service` adds them, still without parking lanes and driveways. Use it if a home or the UET gate can only be reached by a service road.
 - OSMnx has a ready-made `network_type="drive"`. It works in a similar way, but in version 2.2.0 it does not remove `busway` roads, so a bus-only road could be used as a car route. The list in the script avoids that.
 - One-way roads stay one-way. OSMnx only ignores one-way rules for its `walk` network.
+
+**How the UET junction is chosen**
+
+The script takes the junction nearest to UET that at least half of the map can drive **to**. Cars do not need to drive away from it, because every trip ends there. It skips a nearer junction only when most of the map can't reach it, for example the start of a one-way exit road, and prints how many it skipped. If nothing suitable lies within 1000 m, it stops with a message.
+
+**If the script stops with a message**
+
+It checks for no internet answer, no roads, only closed roads and no usable UET junction. In each case it explains the problem and leaves your old CSV files as they were.
 
 **If the map is too large**
 
@@ -306,6 +355,7 @@ Write these down for the final report:
 - Roads option and distance used:
 - Number of junctions:
 - Number of directed edges (a two-way road counts as two):
+- Road pieces removed because they are closed to cars:
 - Separate pieces found, and junctions dropped with them:
 - Junctions that can’t reach UET:
 - Distance from the UET point to the chosen UET junction:
@@ -338,7 +388,7 @@ At the end of this phase, you should have:
 This phase will be considered complete when:
 
 - [ ] The map export ran and printed at least 300 junctions.
-- [ ] The UET junction is close to the real UET. Check `uet_junction_offset_m`.
+- [ ] The UET junction is close to the real UET. Check `uet_junction_offset_m` and `nearer_junctions_skipped`, then search the junction’s latitude and longitude on openstreetmap.org and check that it is on a road that leads to a UET gate.
 - [ ] Residential roads appear in the `kind` column, or the report says why they were left out.
 - [ ] Every area in areas.csv lies inside the map.
 - [ ] The four CSV files are on GitHub.
