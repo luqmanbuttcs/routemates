@@ -12,6 +12,18 @@ The purpose of this phase is to help you think beyond coding. You should underst
 
 RouteMates is a website that helps UET students find carpool partners whose road route to campus fits their own. It ranks passengers by **detour**: the extra road distance a driver covers to pick someone up.
 
+RouteMates finds and ranks **candidates**. It does not book a ride. Keep this difference clear in the report and the demonstration:
+
+| In this project | Future work, not built |
+| --- | --- |
+| Driver and rider records | Matching by travel day and departure time |
+| Matching by road distance, with R and L | A passenger accepting or refusing a ride |
+| Ranked passengers and the pickup route on a map | Reserving a seat |
+| Request queue and undo | Messages between driver and passenger |
+| Six matching variants and their benchmark | Login, user verification, live tracking and payments |
+
+A match therefore means “this pickup fits your R and L”. It does not mean that the passenger travels at the same time or has agreed. The seats value is only used to stop a driver whose car is full.
+
 ## 1. Research Existing Products
 
 Explore the following existing carpooling platforms:

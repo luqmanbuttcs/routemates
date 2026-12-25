@@ -58,7 +58,7 @@ Website: [openstreetmap.org](https://www.openstreetmap.org/) Documentation: [OSM
 Purpose:
 
 - Provide the real junctions and roads around UET Lahore.
-- Save them as two CSV files that your own graph will load.
+- Save them as CSV files that your own graph will load.
 
 OSMnx runs **once, on your laptop**. It is never installed on the host and never finds a route, as the approved proposal says. Your own Dijkstra does that.
 
@@ -79,65 +79,148 @@ osmnx==2.2.0
 3. Create `backend/scripts/export_map.py` with this code:
 
 ```python
-"""Run once on the laptop: save the main roads around UET Lahore as CSV files."""
+"""Run once on the laptop: save the driving roads around UET Lahore as CSV files."""
+import argparse
 import csv
+import math
+from datetime import date
 from pathlib import Path
 
+import networkx as nx
 import osmnx as ox
 
 UET = (31.5799, 74.3561)   # latitude, longitude
-DISTANCE_M = 15000         # how far to look from UET, in metres
-ROADS = '["highway"~"^(motorway|trunk|primary|secondary|tertiary)(_link)?$"]'
 DATA = Path(__file__).resolve().parent.parent / "data"
 
+MAIN = "motorway|trunk|primary|secondary|tertiary|unclassified"
+KINDS = {"all": MAIN + "|residential|living_street", "main": MAIN}
 
-def save(graph):
+
+def road_filter(roads):
+    """Public roads a car may use. Footpaths, bus lanes and service lanes are not in the list."""
+    return (
+        f'["highway"~"^({KINDS[roads]})(_link)?$"]["area"!~"yes"]'
+        '["access"!~"private"]["motor_vehicle"!~"no"]["motorcar"!~"no"]'
+    )
+
+
+def text(value):
+    """OSMnx gives a list when several OpenStreetMap roads were joined into one."""
+    return " / ".join(str(v) for v in value) if isinstance(value, list) else str(value or "")
+
+
+def road_points(graph, a, b, road):
+    """The shape of the road from a to b, as (latitude, longitude) pairs."""
+    start = (graph.nodes[a]["y"], graph.nodes[a]["x"])
+    end = (graph.nodes[b]["y"], graph.nodes[b]["x"])
+    if "geometry" not in road:
+        return [start, end]
+    points = [(lat, lon) for lon, lat in road["geometry"].coords]
+    if points[0] != start or points[-1] != end:
+        raise ValueError(f"Road {a} to {b} is not drawn in its travel direction")
+    return points
+
+
+def write(name, header, rows):
     DATA.mkdir(exist_ok=True)
-    with open(DATA / "nodes.csv", "w", newline="", encoding="utf-8") as f:
+    with open(DATA / name, "w", newline="", encoding="utf-8") as f:
         out = csv.writer(f)
-        out.writerow(["id", "lat", "lon"])
-        for node, d in graph.nodes(data=True):
-            out.writerow([node, d["y"], d["x"]])
+        out.writerow(header)
+        out.writerows(rows)
 
-    with open(DATA / "edges.csv", "w", newline="", encoding="utf-8") as f:
-        out = csv.writer(f)
-        out.writerow(["from_id", "to_id", "length_m", "name", "points"])
-        for a, b, d in graph.edges(data=True):
-            name = d.get("name", "")
-            if isinstance(name, list):
-                name = " / ".join(name)
-            line = d["geometry"].coords if "geometry" in d else []
-            points = ";".join(f"{lat:.6f} {lon:.6f}" for lon, lat in line)
-            out.writerow([a, b, round(d["length"], 1), name, points])
 
-    print("Junctions:", graph.number_of_nodes())
-    print("Roads:", graph.number_of_edges())
+def save(graph, roads, distance):
+    pieces = sorted(nx.weakly_connected_components(graph), key=len, reverse=True)
+    graph = graph.subgraph(pieces[0])
+
+    # UET's junction must be one that cars can both reach and leave.
+    core = max(nx.strongly_connected_components(graph), key=len)
+    away = {n: ox.distance.great_circle(*UET, graph.nodes[n]["y"], graph.nodes[n]["x"]) for n in core}
+    uet = min(core, key=lambda n: (away[n], n))
+    cut_off = len(graph) - len(nx.ancestors(graph, uet)) - 1
+
+    write("nodes.csv", ["id", "lat", "lon"],
+          [[n, d["y"], d["x"]] for n, d in graph.nodes(data=True)])
+    write("edges.csv", ["from_id", "to_id", "length_m", "name", "kind", "points"],
+          [[a, b, math.ceil(d["length"]), text(d.get("name")), text(d.get("highway")),
+            ";".join(f"{lat} {lon}" for lat, lon in road_points(graph, a, b, d))]
+           for a, b, d in graph.edges(data=True)])
+
+    info = [
+        ["export_date", date.today().isoformat()],
+        ["roads", roads],
+        ["distance_m", distance],
+        ["uet_id", uet],
+        ["uet_junction_offset_m", round(away[uet])],
+        ["junctions", len(graph)],
+        ["directed_edges", graph.number_of_edges()],
+        ["separate_pieces_found", len(pieces)],
+        ["junctions_dropped_with_small_pieces", sum(len(p) for p in pieces[1:])],
+        ["junctions_that_cannot_reach_uet", cut_off],
+    ]
+    write("map_info.csv", ["key", "value"], info)
+    for key, value in info:
+        print(f"{key}: {value}")
 
 
 if __name__ == "__main__":
-    save(ox.graph_from_point(UET, dist=DISTANCE_M, custom_filter=ROADS))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--roads", choices=list(KINDS), default="all")
+    parser.add_argument("--distance", type=int, default=15000, help="metres from UET to each side")
+    args = parser.parse_args()
+    save(
+        ox.graph_from_point(UET, dist=args.distance, custom_filter=road_filter(args.roads), retain_all=True),
+        args.roads,
+        args.distance,
+    )
 ```
 
-4. Run it. It needs the internet and may take a few minutes:
+4. Run it. It needs the internet and may take several minutes:
 
 ```
 .venv\Scripts\python backend/scripts/export_map.py
 ```
 
-5. Read the junction count that it prints:
-   - Below 300: the proposal needs at least 300. Add `|residential` after `tertiary` in `ROADS` and run again.
-   - Above about 5,000: change `DISTANCE_M` to 10000 and run again, so that brute force does not become too slow. This upper number is a suggestion, not a course rule.
-6. Open both CSV files and check that they have rows. Commit them.
+5. Read the numbers that it prints and copy them into section 4. The proposal needs at least 300 junctions.
+6. Open the three CSV files and check that they have rows. Commit them.
+
+**Which roads are included, and why**
+
+- Students live on small streets, so the script includes `residential`, `living_street` and `unclassified` roads. An earlier version of this document kept only motorway to tertiary roads. Homes would then have been attached to a main road that could be far away.
+- Footpaths, cycle paths, service lanes and tracks are left out, because they are not in the list. Roads marked private or closed to cars are removed too.
+- OSMnx has a ready-made `network_type="drive"`. It works in a similar way, but in version 2.2.0 it does not remove `busway` roads, so a bus-only road could be used as a car route. The list in the script avoids that.
+- One-way roads stay one-way. OSMnx only ignores one-way rules for its `walk` network.
+
+**If the map is too large**
+
+With small streets included, 15 km can give many thousands of junctions. Do not remove roads only to reach a nicer number. First measure how long your own loading and one Dijkstra take in Phase 6. If they are too slow, choose one of these and write the choice in the report:
+
+| Choice | Command ending | What you lose |
+| --- | --- | --- |
+| Smaller area | `--distance 8000` | Homes farther away can’t be used. Remove those areas from areas.csv |
+| Fewer small streets | `--roads main` | Residential streets. Homes attach to the nearest larger road, so distances are less exact |
+
+The distance is measured from UET to each side of a square, not along the road.
 
 What the files contain:
 
 - **nodes.csv:** one row per junction, with its id, latitude and longitude. These are the vertices.
-- **edges.csv:** one row per direction of a road, with its length in metres. These are the weighted edges. A two-way road has two rows and a one-way road has one, so your reversed graph will work correctly.
-- **points:** the shape of a curved road, used only for drawing. An empty value means a straight line.
+- **edges.csv:** one row per direction of a road. These are the weighted edges. A two-way road has two rows and a one-way road has one, so your reversed graph will work correctly.
+  - `length_m` is the road length in whole metres, always rounded up. Dijkstra uses only this column.
+  - `kind` is the OpenStreetMap road type. The Road Map page uses it to draw only the main roads.
+  - `points` is the shape of the road, as `latitude longitude` pairs separated by `;`, in the direction of travel. It is only for drawing. A straight road still has its two end points.
+- **map_info.csv:** facts about this export, including `uet_id`. This is the junction that every search uses as UET.
+
+Things to know about the data:
+
+- Two junctions can be joined by more than one road. Each road has its own row, so keep them all.
+- A road can start and end at the same junction. It is harmless, because it never makes a route shorter.
+- Small groups of roads that are not connected to the main map are dropped, and the script prints how many junctions that removed.
+- Some junctions can still fail to reach UET because of one-way roads at the edge of the map. The script prints that number too. **Your own BFS in Phase 6 must find the same number.**
 
 The script can be written with AI help, because it only downloads data.
 
-**A small task for Fareena:** create `backend/data/areas.csv` with the columns `name,lat,lon` and about 25 Lahore areas, such as Johar Town and Model Town. On openstreetmap.org, move the map to the area; its latitude and longitude appear in the page address. The Add Student form uses this list.
+**A small task for Fareena:** create `backend/data/areas.csv` with the columns `name,lat,lon` and about 25 Lahore areas, such as Johar Town and Model Town. On openstreetmap.org, move the map to the area; its latitude and longitude appear in the page address. The Add Student form uses this list. Check that every area lies inside the exported map. An area outside it would be attached to a junction at the edge, which gives wrong distances.
 
 ### C. Leaflet and OpenStreetMap Tiles – Map Display
 
@@ -192,8 +275,9 @@ It has a few ordinary settings. Note them here, and in Phase 6 put them in one f
 | Junctions file | backend/data/nodes.csv |
 | Roads file | backend/data/edges.csv |
 | Areas file | backend/data/areas.csv |
+| Map facts file | backend/data/map_info.csv |
 | Database file | backend/data/routemates.db |
-| UET location | 31.5799, 74.3561 |
+| UET junction | Read `uet_id` from map_info.csv. Do not type the UET location again in another file |
 | Default R and L | 4 km and 2 km, the sample case from Phase 3 |
 
 ### Security rules
@@ -202,7 +286,8 @@ It has a few ordinary settings. Note them here, and in Phase 6 put them in one f
 2. Never put a password in code, a README, a screenshot or an AI prompt.
 3. Never put a secret in `frontend/`. Everyone can read those files.
 4. If a password or key is exposed, change it immediately.
-5. Use only made-up students. The website has no login, so its data is public.
+5. Use only made-up students. The website has no login, so everyone with the link can read and change its data. A registration number with a home location is sensitive information.
+6. Never put real student data on GitHub, in a screenshot or on the online website. Real use would first need login, permissions and privacy controls.
 
 ## 4. Setup Record
 
@@ -218,8 +303,12 @@ Fill in this table as you finish each service. Do not write passwords in it.
 Write these down for the final report:
 
 - Date of the map export:
+- Roads option and distance used:
 - Number of junctions:
-- Number of roads:
+- Number of directed edges (a two-way road counts as two):
+- Separate pieces found, and junctions dropped with them:
+- Junctions that can’t reach UET:
+- Distance from the UET point to the chosen UET junction:
 
 ## 5. Services We Are Not Using
 
@@ -238,7 +327,7 @@ Write these down for the final report:
 At the end of this phase, you should have:
 
 1. `backend/scripts/export_map.py` and `backend/requirements-map.txt`.
-2. `backend/data/nodes.csv` and `backend/data/edges.csv`, with at least 300 junctions.
+2. `backend/data/nodes.csv`, `edges.csv` and `map_info.csv`, with at least 300 junctions.
 3. `backend/data/areas.csv` from Fareena.
 4. A PythonAnywhere account with a confirmed email.
 5. The completed setup record in section 4.
@@ -249,7 +338,10 @@ At the end of this phase, you should have:
 This phase will be considered complete when:
 
 - [ ] The map export ran and printed at least 300 junctions.
-- [ ] The three CSV files are on GitHub.
+- [ ] The UET junction is close to the real UET. Check `uet_junction_offset_m`.
+- [ ] Residential roads appear in the `kind` column, or the report says why they were left out.
+- [ ] Every area in areas.csv lies inside the map.
+- [ ] The four CSV files are on GitHub.
 - [ ] The map loads in the frontend with the OpenStreetMap credit visible.
 - [ ] The PythonAnywhere account is ready.
 - [ ] `.venv`, `.env` and database files are not on GitHub.

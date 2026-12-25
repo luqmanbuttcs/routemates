@@ -30,9 +30,9 @@ Run all automatic tests from the main `routemates` folder:
 .venv\Scripts\python -m pytest backend -v
 ```
 
-### Small test map
+### Small test maps
 
-Use the small map from Phase 6, with Ali as the driver. The riders are Sara, Hamza, Ayesha, Bilal and one student at junction 6. Run every row with all six variants.
+Use the first small map from Phase 6, with Ali as the driver. The riders are Sara, Hamza, Ayesha, Bilal and one student at junction 6. Run every row with all six variants.
 
 | Test | R (m) | L (m) | Expected matches, in order | Actual | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -46,19 +46,45 @@ Use the small map from Phase 6, with Ali as the driver. The riders are Sara, Ham
 | D8 L = 0 | 4000 | 0 | None |  |  |
 | D9 R = 0 with a rider added at Ali’s junction | 0 | 0 | Only that rider |  |  |
 | D10 Unreachable home | 4000 | 2000 | The student at junction 6 never appears |  |  |
+| D11 No riders at all | 4000 | 2000 | None, without an error |  |  |
+| D12 Driver at junction 6 | 4000 | 2000 | The “can’t reach UET” message |  |  |
 
-These expected answers were checked with a separate test program.
+Now use the second small map from Phase 6, with the driver at junction 0. The numbers are the last three digits of the registration number.
 
-### Every variant against A
+| Test | R (m) | L (m) | Expected matches, in order | Actual | Result |
+| --- | --- | --- | --- | --- | --- |
+| D13 Equal detours | 4000 | 2000 | 912, 910, 911 |  |  |
+| D14 Detour exactly at the limit | 4000 | 500 | 912, 910, 911 |  |  |
+| D15 Limit one metre lower | 4000 | 499 | None |  |  |
+| D16 Radius exactly 1000 | 1000 | 500 | 912 |  |  |
+| D17 Radius one metre lower | 999 | 500 | None |  |  |
+| D18 One-way road, large limits | 20000 | 20000 | 912, 910, 911, 913 (detour 19400) |  |  |
+| D19 Driver at junction 6 | 4000 | 2000 | The “can’t reach UET” message |  |  |
 
-The proposal promises that every variant returns the same matches as brute-force variant A on every test case.
+Also test an empty graph: loading it gives a clear message, not a crash.
 
-1. Make at least 100 random cases on small maps, with different students, R and L.
-2. For each case, compare the full ranked list of B, C0, C1, C2 and D with A.
-3. Use a fixed random seed, so that a failing case can be repeated.
-4. Write down: cases run, cases that matched, cases that did not.
+These expected answers come from the road tables, not from your code. They were also checked with a separate test program.
 
-Then repeat with about 10 drivers on the real Lahore map. If a variant disagrees, read the six details in Phase 6 before changing the code.
+### Every variant against A, and A against an independent answer
+
+The proposal promises that every variant returns the same matches as brute-force variant A on every test case. That proves the variants agree. It does not prove that A is right, so check A separately.
+
+1. Make at least 100 random cases on small maps, with different students, R and L. Include one-way roads, separate pieces, shared junctions, and some limits exactly equal to a real distance.
+2. Use a fixed random seed and give each case a number, so that a failing case can be repeated.
+3. For each case, compare the full ranked list of B, C0, C1, C2 and D with A.
+4. For each case, also compare A with an answer calculated without your code. A test file may use the shortest paths of `networkx` for this, because the course rules apply to `core/`, `algorithms/` and `matching/`, not to tests. It was installed with OSMnx in Phase 5.
+5. Write down: seed, cases run, cases that matched, cases that did not.
+
+For every case that does not match, the test must print:
+
+- the case number and seed,
+- the roads of the map, and where the driver and passengers live,
+- R and L,
+- the expected list and the actual list.
+
+Then add the suspected cause yourself. Never change an expected answer to make a test pass.
+
+Then repeat with about 10 drivers on the real Lahore map. If a variant disagrees, read the eight details in Phase 6 before changing the code.
 
 ## 2. Functional Testing
 
@@ -91,7 +117,7 @@ Test each value on the form, then send the same wrong value directly to the back
 | Home | None chosen, unknown area, a point far from Lahore | Clear error or a clear warning |  |  |
 | Role | None chosen | Clear error |  |  |
 | Seats | -1, 0, 2.5, abc, 999 | 0 is accepted; the others are rejected |  |  |
-| R and L | -1, 0, 2.5, abc, empty, 10000 | 0 and 2.5 are accepted; the page still works for a very large value |  |  |
+| R and L | -1, 0, 2.5, abc, nan, inf, empty, 10000 | 0 and 2.5 are accepted; the page still works for a very large value, also with variant D |  |  |
 
 Decide the highest number of seats yourself, for example 7, and write it in the README.
 
@@ -112,7 +138,7 @@ Check the real database, not only the message on the screen. Python can read the
 | B5 Restart the server | All students are still there; the queue and undo history are empty |  |  |
 | B6 Road distances | Two routes have about the same length on openstreetmap.org directions |  |  |
 
-For B6, small differences are normal, because your map has only the main roads.
+For B6, small differences are normal, because the map was exported on one day and leaves out service lanes. If you exported with `--roads main`, expect larger differences.
 
 ## 5. Dependent Feature Testing
 
@@ -177,9 +203,11 @@ There is no login, so the login, password and role tests in the example do not a
 | S2 Search: `' OR 1=1 --` | “Not found”, and all students are still there |  |  |
 | S3 Open `/backend/app.py` and `/data/routemates.db` in the browser | 404 for both |  |  |
 | S4 Cause an error with a wrong value | Clear message, no Python code or file path shown |  |  |
-| S5 Look at the repository on GitHub | No password, database file or `.venv` |  |  |
+| S5 Look at the repository on GitHub | No password, database file, real student data or `.venv` |  |  |
+| S6 Open an address that does not exist, on the online website | A plain 404 page, not the Flask debugger |  |  |
+| S7 Two browser windows add and undo at the same time | No crash, and the list still matches the database |  |  |
 
-Use only made-up students.
+**Remaining risk.** Even when all these tests pass, anyone with the link can read, change and delete every record. That is accepted for a course demonstration with made-up students. It is not safe for real students. Real use would need login, permissions, privacy controls and more security work. Write this in the report.
 
 ## 9. API & Integration Testing
 
@@ -211,13 +239,23 @@ The proposal promises a benchmark of all six variants on 50, 200 and 500 student
 1. Use your laptop, plugged in, with other programs closed. Do not run it on the free host.
 2. Use the real Lahore map. Create made-up students at random junctions, with a fixed random seed.
 3. Use the same drivers, students, R and L for every variant. For example: 10 drivers, R = 4 km, L = 2 km.
-4. Run each case three times and keep the middle time. Use `time.perf_counter()`.
-5. Do not count loading the map. Record the one-time reverse Dijkstra and the grid building separately.
+4. Run each case at least three times and keep the middle time (the median). Use `time.perf_counter()`.
+5. Do not count loading the map. Record the one-time reverse Dijkstra and the grid building separately, not inside the time per driver. Variants B to D need the first one, and only D needs the grid.
 6. Count a vertex only when it is settled, not when an old heap entry is skipped.
 7. Check that all variants still give the same matches as A. A fast wrong answer does not count.
-8. Save the results to `backend/data/benchmark.csv`. The Benchmark page shows this file.
+8. Save the results to `backend/data/benchmark.csv`, with one row per variant and size. The Benchmark page shows this file.
 
-Variant A runs one Dijkstra for the driver and one for every student, so it can take several minutes with 500 students. Start with one driver to see how long it needs.
+| Column | Meaning |
+| --- | --- |
+| variant, students, drivers | What was run. `students` is the number of riders checked for each driver |
+| radius_m, detour_m, seed, runs | The settings, so that the run can be repeated |
+| median_ms | Median time per driver |
+| visited | Average settled junctions per driver |
+| matches | Total matches for all drivers |
+| same_as_a | Yes or No |
+| setup_ms | One-time reverse Dijkstra, plus the grid for D |
+
+Variant A runs one Dijkstra for the driver and one for every student, so it can take several minutes with 500 students. Start with one driver to see how long it needs. If 10 drivers take too long, use fewer drivers for **all** variants and write the number in the report. Never estimate a missing time.
 
 AI may write the benchmark script, because it only measures your functions.
 
@@ -234,7 +272,7 @@ Average per driver:
 | C2 |  |  |  |  |  |  |
 | D |  |  |  |  |  |  |
 
-Make two charts for the report with Matplotlib, as the proposal says: time against students, and visited vertices against students. Install it on the laptop only:
+Make two charts for the report with Matplotlib, as the proposal says: time against students, and visited vertices against students. Under each chart, write two or three sentences about what it shows. Install Matplotlib on the laptop only:
 
 ```
 .venv\Scripts\python -m pip install matplotlib
@@ -320,7 +358,8 @@ An issue is not solved because the error message disappeared. Check the complete
 This phase will be considered complete when:
 
 - [ ] All automatic tests pass, including the course rules test.
-- [ ] Every variant matches A on every test case.
+- [ ] Every variant gives the expected answer for D1 to D19.
+- [ ] Every variant matches A on every test case, and A matches the independent answer.
 - [ ] R = 0, a full car, an unreachable home and invalid input all behave correctly.
 - [ ] The end-to-end story works without restarting the server.
 - [ ] Find a Match and Match Results work at phone width.
@@ -334,7 +373,7 @@ This phase will be considered complete when:
 
 1. Test tables with actual results.
 2. The output of the automatic tests, as a screenshot or text.
-3. The number of random cases compared with A, and the result.
+3. The seed, the number of random cases compared with A and with the independent answer, and the result.
 4. Benchmark table, CSV file and two charts.
 5. Complexity table.
 6. Issue list, with fixed and pending issues.

@@ -54,6 +54,7 @@ backend/
 ├── routes/             (Flask addresses)
 ├── data/               (CSV files and the database)
 ├── scripts/            (map export from Phase 5)
+├── benchmark/          (timing of the six variants, Phase 7)
 └── tests/
 ```
 
@@ -68,6 +69,8 @@ The earlier `routemates-starter.zip` already has empty functions with names and 
 - Every function has a short comment with its time complexity.
 
 `test_course_rules.py` fails if most of these banned shortcuts appear. It does not check for `hash()`, so watch that one yourself.
+
+Tests are different. Files in `tests/` may use dicts, `sorted()` and a graph library, because an independent check must not depend on your own code.
 
 Dicts are fine in `routes/` and `storage/`, because Flask needs them for JSON.
 
@@ -97,7 +100,7 @@ Objective: Build the searches and sorts on top of your own structures.
 | 1. BFS | Mark every junction that can reach UET, by searching the reversed graph from UET | Queue, graph |
 | 2. Dijkstra | Distances from one junction, the previous junction for each, and the number of junctions visited | Min-heap, graph |
 | 3. Bounded Dijkstra | The same search, with optional radius, detour pruning and early stop | Min-heap, graph |
-| 4. Path building | Follow the previous junctions back to get the route for the map | Result of Dijkstra |
+| 4. Path building | Follow the previous junctions back to get the route for the map. Two junctions can have two roads between them, so also remember which road was used | Result of Dijkstra |
 | 5. Haversine | Straight-line distance between two junctions | None |
 | 6. Merge sort | Stable sort by a key | None |
 | 7. Binary search | Count how many sorted matches are within a chosen detour | Sorted matches |
@@ -113,6 +116,8 @@ A passenger p is a match for driver d when both are true:
 - dist(d, p) is at most R, measured by road.
 - dist(d, p) + dist(p, UET) − dist(d, UET) is at most L.
 
+“At most” includes the limit itself, so a passenger exactly at R or exactly at L is a match. dist always follows the direction of travel, so dist(d, p) and dist(p, d) can be different.
+
 | Variant | What to build |
 | --- | --- |
 | A | A full Dijkstra from the driver and from every passenger, then check every passenger |
@@ -124,16 +129,22 @@ A passenger p is a match for driver d when both are true:
 
 Build A and B first and compare them. Then add the others one at a time.
 
-**Six details that make the variants disagree if you miss them:**
+**Eight details that make the variants disagree if you miss them:**
 
-1. **Whole metres.** Round each road length up to a whole metre when loading the CSV. Decimal sums can differ slightly between variants when a detour is exactly L.
-2. **Same points.** Measure the straight-line distance between the junctions, not between the exact homes. Drop a passenger only when it is above R + 10 metres, to allow for rounding in the map data.
-3. **Same order.** Sort by detour, then pickup distance, then registration number. Without the last one, two equal matches can appear in a different order.
-4. **Unreachable homes.** Leave out passengers who can’t reach UET. If the driver can’t reach UET, stop with a clear message.
+1. **Whole metres everywhere.** Lengths in edges.csv are already whole metres, rounded up. The website sends R and L in km, so convert them once in `routes/` with `round(km * 1000)`. Do not use `int()`: `int(2.01 * 1000)` gives 2009, which loses a passenger exactly at the limit.
+2. **Same points.** Measure the straight-line distance between the junctions, not between the exact homes. Use 6371009 metres as the Earth’s radius, the same as OSMnx. Drop a passenger only when the distance is above R + 10 metres, so that a tiny rounding difference never removes a valid passenger.
+3. **Same order.** Sort by detour, then pickup distance, then registration number compared as text. Without the last one, two equal matches can appear in a different order.
+4. **Unreachable homes.** Leave out passengers who can’t reach UET, and passengers the driver can’t reach. If the driver can’t reach UET, stop with a clear message.
 5. **Old heap entries.** When a junction is taken from the heap a second time, skip it and do not count it as visited.
 6. **Whole circle.** In variant D, check every grid cell that touches the circle of radius R + 10 metres, not only the nearest cells.
+   - One degree of longitude is shorter than one degree of latitude in Lahore. Use the same cell size rule when you store a home and when you search.
+   - Do not search cells outside the rows and columns that contain students. Otherwise a very large R creates millions of empty cells and the page hangs.
+7. **Junctions, not people.** Several passengers can live at one junction, and one grid cell can hold many homes. Keep all of them. The early stop in variant D counts different junctions, not passengers.
+8. **Safe early stop.** Variant D may stop only when every junction on its list is settled, or when the search ends by itself. A junction that has only been seen, but not taken from the heap, can still get a shorter distance.
 
-These rules were checked with a separate test program on 450 random cases. All six variants gave the same matches every time.
+**Why C2 does not lose a valid passenger.** Suppose the shortest road from d to p goes through x. Going from x to p and then to UET is never shorter than going from x straight to UET. So the detour of p is at least dist(d, x) + dist(x, UET) − dist(d, UET). If that is already above L, p is above L too. Be ready to explain this in the evaluation.
+
+These rules were checked with a separate test program on 1,000 random maps, including one-way roads, unreachable homes, shared junctions and limits exactly equal to a real distance. All six variants gave the same ranked list as an independent graph library every time. This checked the rules, not your code. Your code still needs its own tests.
 
 ### Set 04 – Storage and Services
 
@@ -141,7 +152,7 @@ Objective: Keep student records safe and connect the structures to real actions.
 
 | Module | Required functionality |
 | --- | --- |
-| 1. Map loader | Read nodes.csv, edges.csv and areas.csv. Give each junction a number from 0, using your hash table to look up its id. Build the graph and the reversed graph |
+| 1. Map loader | Read nodes.csv, edges.csv, areas.csv and map_info.csv. Give each junction a number from 0, using your hash table to look up its id. Use `uet_id` as UET everywhere. Build the graph and the reversed graph. Stop with a clear message if a road names an unknown junction or has a negative length |
 | 2. Student storage | Save, update, delete and load students in SQLite, with the registration number as the unique key |
 | 3. Student service | Load all students into your hash table at the start. Searches use the hash table, not SQL |
 | 4. Undo service | Push the opposite of each change to the stack. Undo works for add, edit and delete, and for R and L |
@@ -154,8 +165,11 @@ Important implementation notes:
 
 - Save to SQLite first, then change the hash table, so that both stay the same if saving fails.
 - Update the grid when a student is added, moved or deleted.
+- Two visitors can send requests at the same time. Use one lock around every change to the students, limits, queue and undo history, and around matching.
+- Build the route from the `points` of the roads used, as `[latitude, longitude]` pairs. If a road has no points, use its two junctions.
+- After loading the map, compare the number of junctions your BFS marks as unable to reach UET with `map_info.csv`.
 - The queue and undo history live in memory, so they are empty after a restart. Students are not lost.
-- There is no login, so all visitors share the same students, limits, queue and undo history. Mention this in the report as a known limit.
+- There is no login, so all visitors share the same students, limits, queue and undo history, and anyone can read or change them. Use made-up students only, and mention this in the report as a known limit.
 
 ## 5. Backend Functional Requirements
 
@@ -180,7 +194,7 @@ Build the same addresses that `js/api.js` uses in Phase 4. If you change one, ch
 | POST /api/requests | Adds a request to the queue |
 | POST /api/requests/next | Takes the front request and runs its variant |
 | GET /api/results/{id} | Returns the ranked matches, with an optional highest detour |
-| GET /api/map | Returns junctions and roads for drawing |
+| GET /api/map | Returns the main roads for drawing, chosen by the `kind` column, the UET point and the counts for the whole graph |
 | GET /api/benchmark | Returns the saved benchmark results |
 
 - Return JSON in the shape from Phase 4, with distances in km. Convert from metres only in `routes/`.
@@ -198,7 +212,9 @@ One table is enough: students, with registration number (unique), name, junction
 - Registration number, name, home and role are required.
 - Role is driver or rider. Seats are whole numbers from 0, for drivers only.
 - R and L are numbers of 0 or more.
-- Never show a Python error page to the visitor.
+- Never show a Python error page to the visitor. Never use `debug=True` on a public address, because Flask’s debugger lets a visitor run code.
+- Reject `nan` and `inf` for R and L. Python’s `float()` accepts both words.
+- Serve only `frontend/`. The database, CSV files and Python code must not have a web address.
 
 | Problem | Status | Code for the frontend |
 | --- | --- | --- |
@@ -231,6 +247,18 @@ Draw this map on paper, solve it by hand, then use it in your tests. It is the s
 | 5 | 4 | 13400 | Two-way |
 | 0 | 6 | 1000 | One-way |
 
+C0 and D also need a position for each junction. These are made up, and no road is shorter than the straight line between its ends:
+
+| Junction | Latitude | Longitude |
+| --- | --- | --- |
+| 0 | 31.47198 | 74.35610 |
+| 1 | 31.48277 | 74.36560 |
+| 2 | 31.49446 | 74.34871 |
+| 3 | 31.46389 | 74.34766 |
+| 4 | 31.57990 | 74.35610 |
+| 5 | 31.47468 | 74.38776 |
+| 6 | 31.46838 | 74.36349 |
+
 Correct answers with R = 4000 and L = 2000:
 
 - BFS: every junction can reach UET except 6.
@@ -239,12 +267,44 @@ Correct answers with R = 4000 and L = 2000:
 - Ranked order: Sara, Hamza, Ayesha.
 - Showing only detours up to 1500 leaves Sara and Hamza.
 
+### A second small map: one-way roads, ties and separate pieces
+
+| From | To | Length | Direction |
+| --- | --- | --- | --- |
+| 0 (driver) | 4 (UET) | 10000 | Two-way |
+| 0 | 1 | 1000 | One-way |
+| 1 | 4 | 9500 | Two-way |
+| 0 | 2 | 2000 | Two-way |
+| 2 | 4 | 8500 | Two-way |
+| 3 | 0 | 800 | One-way |
+| 3 | 4 | 9700 | Two-way |
+| 5 | 6 | 300 | Two-way |
+
+| Junction | Latitude | Longitude | Riders living there |
+| --- | --- | --- | --- |
+| 0 | 31.50795 | 74.35610 | None |
+| 1 | 31.51335 | 74.36243 | 2025-CS-912 |
+| 2 | 31.52144 | 74.34660 | 2025-CS-911 and 2025-CS-910 |
+| 3 | 31.50345 | 74.36032 | 2025-CS-913 |
+| 4 | 31.57990 | 74.35610 | None |
+| 5 | 31.50975 | 74.38248 | 2025-CS-914 |
+| 6 | 31.51155 | 74.38354 | None |
+
+Correct answers with R = 4000 and L = 2000:
+
+- Riders 912, 910 and 911 all have a detour of 500. The order is 912 (pickup 1000), then 910 and 911 (pickup 2000, same junction, so by registration number).
+- Rider 913 is 800 m away on the map, but that road only goes from 3 to 0. The driver would need 19700 m, so 913 is not a match. If 913 appears, your code ignores one-way roads.
+- Rider 914 can’t be reached. A driver at junction 6 can’t reach UET and gets the clear message.
+
 ### What to test
 
 - Each data structure when empty, with one item and with many items.
-- All six variants on the small map, then on random maps, compared with A.
-- R = 0, L = 0, no passengers, a full car and an unreachable home.
-- Two passengers at the same junction.
+- All six variants on both small maps, compared with the hand-calculated answers above. Comparing with A alone is not enough, because A can have a bug too.
+- All six variants on random maps, compared with A and with an independent answer (see Phase 7).
+- R = 0, L = 0, and values exactly at, just below and just above a limit.
+- An empty graph, no passengers, a full car, an unreachable home and an unreachable driver.
+- One-way roads, equal detours and two passengers at the same junction.
+- A registration number that is used twice.
 - Each address with correct, missing and wrong values.
 - Undo after add, edit, delete and a change to R or L.
 - Students are still there after restarting the server.
@@ -292,7 +352,9 @@ Review my file [path]. I wrote it for a Data Structures and Algorithms course.
 Write pytest tests for [path] in backend/tests/. Do not change the file itself.
 Use the function names and descriptions in the file.
 Include empty, single, repeated and many values.
-For matching/, compare every variant with variant A on random small maps.
+For matching/, use the two small maps and the correct answers I give you as fixed expected results.
+Then compare every variant with variant A, and A with networkx, on random small maps with a fixed seed.
+If a test fails, never change the expected answer. Show me the map, the limits and both lists.
 For each test, add one short comment that says what it checks.
 ```
 
@@ -366,7 +428,8 @@ This phase will be considered complete when:
 
 - [ ] All six data structures and all algorithms are written by you and pass their tests.
 - [ ] `test_course_rules.py` passes.
-- [ ] All six variants give the same matches as A on the small map and on random maps.
+- [ ] All six variants give the hand-calculated answers on both small maps.
+- [ ] All six variants give the same ranked list as A and as the independent check on random maps.
 - [ ] The website works with `USE_MOCK = false`.
 - [ ] Wrong input shows a clear message, and never a Python error page.
 - [ ] Students are still there after a restart.

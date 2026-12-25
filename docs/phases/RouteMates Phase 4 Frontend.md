@@ -40,6 +40,7 @@ The Stitch images are references, not strict requirements. You can simplify a la
 - Ask for confirmation before deleting.
 - Use dropdowns for fixed choices, such as role and variant.
 - Disable a button while its request is running, so that one click is not sent twice.
+- Show a loading state while a page waits for the backend, and an error message with a Try Again button if it fails.
 
 ### Tables and records
 
@@ -78,7 +79,7 @@ Objective: Manage students and ride requests, and introduce the project.
 | 2. Students | List students with registration number, name, area, role, seats and status. Search by exact registration number, and filter by role. Edit opens the filled form. Delete asks for confirmation. Undo names the last change and reverses it. |
 | 3. Add / Edit Student | Collect registration number, name, home location, role and seats. Show seats only for drivers. Choose the home by area name or by clicking the map, and show the nearest junction. Reject a repeated registration number. In edit mode, load the saved values and lock the registration number. |
 | 4. Ride Requests | Show waiting requests in the order they arrived, with the first one marked Next. Process Next Request handles only that one and opens its results. Show recently processed requests. |
-| 5. Road Map Overview | Show UET, the junctions and the roads on a map, with the counts and a legend. A toggle shows or hides student homes. |
+| 5. Road Map Overview | Show UET and the main roads on a map, with a legend and the counts for the whole graph. Show junction dots only when zoomed in, because the full map can have many thousands. A toggle shows or hides student homes. |
 
 Expected workflow: Home, then Students, then Add Student, then back to Students with the new record visible.
 
@@ -99,7 +100,7 @@ Objective: Find passengers for a driver, explain the result and compare the vari
 | 7. Match Results | List matches from the smallest detour, beside a map. Selecting a match highlights its route, and selecting a pin highlights its row. “Show only detours up to” updates the list and the map. View Details and Change Limits open their pages. |
 | 8. Match Details | Show the direct trip, the trip with pickup, the detour and the calculation behind it. Show the route on the map and the two passed checks. Back returns to the same results. |
 | 9. No Match and Error States | Not a separate page. Show these messages inside screens 3, 4, 6 and 7: no match found, home can’t reach UET, car is full, invalid value and server not responding. Each message has a button that helps fix the problem. |
-| 10. Benchmark | Choose 50, 200 or 500 students and run. Show progress, then bars for time and junctions visited, and a table for all six variants. Export CSV downloads the table. |
+| 10. Benchmark | Choose 50, 200 or 500 students and show the saved results: bars for time and junctions visited, and a table for all six variants. The page does not run the benchmark. That happens on your laptop in Phase 7, because the free host is too slow for it. Export CSV downloads the table. |
 
 Expected workflow: Find a Match, then Match Results, then Match Details.
 
@@ -107,7 +108,8 @@ Important implementation notes:
 
 - **Find Matches** adds the request to the queue. If nobody is waiting, it is processed at once and the results open. Otherwise, open Ride Requests and show its position.
 - **Add to Queue** only adds the request, so that you can show several waiting requests in the demonstration. If your Stitch screen does not have this button, add it while building.
-- R and L must be numbers of 0 or more. R = 0 is allowed.
+- R and L must be numbers of 0 or more. R = 0 and L = 0 are both allowed, and a passenger exactly at a limit is a match.
+- A match is a suggestion. Do not use words such as “booked” or “confirmed”.
 - Leaving Match Results and coming back must not lose the driver, limits or variant.
 - Label the benchmark “Sample data” until Phase 7 provides real results.
 
@@ -162,6 +164,9 @@ Build these once and use them on every page:
 - Use the tile address `https://tile.openstreetmap.org/{z}/{x}/{y}.png`, and keep it in one place so that it is easy to change.
 - Keep “© OpenStreetMap contributors” visible on the map. The [tile policy](https://operations.osmfoundation.org/policies/tiles/) requires it and forbids bulk downloads.
 - The backend sends the route as a list of points. JavaScript only draws the line.
+- Every point is `[latitude, longitude]`, which is the order Leaflet expects. Never swap it in JavaScript.
+- Create the map with `preferCanvas: true`, so that many road lines stay fast.
+- If a route has fewer than two points, for example when the passenger lives at the driver’s junction, show the pins without an error.
 
 ### D. Sample data and the API file
 

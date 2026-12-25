@@ -74,7 +74,8 @@ The earlier `routemates-starter.zip` keeps everything in one folder. This struct
 | templates/, static/ | frontend/ | 4 |
 | data/, scripts/ | backend/ | 5 |
 | core/, algorithms/, matching/, storage/, app.py | backend/ | 6 |
-| tests/, benchmark/ | backend/ | 7 |
+| tests/ | backend/ | 6 |
+| benchmark/ | backend/ | 7 |
 | docs/ | docs/ in the main folder | When you have diagrams or screenshots |
 
 `app.py` and its test will need a small change so that Flask finds the pages in `frontend/`.
@@ -92,6 +93,11 @@ RouteMates is a website that helps UET Lahore students find carpool partners
 whose road route to campus fits their own. It ranks passengers by detour: the
 extra road distance a driver covers to pick someone up.
 
+It suggests candidates only. It does not check travel times, book seats or
+contact anyone.
+
+Status: planning documents only. Update this line after each phase.
+
 DSA final lab project (CSC-200L), UET Lahore
 - Muhammad Luqman Butt (2025-CS-350)
 - Fareena Zafar (2025-CS-343)
@@ -105,6 +111,9 @@ DSA final lab project (CSC-200L), UET Lahore
 5. Merge sort ranks them by detour, and the website shows the list and the route on a map.
 
 detour(d, p) = dist(d, p) + dist(p, UET) - dist(d, UET)
+
+A passenger p matches driver d when dist(d, p) <= R and detour(d, p) <= L.
+Ranking: smallest detour, then smallest pickup distance, then registration number.
 
 ## Folders
 
@@ -132,10 +141,16 @@ detour(d, p) = dist(d, p) + dist(p, UET) - dist(d, UET)
 
 - The six data structures and all algorithms are written by the students.
   AI tools may explain, review and test them, but must not write them.
-- Do not use dict, set, heapq, deque, sorted() or .sort() in the core logic.
+- Do not use dict, set, heapq, deque, bisect, sorted(), .sort() or hash() in the core logic.
 - Payments, chat, live tracking and AI features are out of scope.
 - Work only on the current phase.
 - Never commit passwords, keys or real students' data.
+
+## Known limits
+
+- There is no login, so every visitor can read and change all records.
+  Use made-up students only. Real use would first need login, permissions and
+  privacy controls.
 ```
 
 ### frontend/README.md
@@ -182,7 +197,9 @@ and the Flask server.
 - core/       : the six data structures
 - algorithms/ : Dijkstra, BFS, haversine, merge sort, binary search
 - matching/   : detour formula and variants A to D
-- storage/    : save and load students with SQLite
+- services/   : students, undo, request queue, results
+- storage/    : save and load students with SQLite, load the map CSV files
+- routes/     : Flask addresses
 - data/       : UET road map as CSV files
 - scripts/    : one-time map export with OSMnx
 - tests/      : test cases
@@ -203,7 +220,7 @@ and the Flask server.
 - Dijkstra and reverse Dijkstra : shortest road distances
 - BFS           : flags homes that can't reach UET
 - Haversine     : straight-line distance filter
-- Merge sort    : ranks matches by detour, then pickup distance
+- Merge sort    : ranks matches by detour, then pickup distance, then registration number
 - Binary search : keeps matches under a chosen detour
 
 ## Matching variants
@@ -219,8 +236,9 @@ Every variant must return the same matches as A.
 
 ## Rules
 
-- core/, algorithms/ and matching/ must not use dict, set, heapq, deque,
-  sorted(), .sort() or any graph library.
+- core/, algorithms/ and matching/ must not use dict, set, heapq, deque, bisect,
+  sorted(), .sort(), hash() or any graph library.
+- Tests may use a graph library to check the answers independently.
 - Flask and SQLite code stays out of those three folders.
 - OSMnx only exports the map once. It is never used for routing.
 - Handle invalid input, homes that can't reach UET, R = 0, full cars and no matches.
@@ -247,7 +265,9 @@ Put this in `.gitignore` in the main folder:
 __pycache__/
 .pytest_cache/
 *.db
+*.db-journal
 .env
+cache/
 .vscode/
 .idea/
 ```
@@ -260,7 +280,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m flask --version
 ```
 
-The last command should show Python 3.12 and Flask 3.1.3. SQLite comes with Python, so it needs no install. Leaflet and OSMnx are added in later phases.
+The last command should show Python 3.12 and Flask 3.1.3. SQLite comes with Python, so it needs no install. Leaflet and OSMnx are added in later phases. `cache/` is where OSMnx keeps its downloads.
 
 ## 5. Give the README Files to Your AI Tool
 
@@ -289,7 +309,7 @@ You can write everything manually, or use an AI tool for faster development. The
 
 ## 6. Push to GitHub and Check
 
-1. On GitHub, [create a new repository](https://github.com/new) named `routemates`. Make it private, and do not add a README or .gitignore there, because you already have them.
+1. The repository already exists at [github.com/luqmanbuttcs/routemates](https://github.com/luqmanbuttcs/routemates), and your local folder is connected to it. Do not create another one and do not run `git init` again. These documents contain both students’ names and registration numbers, so decide whether the repository should be public or private, in Settings > General.
 2. If this is your first time using Git on this laptop, set your name and the email of your GitHub account:
 
 ```
@@ -297,20 +317,18 @@ git config --global user.name "Your Name"
 git config --global user.email "your-github-email"
 ```
 
-3. In the `routemates` folder, run these one at a time. Replace YOUR-USERNAME with your GitHub username:
+3. In the `routemates` folder, run these one at a time:
 
 ```
-git init -b main
 git add .
 git status
 git commit -m "Set up folder structure and README files"
-git remote add origin https://github.com/YOUR-USERNAME/routemates.git
-git push -u origin main
+git push
 ```
 
-`git status` should list exactly five files. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
+`git status` should list exactly five new files, if the phase documents are already pushed. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
 
-4. Refresh the repository page. You should see `frontend`, `backend`, `README.md` and `.gitignore`. Open both folders and check that their README files show the content.
+4. Refresh the repository page. You should see `docs`, `frontend`, `backend`, `README.md` and `.gitignore`. Open both folders and check that their README files show the content.
 5. In the repository, open Settings > Collaborators and invite Fareena.
 
 Git does not save empty folders. The README inside each folder is what makes it appear on GitHub.

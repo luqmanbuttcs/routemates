@@ -103,7 +103,7 @@ SCREENS - GENERATE IN THIS EXACT ORDER
 
 5. Road Map Overview
 - Large map of the roads around UET Lahore, with a clear UET marker.
-- Junctions as small dots and roads as thin lines.
+- Main roads as thin lines. Junctions as small dots, only when zoomed in.
 - Side panel: number of junctions, number of roads, and junctions that can't reach UET.
 - Toggle to show or hide student homes.
 - Legend that explains every marker and line.
@@ -176,11 +176,12 @@ SCREENS - GENERATE IN THIS EXACT ORDER
 - Each message says what happened and what to do next. Never blame the user.
 
 10. Benchmark
-- Choose the number of students: 50, 200 or 500. Button: Run Benchmark.
+- Choose the number of students: 50, 200 or 500. Button: Show Results.
 - Bar chart: running time for variants A, B, C0, C1, C2 and D.
 - Bar chart: number of junctions visited for each variant.
 - Table: variant, time in ms, junctions visited, matches found, same result as A (Yes or No).
-- Progress state while the benchmark runs.
+- A line that says when and on which computer the results were measured.
+- Empty state: "No benchmark results saved yet".
 - Export CSV button.
 - Label the numbers "Sample data".
 
