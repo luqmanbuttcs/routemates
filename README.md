@@ -18,8 +18,8 @@ Everything below describes the plan. Update this section after each phase.
 
 DSA final lab project (CSC-200L), UET Lahore
 
-- Muhammad Luqman Butt (2025-CS-350)
-- Fareena Zafar (2025-CS-343)
+- Muhammad Luqman Butt
+- Fareena Zafar
 
 ## How it will work
 
@@ -40,8 +40,11 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 
 - docs/phases/ : the plan and instructions for each phase
 - docs/starter/ : empty outlines of the DSA files, to be written by the students in Phase 6
-- frontend/ : pages, styling, JavaScript and the map (added in Phase 2)
-- backend/ : data structures, algorithms, matching, database, Flask (added in Phase 2)
+
+Planned, not in the repository yet:
+
+- frontend/ : pages, styling, JavaScript and the map
+- backend/ : data structures, algorithms, matching, database, Flask
 
 ## Planned tools
 

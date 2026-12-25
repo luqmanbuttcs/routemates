@@ -82,7 +82,7 @@ An older `routemates-starter.zip` used a different folder layout. Do not use it.
 
 ## 3. Write the Three README Files
 
-The main README.md already exists in the repository with the text below. Create the other two and copy each block into its file. The AI tool reads these files to understand the project, so keep them up to date.
+The main README.md already exists in the repository with the text below. When you create the two folders, remove its line “Planned, not in the repository yet”. Keep registration numbers out of all three files, because the repository is public. Create the other two and copy each block into its file. The AI tool reads these files to understand the project, so keep them up to date.
 
 ### README.md (main folder)
 
@@ -107,8 +107,8 @@ Everything below describes the plan. Update this section after each phase.
 
 DSA final lab project (CSC-200L), UET Lahore
 
-- Muhammad Luqman Butt (2025-CS-350)
-- Fareena Zafar (2025-CS-343)
+- Muhammad Luqman Butt
+- Fareena Zafar
 
 ## How it will work
 
@@ -129,8 +129,11 @@ Ranking: smallest detour, then smallest pickup distance, then registration numbe
 
 - docs/phases/ : the plan and instructions for each phase
 - docs/starter/ : empty outlines of the DSA files, to be written by the students in Phase 6
-- frontend/ : pages, styling, JavaScript and the map (added in Phase 2)
-- backend/ : data structures, algorithms, matching, database, Flask (added in Phase 2)
+
+Planned, not in the repository yet:
+
+- frontend/ : pages, styling, JavaScript and the map
+- backend/ : data structures, algorithms, matching, database, Flask
 
 ## Planned tools
 
@@ -323,7 +326,7 @@ You can write everything manually, or use an AI tool for faster development. The
 
 ## 6. Push to GitHub and Check
 
-1. The repository already exists at [github.com/luqmanbuttcs/routemates](https://github.com/luqmanbuttcs/routemates), and your local folder is connected to it. Do not create another one and do not run `git init` again. These documents contain both students’ names and registration numbers, so decide whether the repository should be public or private, in Settings > General.
+1. The repository already exists at [github.com/luqmanbuttcs/routemates](https://github.com/luqmanbuttcs/routemates), and your local folder is connected to it. Do not create another one and do not run `git init` again. Do not write your registration numbers in any file here if the repository is public. They belong on the cover page of the report, which you hand in directly.
 2. If this is your first time using Git on this laptop, set your name and the email of your GitHub account:
 
 ```
@@ -340,7 +343,7 @@ git commit -m "Set up folder structure and README files"
 git push
 ```
 
-`git status` should list exactly four new files, if the phase documents and the main README are already pushed. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
+`git status` should list exactly four new files and the changed main README, if the phase documents and the main README are already pushed. If `.venv` appears, check the `.gitignore` file before you commit. The first push may open a browser window to sign in to GitHub.
 
 4. Refresh the repository page. You should see `docs`, `frontend`, `backend`, `README.md` and `.gitignore`. Open both folders and check that their README files show the content.
 5. In the repository, open Settings > Collaborators and invite Fareena.

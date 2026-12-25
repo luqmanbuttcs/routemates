@@ -95,7 +95,7 @@ import requests
 CENTRE = (31.5799, 74.3561)   # middle of the map only, not the destination
 
 # Fill these in by hand. Phase 5 explains how.
-GATE_NAME = ""        # the UET gate that drivers use
+GATE_NAME = "Gate 3"  # the UET gate that students enter by
 GATE = None           # its position, as (latitude, longitude)
 UET_JUNCTION = None   # the junction id you checked on the map
 
@@ -108,6 +108,8 @@ KINDS = {"main": MAIN, "all": ALL, "service": ALL + "|service"}
 # Access policy: a road is used only if everyone may drive on it.
 CAR_TAGS = ["motorcar", "motor_vehicle", "vehicle", "access"]   # most specific first
 OPEN_VALUES = ["yes", "permissive", "designated"]
+# Rules that change with the time of day. A road that has one is not used at all.
+CONDITIONAL_TAGS = [f"{tag}:conditional" for tag in CAR_TAGS + ["oneway"]]
 
 
 def road_filter(roads):
@@ -121,9 +123,12 @@ def road_filter(roads):
 def closed_by(road):
     """Return the tag that closes this road to the public, such as "access=private", or None if it is open.
 
-    The most specific tag decides. A road with none of the tags is a normal public road.
+    A rule that depends on the time closes the road. Otherwise the most specific tag decides. A road with none of the tags is a normal public road.
     Any value outside OPEN_VALUES closes the road, including values nobody expected.
     """
+    for tag in CONDITIONAL_TAGS:
+        if tag in road:
+            return tag
     for tag in CAR_TAGS:
         if tag in road:
             return None if road[tag] in OPEN_VALUES else f"{tag}={road[tag]}"
@@ -132,7 +137,7 @@ def closed_by(road):
 
 def download(roads, distance):
     """Get the roads, remove the ones closed to cars, then join road pieces between junctions."""
-    ox.settings.useful_tags_way = list(set(ox.settings.useful_tags_way) | set(CAR_TAGS))
+    ox.settings.useful_tags_way = list(set(ox.settings.useful_tags_way) | set(CAR_TAGS + CONDITIONAL_TAGS))
     try:
         graph = ox.graph_from_point(
             CENTRE, dist=distance, custom_filter=road_filter(roads), simplify=False, retain_all=True)
@@ -260,8 +265,8 @@ if __name__ == "__main__":
     parser.add_argument("--roads", choices=list(KINDS), default="all")
     parser.add_argument("--distance", type=int, default=15000, help="metres from CENTRE to each side")
     args = parser.parse_args()
-    if not GATE_NAME or GATE is None:
-        raise SystemExit("Set GATE_NAME and GATE at the top of this file first. Phase 5 explains how.")
+    if GATE is None:
+        raise SystemExit(f"Set GATE, the position of {GATE_NAME}, at the top of this file first. Phase 5 explains how.")
     road_map, not_public = download(args.roads, args.distance)
     if UET_JUNCTION is None:
         show_junctions(road_map)
@@ -270,9 +275,9 @@ if __name__ == "__main__":
 ```
 
 4. Choose the UET entrance by hand. Every distance in RouteMates ends there, so do not let the script guess it.
-   1. Decide which gate student drivers really use, and check that cars can enter there in the morning.
-   2. On openstreetmap.org, move the map until that gate is exactly in the middle at the highest zoom. Its latitude and longitude appear in the page address.
-   3. Write the gate’s name in `GATE_NAME` and its position in `GATE`, for example `GATE = (31.0000, 74.0000)` with your own numbers. Leave `UET_JUNCTION = None`.
+   1. RouteMates uses **Gate 3**, where students enter UET. Its exact position is not in this document, because it must be read from the map.
+   2. On openstreetmap.org, move the map until Gate 3 is exactly in the middle at the highest zoom. Its latitude and longitude appear in the page address.
+   3. Write the position in `GATE`, for example `GATE = (31.0000, 74.0000)` with your own numbers. Leave `UET_JUNCTION = None`.
 5. Run the script. It needs the internet and may take several minutes:
 
 ```
@@ -302,10 +307,15 @@ if __name__ == "__main__":
 | `no`, `private` | Removed |
 | `destination`, `customers`, `delivery`, `permit` | Removed. Only some drivers may use them, and Dijkstra could send anyone through |
 | Any other value | Removed, because its meaning is not certain |
+| Any of these tags, or `oneway`, with `:conditional` | Removed, because the rule changes with the time |
 
-OpenStreetMap has four tags for this, and the most specific one decides: `motorcar`, then `motor_vehicle`, then `vehicle`, then `access`. A road with `access=private` and `motorcar=yes` therefore stays. Rules that depend on the time of day are not read.
+OpenStreetMap has four tags for this, and the most specific one decides: `motorcar`, then `motor_vehicle`, then `vehicle`, then `access`. A road with `access=private` and `motorcar=yes` therefore stays.
 
-The report prints how many road pieces each value removed. If one value removes many roads where students live, look at some of them on the map and decide whether the policy should change. Write the decision in the report.
+A road with a time-dependent rule for cars, such as `motor_vehicle:conditional` or `access:conditional`, is removed too, even if it is open for most of the day. RouteMates has no travel times, so it can’t know when the road is closed. The same is done for `oneway:conditional`, where the direction changes with the time. Rules for lorries only do not matter.
+
+Two things are still not read, so mention them as limits in the report: turn restrictions, such as “no right turn”, and rules that OpenStreetMap does not contain.
+
+The report prints how many road pieces each value or conditional rule removed. If one of them removes many roads where students live, look at some of them on the map and decide whether the policy should change. Write the decision in the report.
 
 - Service roads are left out by default. Most of them are fuel station lanes, private yards and similar shortcuts that a route should not use. Some are real public streets, so `--roads service` adds them, still without parking lanes and driveways. Use it if a home or the UET gate can only be reached by a service road.
 - OSMnx has a ready-made `network_type="drive"`. It works in a similar way, but in version 2.2.0 it does not remove `busway` roads, so a bus-only road could be used as a car route. The list in the script avoids that.
@@ -436,7 +446,7 @@ Write these down for the final report:
 - Roads option and distance used:
 - Number of junctions:
 - Number of directed edges (a two-way road counts as two):
-- UET gate, junction id, who checked it on the map, and the date:
+- Position of Gate 3, junction id, who checked it on the map, and the date:
 - Road pieces removed because they are not public, by tag value:
 - Separate pieces found, and junctions dropped with them:
 - Junctions that can’t reach UET:
@@ -470,7 +480,7 @@ At the end of this phase, you should have:
 This phase will be considered complete when:
 
 - [ ] The map export ran and printed at least 300 junctions.
-- [ ] The UET gate was chosen on purpose, and its junction was checked by eye on openstreetmap.org.
+- [ ] The position of Gate 3 was read from the map, and its junction was checked by eye on openstreetmap.org.
 - [ ] You looked at the list of removed access values and agree with it.
 - [ ] Residential roads appear in the `kind` column, or the report says why they were left out.
 - [ ] Every area in areas.csv lies inside the map.
