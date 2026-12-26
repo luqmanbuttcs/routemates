@@ -1,0 +1,3345 @@
+{
+ "browser": "Chrome/159.0.8154.113",
+ "finished": "2026-12-26 21:17",
+ "results": [
+  {
+   "title": "every button of the first page opens the right portal",
+   "passed": true,
+   "detail": "11.1 s"
+  },
+  {
+   "title": "links between login and registration; no registration for the Admin",
+   "passed": true,
+   "detail": "6.6 s"
+  },
+  {
+   "title": "empty login fields show an error beside the field",
+   "passed": true,
+   "detail": "7.8 s"
+  },
+  {
+   "title": "the eye shows and hides the password",
+   "passed": true,
+   "detail": "1.9 s"
+  },
+  {
+   "title": "wrong registrations are refused with a reason",
+   "passed": true,
+   "detail": "43.3 s"
+  },
+  {
+   "title": "six people register",
+   "passed": true,
+   "detail": "27.6 s"
+  },
+  {
+   "title": "an email or a number plate cannot be used twice",
+   "passed": true,
+   "detail": "16.3 s"
+  },
+  {
+   "title": "no login before the approval, with a wrong password or in the wrong portal",
+   "passed": true,
+   "detail": "8.4 s"
+  },
+  {
+   "title": "the Admin logs in",
+   "passed": true,
+   "detail": "3.2 s"
+  },
+  {
+   "title": "dialogs close with Go back, Close and Escape, and then nothing changes",
+   "passed": true,
+   "detail": "10.8 s"
+  },
+  {
+   "title": "the Admin approves five accounts and rejects one",
+   "passed": true,
+   "detail": "27.5 s"
+  },
+  {
+   "title": "a name with HTML is shown as plain text",
+   "passed": true,
+   "detail": "0.8 s"
+  },
+  {
+   "title": "search, status filter and sorting of the account tables",
+   "passed": true,
+   "detail": "13.7 s"
+  },
+  {
+   "title": "every link of the Driver menu, the bell and the menu button",
+   "passed": true,
+   "detail": "14.1 s"
+  },
+  {
+   "title": "empty lists explain what to do",
+   "passed": true,
+   "detail": "4.8 s"
+  },
+  {
+   "title": "wrong offers are refused with a reason",
+   "passed": true,
+   "detail": "a number outside its limits becomes the nearest allowed number, and the review shows it"
+  },
+  {
+   "title": "a car offer; a double click publishes only one",
+   "passed": true,
+   "detail": "7.3 s"
+  },
+  {
+   "title": "a motorcycle offer",
+   "passed": true,
+   "detail": "7.4 s"
+  },
+  {
+   "title": "exactly two offers are in MySQL, the motorcycle with one seat",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "title": "every link of the Student menu, the bell and the menu button",
+   "passed": true,
+   "detail": "11.8 s"
+  },
+  {
+   "title": "the numbers and buttons of the dashboard open their pages",
+   "passed": true,
+   "detail": "10.6 s"
+  },
+  {
+   "title": "a place by pressing the map; a missing place or time is refused",
+   "passed": true,
+   "detail": "map: Junction on McLeod Road میکلوڈ روڈ. 31 m from the point you chose. 4.47 km by road to Gate 3."
+  },
+  {
+   "title": "a request finds both drivers",
+   "passed": true,
+   "detail": "ranked: Danish Test, Bilal Test"
+  },
+  {
+   "title": "a second trip at almost the same time is refused",
+   "passed": true,
+   "detail": "4.0 s"
+  },
+  {
+   "title": "ask both drivers, withdraw one question and ask again",
+   "passed": true,
+   "detail": "8.2 s"
+  },
+  {
+   "title": "the driver accepts: the ride is full, the other question ends, contacts appear",
+   "passed": true,
+   "detail": "3.2 s"
+  },
+  {
+   "title": "the student gives the seat back and asks again",
+   "passed": true,
+   "detail": "5.5 s"
+  },
+  {
+   "title": "the route on the map, and the driver rejects",
+   "passed": true,
+   "detail": "6.4 s"
+  },
+  {
+   "title": "the driver changes the number of seats",
+   "passed": true,
+   "detail": "2.7 s"
+  },
+  {
+   "title": "a second student; the slider; both drivers accept",
+   "passed": true,
+   "detail": "23.1 s"
+  },
+  {
+   "title": "the driver takes a confirmed seat back, and a message leads to the request",
+   "passed": true,
+   "detail": "5.9 s"
+  },
+  {
+   "title": "after the departure the drivers complete their rides",
+   "passed": true,
+   "detail": "12.2 s"
+  },
+  {
+   "title": "name, usual place and password of the student",
+   "passed": true,
+   "detail": "16.5 s"
+  },
+  {
+   "title": "a changed vehicle has to wait for the Admin",
+   "passed": true,
+   "detail": "5.8 s"
+  },
+  {
+   "title": "the Admin rejects and approves a vehicle",
+   "passed": true,
+   "detail": "12.4 s"
+  },
+  {
+   "title": "the Admin gives a temporary password, which is not in the audit log",
+   "passed": true,
+   "detail": "11.4 s"
+  },
+  {
+   "title": "suspend, reactivate, close and change the role of accounts",
+   "passed": true,
+   "detail": "32.4 s"
+  },
+  {
+   "title": "the numbers of the dashboard are those of MySQL; every link of the Admin menu",
+   "passed": true,
+   "detail": "14.0 s"
+  },
+  {
+   "title": "a new offer and a new request for the Admin's checks",
+   "passed": true,
+   "detail": "11.1 s"
+  },
+  {
+   "title": "the Matching Lab: all six variants give the same answer",
+   "passed": true,
+   "detail": "3.4 s"
+  },
+  {
+   "title": "tables of rides and bookings; the Admin cancels a booking",
+   "passed": true,
+   "detail": "25.7 s"
+  },
+  {
+   "title": "the student cancels the request, and the driver the offer",
+   "passed": true,
+   "detail": "7.5 s"
+  },
+  {
+   "title": "another ride for the next check",
+   "passed": true,
+   "detail": "11.3 s"
+  },
+  {
+   "title": "the Admin cancels an offer and a request, and the people are told why",
+   "passed": true,
+   "detail": "10.4 s"
+  },
+  {
+   "title": "audit log, benchmark, road map and profile of the Admin",
+   "passed": true,
+   "detail": "26.0 s"
+  },
+  {
+   "title": "the profile and the vehicle form of the Driver",
+   "passed": true,
+   "detail": "17.3 s"
+  },
+  {
+   "title": "the button Close takes an error message away",
+   "passed": true,
+   "detail": "14.2 s"
+  },
+  {
+   "title": "another ride for the next check",
+   "passed": true,
+   "detail": "11.2 s"
+  },
+  {
+   "title": "every field of an offer can be edited while it has no passenger",
+   "passed": true,
+   "detail": "9.6 s"
+  },
+  {
+   "title": "the Driver answers on the Bookings page; the Admin looks and goes back",
+   "passed": true,
+   "detail": "25.5 s"
+  },
+  {
+   "title": "the last steps of the Admin: driver accounts, pages of the tables",
+   "passed": true,
+   "detail": "39.6 s"
+  },
+  {
+   "title": "login and menu with the keyboard only",
+   "passed": true,
+   "detail": "order: ['RouteMates', 'Email', 'Password', 'Log in', 'Create a Student account', 'import * as Vue from \"vue\"; globalThis.Vue = Vue; document.getElementById(\"esm-fallback\")?.remove(); document.getElementById(\"esm-fallback-style\")?.remove(); RouteMatesStudent loginEmailLike 2025cs999@student.uet.edu.pkPasswordLog inCreate a Student accountForgot your password? Ask the Admin of the project. RouteMates sends no emails. Connection lost. Trying to reconnect... Message too long The message is too large for WebSocket transmission. // Load DOMPurify for HTML sanitization // NOTE: Always use DOMPurify i"
+  },
+  {
+   "title": "the keyboard stays inside an open dialog, and Escape closes it",
+   "passed": true,
+   "detail": "4.1 s"
+  },
+  {
+   "title": "logout in one tab ends the other tab too, also after the Back button",
+   "passed": true,
+   "detail": "8.6 s"
+  },
+  {
+   "title": "after the login the wanted page opens, but never another website",
+   "passed": true,
+   "detail": "18.0 s"
+  },
+  {
+   "title": "the cookie is hidden from scripts and changes at the login; security headers",
+   "passed": true,
+   "detail": "4.5 s"
+  },
+  {
+   "title": "typed addresses of other portals, missing records and wrong addresses",
+   "passed": true,
+   "detail": "13.7 s"
+  },
+  {
+   "title": "a browser in New York still books in Lahore time",
+   "passed": true,
+   "detail": "7.9 s"
+  },
+  {
+   "title": "a lost connection and a slow network",
+   "passed": true,
+   "detail": "message while offline: False"
+  },
+  {
+   "title": "every menu link, map button, picker and Log out works on every page",
+   "passed": true,
+   "detail": "239 more controls used"
+  },
+  {
+   "title": "WCAG 2.1 A and AA rules of axe-core on 31 pages: no serious or critical problem",
+   "passed": true,
+   "detail": "{}"
+  },
+  {
+   "title": "31 pages at 8 sizes (248 views): nothing is cut off or wider than the window",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "title": "the menu of a phone opens and leads to a page",
+   "passed": true,
+   "detail": "3.3 s"
+  },
+  {
+   "title": "no error in the browser console during the whole test",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "title": "all rules between the tables hold after the whole test",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "title": "the log of the server has no email, password or traceback",
+   "passed": true,
+   "detail": "[] 0 tracebacks"
+  }
+ ],
+ "controls": [
+  [
+   "/",
+   "button",
+   "Create an account",
+   true
+  ],
+  [
+   "/",
+   "button",
+   "Log in",
+   true
+  ],
+  [
+   "/",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/admin",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Action",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Admin",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Details",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Reason",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Record",
+   true
+  ],
+  [
+   "/admin",
+   "sort",
+   "Time",
+   true
+  ],
+  [
+   "/admin/audit",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/audit",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/audit",
+   "button",
+   "Next page",
+   true
+  ],
+  [
+   "/admin/audit",
+   "button",
+   "Previous page",
+   true
+  ],
+  [
+   "/admin/audit",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin/audit",
+   "field",
+   "Search the log",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/audit",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Action",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Admin",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Details",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Reason",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Record",
+   true
+  ],
+  [
+   "/admin/audit",
+   "sort",
+   "Time",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "button",
+   "# students",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "button",
+   "Export CSV",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/benchmark",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Cancel booking",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Manage",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "field",
+   "Reason (required)",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "field",
+   "Status",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "field",
+   "Student, driver or email",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "Detour",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "Driver",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "Leaves",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "No.",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "Status",
+   true
+  ],
+  [
+   "/admin/bookings",
+   "sort",
+   "Student",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Approve account",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Approve vehicle",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Change to Student",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Deactivate account",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Manage",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Reactivate account",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Reject account",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Reject vehicle",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Reset password",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "button",
+   "Suspend account",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "field",
+   "Name or email",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "field",
+   "Reason (optional)",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "field",
+   "Reason (required)",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "field",
+   "Status",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "sort",
+   "Email",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "sort",
+   "Name",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "sort",
+   "Registered",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "sort",
+   "Status",
+   true
+  ],
+  [
+   "/admin/drivers",
+   "sort",
+   "Vehicle",
+   true
+  ],
+  [
+   "/admin/lab",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/lab",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/lab",
+   "button",
+   "Run the variants",
+   true
+  ],
+  [
+   "/admin/lab",
+   "field",
+   "Ride offer",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/lab",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/login",
+   "button",
+   "Log in",
+   true
+  ],
+  [
+   "/admin/login",
+   "field",
+   "Email",
+   true
+  ],
+  [
+   "/admin/login",
+   "field",
+   "Password",
+   true
+  ],
+  [
+   "/admin/login",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/admin/map",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/map",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/map",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/map",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/admin/map",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/admin/profile",
+   "button",
+   "Change password",
+   true
+  ],
+  [
+   "/admin/profile",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/profile",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/profile",
+   "button",
+   "Save name",
+   true
+  ],
+  [
+   "/admin/profile",
+   "field",
+   "Current password",
+   true
+  ],
+  [
+   "/admin/profile",
+   "field",
+   "Full name",
+   true
+  ],
+  [
+   "/admin/profile",
+   "field",
+   "New password",
+   true
+  ],
+  [
+   "/admin/profile",
+   "field",
+   "Repeat the new password",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/profile",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Cancel offer",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Cancel request",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Manage",
+   true
+  ],
+  [
+   "/admin/rides",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/rides",
+   "field",
+   "Driver, email or place",
+   true
+  ],
+  [
+   "/admin/rides",
+   "field",
+   "Reason (required)",
+   true
+  ],
+  [
+   "/admin/rides",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin/rides",
+   "field",
+   "Status",
+   true
+  ],
+  [
+   "/admin/rides",
+   "field",
+   "Student, email or place",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/rides",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Driver",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Leaves",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "No.",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Pickup",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Seats free",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Start",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Status",
+   true
+  ],
+  [
+   "/admin/rides",
+   "sort",
+   "Student",
+   true
+  ],
+  [
+   "/admin/rides",
+   "tab",
+   "Ride offers",
+   true
+  ],
+  [
+   "/admin/rides",
+   "tab",
+   "Ride requests",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Approve account",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Change to Driver",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Deactivate account",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "I have written it down",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Manage",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Reactivate account",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Reject account",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Reset password",
+   true
+  ],
+  [
+   "/admin/students",
+   "button",
+   "Suspend account",
+   true
+  ],
+  [
+   "/admin/students",
+   "field",
+   "Name or email",
+   true
+  ],
+  [
+   "/admin/students",
+   "field",
+   "Reason (optional)",
+   true
+  ],
+  [
+   "/admin/students",
+   "field",
+   "Reason (required)",
+   true
+  ],
+  [
+   "/admin/students",
+   "field",
+   "Records per page:",
+   true
+  ],
+  [
+   "/admin/students",
+   "field",
+   "Status",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/audit",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/benchmark",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/bookings",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/drivers",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/lab",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/map",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/profile",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/rides",
+   true
+  ],
+  [
+   "/admin/students",
+   "link",
+   "/admin/students",
+   true
+  ],
+  [
+   "/admin/students",
+   "sort",
+   "Email",
+   true
+  ],
+  [
+   "/admin/students",
+   "sort",
+   "Name",
+   true
+  ],
+  [
+   "/admin/students",
+   "sort",
+   "Registered",
+   true
+  ],
+  [
+   "/admin/students",
+   "sort",
+   "Status",
+   true
+  ],
+  [
+   "/driver",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver",
+   "button",
+   "Offer a Ride",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/offers/#",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Accept",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Cancel this seat",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "button",
+   "Reject",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/offers/#",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/bookings",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/login",
+   "button",
+   "Log in",
+   true
+  ],
+  [
+   "/driver/login",
+   "field",
+   "Email",
+   true
+  ],
+  [
+   "/driver/login",
+   "field",
+   "Password",
+   true
+  ],
+  [
+   "/driver/login",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/driver/login",
+   "link",
+   "/driver/register",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/offers/#",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/notifications",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Change something",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Date",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Departure time",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Go to Vehicle",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Publish offer",
+   true
+  ],
+  [
+   "/driver/offer",
+   "button",
+   "Review my offer",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "Area",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "Date",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "Departure time",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "Free seats",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "L: longest detour",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "Name of this place",
+   true
+  ],
+  [
+   "/driver/offer",
+   "field",
+   "R: farthest pickup by road",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/offer",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/offer",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/driver/offer",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/driver/offers",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/offers",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/offers",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/offers",
+   "button",
+   "Offer a Ride",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/offers/#",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/offers",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Accept",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Cancel offer",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Cancel this seat",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Edit",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Mark as completed",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "My Ride Offers",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Refresh",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Reject",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "button",
+   "Show this route",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/driver/offers/#",
+   "slider",
+   "Longest detour shown",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Back to the offer",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Change something",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Date",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Departure time",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Review my offer",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "button",
+   "Save changes",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "Area",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "Date",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "Departure time",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "Free seats",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "L: longest detour",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "Name of this place",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "field",
+   "R: farthest pickup by road",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/driver/offers/#/edit",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/driver/profile",
+   "button",
+   "Change password",
+   true
+  ],
+  [
+   "/driver/profile",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/profile",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/profile",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/profile",
+   "button",
+   "Save name and place",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "Area",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "Current password",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "Full name",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "Name of this place",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "New password",
+   true
+  ],
+  [
+   "/driver/profile",
+   "field",
+   "Repeat the new password",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/profile",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/driver/profile",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/driver/profile",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/driver/register",
+   "button",
+   "Car",
+   true
+  ],
+  [
+   "/driver/register",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/driver/register",
+   "button",
+   "Create account",
+   true
+  ],
+  [
+   "/driver/register",
+   "button",
+   "Go to the login",
+   true
+  ],
+  [
+   "/driver/register",
+   "button",
+   "Motorcycle",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Color",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Full name",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Make",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Model",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Passenger seats without the driver",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Password",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Repeat the password",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "UET email",
+   true
+  ],
+  [
+   "/driver/register",
+   "field",
+   "Vehicle registration number",
+   true
+  ],
+  [
+   "/driver/register",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/driver/register",
+   "link",
+   "/driver/login",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Car",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Motorcycle",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Replace vehicle",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "button",
+   "Send to the Admin",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "field",
+   "Color",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "field",
+   "Make",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "field",
+   "Model",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "field",
+   "Passenger seats without the driver",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "field",
+   "Vehicle registration number",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver/bookings",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver/offer",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver/offers",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver/profile",
+   true
+  ],
+  [
+   "/driver/vehicle",
+   "link",
+   "/driver/vehicle",
+   true
+  ],
+  [
+   "/student",
+   "button",
+   "Find a Ride",
+   true
+  ],
+  [
+   "/student",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student",
+   "link",
+   "/student/requests/#",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Change something",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Date",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Departure time",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Find matching rides",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student/find",
+   "button",
+   "Review my request",
+   true
+  ],
+  [
+   "/student/find",
+   "field",
+   "Area",
+   true
+  ],
+  [
+   "/student/find",
+   "field",
+   "Date",
+   true
+  ],
+  [
+   "/student/find",
+   "field",
+   "Departure time",
+   true
+  ],
+  [
+   "/student/find",
+   "field",
+   "Name of this place",
+   true
+  ],
+  [
+   "/student/find",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student/find",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student/find",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student/find",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student/find",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/student/find",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/student/login",
+   "button",
+   "Log in",
+   true
+  ],
+  [
+   "/student/login",
+   "field",
+   "Email",
+   true
+  ],
+  [
+   "/student/login",
+   "field",
+   "Password",
+   true
+  ],
+  [
+   "/student/login",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/student/login",
+   "link",
+   "/student/register",
+   true
+  ],
+  [
+   "/student/notifications",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student/notifications",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student/notifications",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student/notifications",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student/notifications",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student/notifications",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student/notifications",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student/notifications",
+   "link",
+   "/student/requests/#",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Change password",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Close",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student/profile",
+   "button",
+   "Save name and place",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "Area",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "Current password",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "Full name",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "Name of this place",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "New password",
+   true
+  ],
+  [
+   "/student/profile",
+   "field",
+   "Repeat the new password",
+   true
+  ],
+  [
+   "/student/profile",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student/profile",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student/profile",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student/profile",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student/profile",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/student/profile",
+   "map",
+   "Zoom out",
+   true
+  ],
+  [
+   "/student/register",
+   "button",
+   "Create account",
+   true
+  ],
+  [
+   "/student/register",
+   "button",
+   "Go to the login",
+   true
+  ],
+  [
+   "/student/register",
+   "field",
+   "Full name",
+   true
+  ],
+  [
+   "/student/register",
+   "field",
+   "Password",
+   true
+  ],
+  [
+   "/student/register",
+   "field",
+   "Repeat the password",
+   true
+  ],
+  [
+   "/student/register",
+   "field",
+   "UET email",
+   true
+  ],
+  [
+   "/student/register",
+   "link",
+   "/",
+   true
+  ],
+  [
+   "/student/register",
+   "link",
+   "/student/login",
+   true
+  ],
+  [
+   "/student/requests",
+   "button",
+   "Find a Ride",
+   true
+  ],
+  [
+   "/student/requests",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student/requests",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student/requests",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student/requests",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student/requests",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student/requests",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student/requests",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student/requests",
+   "link",
+   "/student/requests/#",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Ask for a seat",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Cancel my seat",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Cancel request",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Cancel this request",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Go back",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Log out",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Menu",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Messages",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "My Ride Requests",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Refresh",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "button",
+   "Withdraw my question",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "link",
+   "/student",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "link",
+   "/student/find",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "link",
+   "/student/profile",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "link",
+   "/student/requests",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "map",
+   "Zoom in",
+   true
+  ],
+  [
+   "/student/requests/#",
+   "map",
+   "Zoom out",
+   true
+  ]
+ ],
+ "axe": {}
+}

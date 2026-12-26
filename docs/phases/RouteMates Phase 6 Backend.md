@@ -2,18 +2,27 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md). The data structures, variants and hand-calculated cases here are still valid.
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. The DSA parts, their rules and the small maps here are unchanged. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
+> **Changed on 26 Dec 2026:** Luqman decided that an AI assistant writes the DSA code. Where this page says that
+> the students write it themselves, that was the earlier plan. See [the DSA guide](../dsa-study-guide.md).
+
 ## 1. Objective
 
-Build the RouteMates backend: six data structures, five algorithms and six matching variants written by hand in Python, with Flask and SQLite around them.
+Build the RouteMates backend: six data structures, five algorithms and six matching variants written by hand in Python, with NiceGUI and MySQL around them.
 
 **This phase holds the graded work.** The course guidelines say students must implement core DSA concepts themselves and be able to explain their code. The SaaS example recommends AI for the whole backend, so RouteMates divides the work differently:
 
 | Part | Who writes it | What AI may do |
 | --- | --- | --- |
 | Data structures, algorithms, matching variants | You | Explain ideas, ask you questions, review your code, write tests |
-| Flask, SQLite, CSV loading | You or AI | Write code that you then read and understand |
+| NiceGUI, MySQL, CSV loading | You or AI | Write code that you then read and understand |
 
-Technology: Python 3.12, Flask and SQLite. No MERN stack, because the course requires Python.
+Technology: Python 3.12, NiceGUI and MySQL. No MERN stack, because the course requires Python.
 
 ## 2. Development Approach
 
@@ -22,7 +31,7 @@ Build from the bottom up. Each step uses only parts that are already tested.
 1. Data structures
 2. Algorithms
 3. Matching variants
-4. SQLite storage and CSV loading
+4. MySQL storage and CSV loading
 5. Flask addresses
 6. Connection to the frontend
 
@@ -50,7 +59,7 @@ backend/
 ├── algorithms/         (Dijkstra, BFS, haversine, merge sort, binary search)
 ├── matching/           (detour formula, grid index, variants A to D)
 ├── services/           (students, undo, request queue, results)
-├── storage/            (SQLite and CSV loading)
+├── storage/            (MySQL and CSV loading)
 ├── routes/             (Flask addresses)
 ├── data/               (CSV files and the database)
 ├── scripts/            (map export from Phase 5)
@@ -60,13 +69,7 @@ backend/
 
 The starter files are in this repository, in `docs/starter/backend/`. They are empty outlines: each function has a name and a short description, and raises `NotImplementedError` until you write it. They contain no solutions.
 
-Copy them into `backend/` once, before you write any code. From the main `routemates` folder, run:
-
-```
-xcopy docs\starter\backend backend /E /I
-```
-
-This adds `core/`, `algorithms/`, `matching/`, `storage/`, `tests/test_course_rules.py` and `pytest.ini`. From then on, work only in `backend/`. If xcopy asks to overwrite a file, answer No, because your version is newer.
+They are already copied into `backend/`. Work only there.
 
 The outlines are a suggestion. You may change a name or a parameter, as long as you change it everywhere. You will need to add the optional radius, pruning and early stop to the Dijkstra function yourself. `services/`, `routes/`, `app.py` and `config.py` are not in the starter, because AI may help you build them.
 
@@ -75,7 +78,7 @@ The outlines are a suggestion. You may change a name or a parameter, as long as 
 - Do not use dict, set, heapq, deque, bisect, `sorted()` or `.sort()`. Do not use a graph library.
 - A Python list may be used as a plain array, for example inside the heap or as the buckets of the hash table.
 - Write your own hash function. Do not use Python’s `hash()`.
-- No Flask, SQLite or file reading in these folders.
+- No NiceGUI, MySQL or file reading in these folders.
 - Every function has a short comment with its time complexity.
 
 `test_course_rules.py` fails if one of these banned shortcuts appears, including `hash()`. It can’t recognise every possible trick, so the rules still depend on you.
@@ -163,7 +166,7 @@ Objective: Keep student records safe and connect the structures to real actions.
 | Module | Required functionality |
 | --- | --- |
 | 1. Map loader | Read nodes.csv, edges.csv, areas.csv and map_info.csv. Give each junction a number from 0, using your hash table to look up its id. Use `uet_id` as UET everywhere. Build the graph and the reversed graph. Stop with a clear message if a road names an unknown junction or has a negative length, or if the number of junctions, the number of roads or their total length differs from map_info.csv |
-| 2. Student storage | Save, update, delete and load students in SQLite, with the registration number as the unique key |
+| 2. Student storage | Save, update, delete and load students in MySQL, with the registration number as the unique key |
 | 3. Student service | Load all students into your hash table at the start. Searches use the hash table, not SQL |
 | 4. Undo service | Push the opposite of each change to the stack. Undo works for add, edit and delete, and for R and L |
 | 5. Request service | Put requests in the queue and process the one at the front |
@@ -173,7 +176,7 @@ When the server starts, run these once: load the map, run BFS, run reverse Dijks
 
 Important implementation notes:
 
-- Save to SQLite first, then change the hash table, so that both stay the same if saving fails.
+- Save to MySQL first, then change the hash table, so that both stay the same if saving fails.
 - Update the grid when a student is added, moved or deleted.
 - Two visitors can send requests at the same time. Use one lock around every change to the students, limits, queue and undo history, and around matching.
 - Build the route from the `points` of the roads used, as `[latitude, longitude]` pairs. If a road has no points, use its two junctions.
@@ -214,7 +217,7 @@ Build the same addresses that `js/api.js` uses in Phase 4. If you change one, ch
 
 ### B. Database
 
-One table is enough: students, with registration number (unique), name, junction number from the map file, area, role and seats. Use `?` placeholders in every SQL statement, never text joined together.
+One table is enough: students, with registration number (unique), name, junction number from the map file, area, role and seats. Use `%s` placeholders in every SQL statement, never text joined together.
 
 ### C. Validation and errors
 
@@ -322,7 +325,7 @@ Correct answers with R = 4000 and L = 2000:
 Run the tests from the main `routemates` folder:
 
 ```
-.venv\Scripts\python -m pytest backend
+.venv\Scripts\python -m pytest
 ```
 
 ### Test the complete workflow
@@ -368,10 +371,10 @@ If a test fails, never change the expected answer. Show me the map, the limits a
 For each test, add one short comment that says what it checks.
 ```
 
-### Prompt 4: Builder, for Flask and SQLite only
+### Prompt 4: Builder, for NiceGUI and MySQL only
 
 ```text
-I am building RouteMates, a carpool matching website for UET Lahore students, with Python 3.12, Flask and SQLite.
+I am building RouteMates, a carpool matching website for UET Lahore students, with Python 3.12, NiceGUI and MySQL.
 
 Read README.md, backend/README.md, frontend/README.md and frontend/js/api.js first.
 
@@ -384,7 +387,7 @@ IMPORTANT INSTRUCTIONS
 3. Search students through my hash table, sort with my merge sort and filter with my binary search. Do not use SQL, dict or sorted() for these jobs.
 4. Follow the addresses and JSON format in frontend/js/api.js exactly.
 5. Validate every value and use the error codes in backend/README.md.
-6. Use ? placeholders in SQL.
+6. Use %s placeholders in SQL.
 7. Protect shared data with one lock, because two visitors can send requests at the same time.
 8. Do not add login, email, payments or a new library.
 9. Work on this one module only.

@@ -1,0 +1,924 @@
+file,test,result,seconds
+test_accounts,test_accepted_email[2025cs999@student.uet.edu.pk],PASS,0.03
+test_accounts,test_accepted_email[ 2025CS999@Student.UET.edu.pk ],PASS,0.00
+test_accounts,test_refused_email[2025ee999@student.uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[2025cs999@gmail.com],PASS,0.00
+test_accounts,test_refused_email[2025cs999@uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[student999@student.uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[2025cs35@student.uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[2025cs999@student.uet.edu.pk.evil.com],PASS,0.00
+test_accounts,test_refused_email[2025cs999@student-uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[x2025cs999@student.uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[2025cs999@student.uet.edu.pk\nx],PASS,0.00
+test_accounts,test_refused_email[\u0662\u0660\u0662\u0665cs999@student.uet.edu.pk],PASS,0.00
+test_accounts,test_refused_email[],PASS,0.00
+test_accounts,test_refused_email[None],PASS,0.00
+test_accounts,test_refused_password[short1-short1],PASS,0.00
+test_accounts,test_refused_password[onlyletters-onlyletters],PASS,0.00
+test_accounts,test_refused_password[1234567890-1234567890],PASS,0.00
+test_accounts,test_refused_password[good-pass-1-good-pass-2],PASS,0.00
+test_accounts,test_refused_password[2025cs999-x-2025cs999-x],PASS,0.00
+test_accounts,test_refused_password[password5-repeated5],PASS,0.00
+test_accounts,test_refused_password[-],PASS,0.00
+test_accounts,test_refused_password[None-None],PASS,0.01
+test_accounts,test_register_approve_login_logout,PASS,0.67
+test_accounts,test_one_email_has_one_role,PASS,0.41
+test_accounts,test_wrong_portal_wrong_password_and_unknown_email,PASS,0.83
+test_accounts,test_too_many_logins,PASS,0.92
+test_accounts,test_too_many_logins_from_one_address,PASS,4.51
+test_accounts,test_session_ends_after_idle_time_and_after_its_full_time,PASS,0.79
+test_accounts,test_suspended_account_stops_at_once[suspend],PASS,0.94
+test_accounts,test_suspended_account_stops_at_once[deactivate],PASS,0.86
+test_accounts,test_change_password_signs_out_other_devices,PASS,1.09
+test_accounts,test_only_one_admin,PASS,0.45
+test_accounts,test_profile_changes_only_the_own_name_and_place,PASS,0.32
+test_accounts,test_wrong_vehicle[change0-car or motorcycle],PASS,0.01
+test_accounts,test_wrong_vehicle[change1-make],PASS,0.01
+test_accounts,test_wrong_vehicle[change2-model],PASS,0.01
+test_accounts,test_wrong_vehicle[change3-color],PASS,0.01
+test_accounts,test_wrong_vehicle[change4-registration],PASS,0.01
+test_accounts,test_wrong_vehicle[change5-letters and numbers],PASS,0.01
+test_accounts,test_wrong_vehicle[change6-whole number],PASS,0.01
+test_accounts,test_wrong_vehicle[change7-whole number],PASS,0.01
+test_accounts,test_wrong_vehicle[change8-whole number],PASS,0.01
+test_accounts,test_wrong_vehicle[change9-whole number],PASS,0.01
+test_accounts,test_wrong_vehicle[change10-whole number],PASS,0.00
+test_accounts,test_wrong_vehicle[change11-exactly one],PASS,0.00
+test_accounts,test_vehicle_waits_until_the_account_is_approved,PASS,0.44
+test_accounts,test_replace_vehicle_keeps_history_and_waits_for_the_admin,PASS,0.40
+test_accounts,test_a_number_plate_has_one_current_owner,PASS,0.28
+test_admin_and_storage,test_dashboard_counts_real_rows,PASS,1.08
+test_admin_and_storage,test_account_steps_and_audit_log,PASS,0.33
+test_admin_and_storage,test_suspending_a_driver_frees_the_students,PASS,0.54
+test_admin_and_storage,test_role_change_needs_closed_rides_and_keeps_history,PASS,0.64
+test_admin_and_storage,test_admin_cancels_records_with_a_reason,PASS,0.73
+test_admin_and_storage,test_reset_password_of_a_student,PASS,0.91
+test_admin_and_storage,test_only_the_admin_can_use_admin_actions,PASS,2.12
+test_admin_and_storage,test_lists_hide_password_hashes,PASS,0.90
+test_admin_and_storage,test_search_and_filter,PASS,0.50
+test_admin_and_storage,test_database_rules,PASS,1.10
+test_admin_and_storage,test_a_failed_transaction_leaves_nothing,PASS,0.37
+test_admin_and_storage,test_migrations_run_once,PASS,0.19
+test_admin_and_storage,test_records_survive_a_new_connection,PASS,0.29
+test_admin_and_storage,test_clear_messages_when_mysql_is_not_available,PASS,2.04
+test_admin_and_storage,test_clear_message_for_a_wrong_password,PASS,0.21
+test_admin_and_storage,test_snap_and_routes,PASS,0.02
+test_admin_and_storage,test_broken_map_files_are_refused[missing],PASS,0.01
+test_admin_and_storage,test_broken_map_files_are_refused[total],PASS,0.01
+test_admin_and_storage,test_broken_map_files_are_refused[unknown junction],PASS,0.01
+test_admin_and_storage,test_bfs_must_agree_with_the_export,PASS,0.02
+test_pages,test_every_page_is_listed_here,PASS,0.61
+test_pages,test_open_pages,PASS,0.68
+test_pages,test_without_login_every_portal_page_leads_to_the_login,PASS,0.77
+test_pages,test_a_role_opens_only_its_own_pages[STUDENT],PASS,2.58
+test_pages,test_a_role_opens_only_its_own_pages[DRIVER],PASS,2.66
+test_pages,test_a_role_opens_only_its_own_pages[ADMIN],PASS,2.49
+test_pages,test_wrong_login_stays_outside,PASS,0.85
+test_pages,test_suspended_student_loses_the_open_portal,PASS,1.08
+test_pages,test_records_of_others_look_missing,PASS,1.27
+test_pages,test_student_books_through_the_page,PASS,1.66
+test_pages,test_typed_html_is_shown_as_text,PASS,1.48
+test_pages,test_health,PASS,0.43
+test_rides,test_wrong_offer[change0-from 1 to 3],PASS,0.28
+test_rides,test_wrong_offer[change1-from 1 to 3],PASS,0.32
+test_rides,"test_wrong_offer[change2-R, the pickup]",PASS,0.23
+test_rides,"test_wrong_offer[change3-R, the pickup]",PASS,0.27
+test_rides,"test_wrong_offer[change4-L, the extra]",PASS,0.25
+test_rides,"test_wrong_offer[change5-L, the extra]",PASS,0.28
+test_rides,test_wrong_times_and_places,PASS,0.40
+test_rides,test_trips_of_one_person_may_not_overlap,PASS,0.67
+test_rides,test_matches_are_the_hand_calculated_ones,PASS,1.17
+test_rides,test_time_window_is_checked_apart_from_the_roads,PASS,0.58
+test_rides,test_student_sees_the_best_offer_first,PASS,0.91
+test_rides,test_book_accept_complete,PASS,0.98
+test_rides,test_motorcycle_takes_exactly_one_passenger,PASS,1.82
+test_rides,test_same_seat_cannot_be_booked_twice_by_one_student,PASS,0.57
+test_rides,test_reject,PASS,0.70
+test_rides,test_accepting_twice_takes_one_seat,PASS,0.69
+test_rides,test_booking_that_does_not_fit_is_refused,PASS,0.49
+test_rides,test_first_accepted_seat_cancels_the_other_questions,PASS,0.60
+test_rides,test_cancelled_offer_frees_its_students,PASS,0.80
+test_rides,test_cancelled_request_gives_the_seat_back,PASS,0.54
+test_rides,test_edit_offer_never_breaks_a_booking,PASS,0.79
+test_rides,test_nothing_can_be_cancelled_after_the_ride_left,PASS,0.65
+test_rides,test_nobody_can_touch_records_of_others,PASS,1.79
+test_rides,test_many_students_and_the_last_seats[0],PASS,2.03
+test_rides,test_many_students_and_the_last_seats[1],PASS,1.87
+test_rides,test_many_students_and_the_last_seats[2],PASS,2.29
+test_rides,test_double_click_books_once,PASS,0.62
+test_rides,test_two_drivers_accept_the_same_student,PASS,1.21
+test_rides,test_accept_cancel_and_suspend_together_keep_the_seats_right,PASS,1.42
+test_rides,test_sql_in_text_stays_text,PASS,0.47
+test_scripts_and_real_map,test_create_one_admin_and_reset_the_password,PASS,0.74
+test_scripts_and_real_map,test_admin_cannot_take_a_student_address,PASS,0.10
+test_scripts_and_real_map,test_backup_and_restore,PASS,0.72
+test_scripts_and_real_map,test_demo_data_gives_matches_on_the_real_map,PASS,18.09
+test_scripts_and_real_map,test_every_area_has_a_connected_route_to_gate_3,PASS,7.80
+test_scripts_and_real_map,test_gate_3_is_reached_only_on_its_own_side_of_the_road,PASS,0.66
+test_algorithms,test_bfs_first_map_only_junction_6_cannot_reach_uet,PASS,0.01
+test_algorithms,test_bfs_second_map_separate_piece,PASS,0.01
+test_algorithms,test_bfs_single_junction,PASS,0.00
+test_algorithms,test_dijkstra_first_map_from_the_driver,PASS,0.00
+test_algorithms,test_reverse_dijkstra_first_map,PASS,0.01
+test_algorithms,test_dijkstra_counts_a_junction_once_even_with_old_heap_entries,PASS,0.00
+test_algorithms,test_dijkstra_zero_length_road_and_loop,PASS,0.00
+test_algorithms,test_path_gives_road_numbers_in_travel_order,PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[0],PASS,0.02
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[1],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[2],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[3],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[4],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[5],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[6],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[7],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[8],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[9],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[10],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[11],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[12],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[13],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[14],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[15],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[16],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[17],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[18],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[19],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[20],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[21],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[22],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[23],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[24],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[25],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[26],PASS,0.01
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[27],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[28],PASS,0.00
+test_algorithms,test_dijkstra_bfs_and_path_on_random_maps[29],PASS,0.00
+test_algorithms,test_haversine_known_distances,PASS,0.00
+test_algorithms,test_haversine_is_the_same_both_ways,PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values0],PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values1],PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values2],PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values3],PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values4],PASS,0.00
+test_algorithms,test_merge_sort_small_lists[values5],PASS,0.00
+test_algorithms,test_merge_sort_is_stable,PASS,0.00
+test_algorithms,test_merge_sort_with_a_key_of_three_values,PASS,0.00
+test_algorithms,test_merge_sort_random,PASS,0.03
+test_algorithms,test_count_up_to_with_equal_values[-1-0],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[0-0],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[1-1],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[2-1],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[3-4],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[4-4],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[5-5],PASS,0.00
+test_algorithms,test_count_up_to_with_equal_values[99-5],PASS,0.00
+test_algorithms,test_count_up_to_empty,PASS,0.00
+test_algorithms,test_detour_of_the_first_map[2000-12800-800],PASS,0.01
+test_algorithms,test_detour_of_the_first_map[3100-12100-1200],PASS,0.00
+test_algorithms,test_detour_of_the_first_map[1500-14400-1900],PASS,0.00
+test_algorithms,test_detour_of_the_first_map[3500-13400-2900],PASS,0.00
+test_algorithms,test_radius_includes_the_limit_and_leaves_the_rest_unknown,PASS,0.01
+test_algorithms,test_pruning_settles_a_junction_but_does_not_continue_from_it,PASS,0.01
+test_algorithms,test_early_stop_waits_until_the_wanted_junction_is_settled,PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[core/__init__.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[core/circular_queue.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[core/graph.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[core/hash_table.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[core/linked_list.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[core/min_heap.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[core/stack.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[algorithms/__init__.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[algorithms/bfs.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[algorithms/binary_search.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[algorithms/dijkstra.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[algorithms/haversine.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[algorithms/merge_sort.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[matching/__init__.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[matching/detour.py],PASS,0.00
+test_course_rules,test_no_built_in_shortcuts[matching/grid.py],PASS,0.01
+test_course_rules,test_no_built_in_shortcuts[matching/variants.py],PASS,0.01
+test_course_rules,test_checker_catches_shortcuts,PASS,0.00
+test_matching,test_hand_calculated_cases[D1-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D1-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D1-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D1-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D1-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D1-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D2-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D2-b],PASS,0.00
+test_matching,test_hand_calculated_cases[D2-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D2-c1],PASS,0.00
+test_matching,test_hand_calculated_cases[D2-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D2-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D3-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D4-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D4-b],PASS,0.00
+test_matching,test_hand_calculated_cases[D4-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D4-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D4-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D4-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D5-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D5-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D5-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D5-c1],PASS,0.00
+test_matching,test_hand_calculated_cases[D5-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D5-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D6-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D6-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D6-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D6-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D6-c2],PASS,0.00
+test_matching,test_hand_calculated_cases[D6-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D7-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D7-b],PASS,0.00
+test_matching,test_hand_calculated_cases[D7-c0],PASS,0.00
+test_matching,test_hand_calculated_cases[D7-c1],PASS,0.00
+test_matching,test_hand_calculated_cases[D7-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D7-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D8-d],PASS,0.02
+test_matching,test_hand_calculated_cases[D9-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D9-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D9-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D9-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D9-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D9-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D10-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D10-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D10-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D10-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D10-c2],PASS,0.00
+test_matching,test_hand_calculated_cases[D10-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D11-a],PASS,0.00
+test_matching,test_hand_calculated_cases[D11-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D11-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D11-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D11-c2],PASS,0.00
+test_matching,test_hand_calculated_cases[D11-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D13-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D13-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D13-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D13-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D13-c2],PASS,0.00
+test_matching,test_hand_calculated_cases[D13-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D14-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D14-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D14-c0],PASS,0.00
+test_matching,test_hand_calculated_cases[D14-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D14-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D14-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D15-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D15-b],PASS,0.00
+test_matching,test_hand_calculated_cases[D15-c0],PASS,0.00
+test_matching,test_hand_calculated_cases[D15-c1],PASS,0.00
+test_matching,test_hand_calculated_cases[D15-c2],PASS,0.00
+test_matching,test_hand_calculated_cases[D15-d],PASS,0.00
+test_matching,test_hand_calculated_cases[D16-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D16-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D16-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D16-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D16-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D16-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D17-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D17-b],PASS,0.00
+test_matching,test_hand_calculated_cases[D17-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D17-c1],PASS,0.00
+test_matching,test_hand_calculated_cases[D17-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D17-d],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-a],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-b],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-c0],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-c1],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-c2],PASS,0.01
+test_matching,test_hand_calculated_cases[D18-d],PASS,0.01
+test_matching,test_distances_and_detours_of_the_first_map[a],PASS,0.00
+test_matching,test_distances_and_detours_of_the_first_map[b],PASS,0.01
+test_matching,test_distances_and_detours_of_the_first_map[c0],PASS,0.01
+test_matching,test_distances_and_detours_of_the_first_map[c1],PASS,0.00
+test_matching,test_distances_and_detours_of_the_first_map[c2],PASS,0.01
+test_matching,test_distances_and_detours_of_the_first_map[d],PASS,0.01
+test_matching,test_random_maps_against_networkx[a],PASS,0.97
+test_matching,test_random_maps_against_networkx[b],PASS,0.50
+test_matching,test_random_maps_against_networkx[c0],PASS,0.55
+test_matching,test_random_maps_against_networkx[c1],PASS,0.58
+test_matching,test_random_maps_against_networkx[c2],PASS,0.44
+test_matching,test_random_maps_against_networkx[d],PASS,0.54
+test_matching,test_grid_keeps_two_students_in_one_cell_and_removes_one,PASS,0.00
+test_matching,test_grid_never_misses_someone_inside_the_circle,PASS,0.15
+test_matching,test_grid_with_a_huge_radius_is_quick,PASS,0.00
+test_matching,test_grid_refuses_to_remove_someone_who_is_not_there,PASS,0.00
+test_structures,test_list_empty,PASS,0.00
+test_structures,test_list_add_first_puts_newest_at_head,PASS,0.00
+test_structures,test_list_remove_first_middle_last[1-left0],PASS,0.00
+test_structures,test_list_remove_first_middle_last[2-left1],PASS,0.01
+test_structures,test_list_remove_first_middle_last[3-left2],PASS,0.00
+test_structures,test_list_remove_only_node_then_add_again,PASS,0.00
+test_structures,test_list_remove_takes_only_the_first_of_equal_values,PASS,0.00
+test_structures,test_list_find,PASS,0.00
+test_structures,test_stack_last_in_first_out,PASS,0.00
+test_structures,test_stack_pop_when_empty,PASS,0.00
+test_structures,test_stack_works_again_after_it_was_empty,PASS,0.00
+test_structures,test_queue_first_in_first_out,PASS,0.00
+test_structures,test_queue_dequeue_when_empty,PASS,0.00
+test_structures,test_queue_order_after_wrapping_around,PASS,0.00
+test_structures,test_queue_order_when_it_grows_after_wrapping,PASS,0.00
+test_structures,test_table_put_get_replace,PASS,0.00
+test_structures,test_table_with_one_bucket_still_works,PASS,0.00
+test_structures,test_table_remove,PASS,0.00
+test_structures,test_table_uses_text_numbers_and_grid_cells_as_keys,PASS,0.00
+test_structures,test_table_many_keys_against_a_dict,PASS,0.04
+test_structures,test_heap_empty_and_single,PASS,0.00
+test_structures,test_heap_equal_keys_and_values_that_cannot_be_compared,PASS,0.00
+test_structures,test_heap_1000_random_values_come_out_in_order,PASS,0.04
+test_structures,test_heap_push_and_pop_mixed,PASS,0.00
+test_structures,test_graph_one_way_road_and_its_reverse,PASS,0.00
+test_structures,test_graph_keeps_two_roads_between_the_same_junctions,PASS,0.00
+test_structures,test_empty_graph,PASS,0.00
+test_structures,test_structures_refuse_wrong_input,PASS,0.00
+test_structures,test_list_remove_says_whether_it_removed,PASS,0.00
+test_account_rules,test_a001_registration_saves_a_waiting_account[STUDENT],PASS,0.30
+test_account_rules,test_a001_registration_saves_a_waiting_account[DRIVER],PASS,0.29
+test_account_rules,test_a002_login_creates_a_session_and_stores_only_its_hash[STUDENT],PASS,0.56
+test_account_rules,test_a002_login_creates_a_session_and_stores_only_its_hash[DRIVER],PASS,0.42
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 wrong password-STUDENT],PASS,0.50
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 wrong password-DRIVER],PASS,0.50
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 wrong password-ADMIN],PASS,0.38
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-004 unknown email-STUDENT],PASS,0.47
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-004 unknown email-DRIVER],PASS,0.53
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-004 unknown email-ADMIN],PASS,0.34
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-005 empty email-STUDENT],PASS,0.46
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-005 empty email-DRIVER],PASS,0.46
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-005 empty email-ADMIN],PASS,0.33
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 empty password-STUDENT],PASS,0.40
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 empty password-DRIVER],PASS,0.91
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 empty password-ADMIN],PASS,0.65
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-007 both empty-STUDENT],PASS,0.69
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-007 both empty-DRIVER],PASS,0.70
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-007 both empty-ADMIN],PASS,0.61
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 password None-STUDENT],PASS,0.41
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 password None-DRIVER],PASS,0.42
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-006 password None-ADMIN],PASS,0.30
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-009 a space more-STUDENT],PASS,0.51
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-009 a space more-DRIVER],PASS,0.50
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-009 a space more-ADMIN],PASS,0.30
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 capitals-STUDENT],PASS,0.54
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 capitals-DRIVER],PASS,0.55
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[A-003 capitals-ADMIN],PASS,0.42
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[S-028 very long password-STUDENT],PASS,0.54
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[S-028 very long password-DRIVER],PASS,0.51
+test_account_rules,test_wrong_login_gives_one_answer_and_no_session[S-028 very long password-ADMIN],PASS,0.39
+test_account_rules,test_unusual_passwords_work_exactly_as_typed[A-008 special characters],PASS,0.63
+test_account_rules,test_unusual_passwords_work_exactly_as_typed[A-009 spaces],PASS,0.52
+test_account_rules,test_a010_a011_email_in_capitals_and_logout[STUDENT],PASS,0.70
+test_account_rules,test_a010_a011_email_in_capitals_and_logout[DRIVER],PASS,0.51
+test_account_rules,test_a013_a023_session_ends_exactly_at_its_limits[STUDENT],PASS,0.98
+test_account_rules,test_a013_a023_session_ends_exactly_at_its_limits[DRIVER],PASS,0.64
+test_account_rules,test_a013_a023_session_ends_exactly_at_its_limits[ADMIN],PASS,0.76
+test_account_rules,test_a_left_over_session_of_a_closed_account_is_worthless[STUDENT],PASS,0.52
+test_account_rules,test_a_left_over_session_of_a_closed_account_is_worthless[DRIVER],PASS,0.48
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[PENDING_APPROVAL-STUDENT],PASS,0.53
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[PENDING_APPROVAL-DRIVER],PASS,0.55
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[ACTIVE-STUDENT],PASS,0.57
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[ACTIVE-DRIVER],PASS,0.69
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[REJECTED-STUDENT],PASS,0.59
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[REJECTED-DRIVER],PASS,0.57
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[SUSPENDED-STUDENT],PASS,0.59
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[SUSPENDED-DRIVER],PASS,0.66
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[DEACTIVATED-STUDENT],PASS,0.45
+test_account_rules,test_a015_a016_a017_only_active_accounts_log_in[DEACTIVATED-DRIVER],PASS,0.79
+test_account_rules,test_a014_a024_five_failures_block_the_sixth_try_also_for_the_admin,PASS,3.10
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[STUDENT-DRIVER],PASS,0.62
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[STUDENT-ADMIN],PASS,0.72
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[DRIVER-STUDENT],PASS,0.56
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[DRIVER-ADMIN],PASS,0.75
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[ADMIN-STUDENT],PASS,0.69
+test_account_rules,test_a020_a021_a_login_works_only_in_its_own_portal[ADMIN-DRIVER],PASS,0.41
+test_account_rules,test_a027_registration_can_never_make_an_admin[STUDENT],PASS,0.26
+test_account_rules,test_a027_registration_can_never_make_an_admin[DRIVER],PASS,0.25
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-001],PASS,0.41
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-002],PASS,0.44
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-003],PASS,0.47
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-004],PASS,0.54
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-005],PASS,0.55
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-006],PASS,0.41
+test_account_rules,test_valid_email_is_registered_in_small_letters[B-015 capitals],PASS,0.41
+test_account_rules,test_invalid_email_saves_nothing[B-007],PASS,0.21
+test_account_rules,test_invalid_email_saves_nothing[B-008],PASS,0.25
+test_account_rules,test_invalid_email_saves_nothing[B-009],PASS,0.19
+test_account_rules,test_invalid_email_saves_nothing[B-010],PASS,0.18
+test_account_rules,test_invalid_email_saves_nothing[B-011],PASS,0.23
+test_account_rules,test_invalid_email_saves_nothing[B-012],PASS,0.24
+test_account_rules,test_invalid_email_saves_nothing[B-013],PASS,0.15
+test_account_rules,test_invalid_email_saves_nothing[B-014],PASS,0.18
+test_account_rules,test_invalid_email_saves_nothing[B-015],PASS,0.28
+test_account_rules,test_invalid_email_saves_nothing[B-016],PASS,0.20
+test_account_rules,test_invalid_email_saves_nothing[B-017],PASS,0.18
+test_account_rules,test_invalid_email_saves_nothing[B-018],PASS,0.20
+test_account_rules,test_invalid_email_saves_nothing[B-019],PASS,0.17
+test_account_rules,test_invalid_email_saves_nothing[B-020],PASS,0.26
+test_account_rules,test_invalid_email_saves_nothing[B-021],PASS,0.30
+test_account_rules,test_invalid_email_saves_nothing[B-022],PASS,0.21
+test_account_rules,test_invalid_email_saves_nothing[B-023],PASS,0.29
+test_account_rules,test_invalid_email_saves_nothing[B-023 space],PASS,0.23
+test_account_rules,test_invalid_email_saves_nothing[B-024],PASS,0.24
+test_account_rules,test_invalid_email_saves_nothing[B-024 None],PASS,0.17
+test_account_rules,test_invalid_email_saves_nothing[B-024 spaces],PASS,0.40
+test_account_rules,test_invalid_email_saves_nothing[B-025],PASS,0.21
+test_account_rules,test_invalid_email_saves_nothing[B-022 line],PASS,0.24
+test_account_rules,test_invalid_email_saves_nothing[B-010 dash],PASS,0.32
+test_account_rules,test_invalid_email_saves_nothing[B-018 other digits],PASS,0.39
+test_account_rules,test_invalid_email_saves_nothing[B-021 null],PASS,0.19
+test_account_rules,test_c004_to_c007_every_status_with_every_action[STUDENT],PASS,5.37
+test_account_rules,test_c004_to_c007_every_status_with_every_action[DRIVER],PASS,5.95
+test_account_rules,test_c004_unknown_action_and_missing_account,PASS,0.43
+test_account_rules,test_c008_c012_closed_account_keeps_history_and_its_email[STUDENT],PASS,0.90
+test_account_rules,test_c008_c012_closed_account_keeps_history_and_its_email[DRIVER],PASS,0.99
+test_account_rules,test_c009_c010_c011_one_email_one_account[STUDENT-STUDENT],PASS,0.41
+test_account_rules,test_c009_c010_c011_one_email_one_account[STUDENT-DRIVER],PASS,0.37
+test_account_rules,test_c009_c010_c011_one_email_one_account[DRIVER-STUDENT],PASS,0.42
+test_account_rules,test_c009_c010_c011_one_email_one_account[DRIVER-DRIVER],PASS,0.55
+test_account_rules,test_c014_nobody_changes_their_own_role_or_status[STUDENT],PASS,0.46
+test_account_rules,test_c014_nobody_changes_their_own_role_or_status[DRIVER],PASS,0.45
+test_account_rules,test_c015_c016_role_change_waits_for_open_rides,PASS,0.77
+test_account_rules,test_longest_values_fit_the_columns,PASS,0.27
+test_account_rules,test_password_length_limits,PASS,0.01
+test_concurrency,test_two_students_and_one_seat[X-001 last car seat],PASS,3.37
+test_concurrency,test_two_students_and_one_seat[X-003 motorcycle],PASS,3.38
+test_concurrency,test_accepting_against_something_else[X-005 student cancels],PASS,3.09
+test_concurrency,test_accepting_against_something_else[X-005 student cancels the request],PASS,3.40
+test_concurrency,test_accepting_against_something_else[X-006 driver cancels the offer],PASS,3.13
+test_concurrency,test_accepting_against_something_else[X-007 Admin suspends the student],PASS,3.34
+test_concurrency,test_accepting_against_something_else[X-007 Admin suspends the driver],PASS,3.02
+test_concurrency,test_accepting_against_something_else[driver rejects],PASS,3.70
+test_concurrency,test_accepting_against_something_else[driver changes the seats],PASS,3.65
+test_concurrency,test_accepting_against_something_else[Admin cancels the booking],PASS,3.12
+test_concurrency,test_booking_while_the_offer_disappears,PASS,2.73
+test_concurrency,test_x008_two_admin_windows_change_the_same_account,PASS,1.12
+test_concurrency,test_concurrent_deactivation_happens_once,PASS,0.82
+test_concurrency,test_double_registration_makes_one_account[STUDENT],PASS,0.38
+test_concurrency,test_double_registration_makes_one_account[DRIVER],PASS,0.49
+test_concurrency,test_student_and_driver_registration_with_one_email,PASS,0.28
+test_concurrency,test_x009_double_clicks,PASS,0.88
+test_concurrency,test_x010_two_sessions_of_one_account,PASS,0.73
+test_concurrency,test_many_logins_at_once,PASS,2.60
+test_concurrency,test_drivers_change_offers_while_students_book,PASS,2.16
+test_config,test_wrong_setting[PORT-web],PASS,0.17
+test_config,test_wrong_setting[PORT-0],PASS,0.15
+test_config,test_wrong_setting[PORT-70000],PASS,0.16
+test_config,test_wrong_setting[PORT--1],PASS,0.15
+test_config,test_wrong_setting[MYSQLPORT-33.06],PASS,0.14
+test_config,test_wrong_setting[MAX_CAR_PASSENGERS-15],PASS,0.13
+test_config,test_wrong_setting[MAX_CAR_PASSENGERS-many],PASS,0.14
+test_config,test_wrong_setting[COOKIE_SECURE-true],PASS,0.15
+test_config,test_wrong_setting[STUDENT_EMAIL_PATTERN-([],PASS,0.14
+test_config,test_short_storage_secret[],PASS,1.97
+test_config,test_short_storage_secret[too-short],PASS,2.02
+test_config,test_defaults_are_used_for_empty_settings,PASS,0.34
+test_config,test_production_defaults_are_safe,PASS,0.15
+test_database,test_r001_r002_a_new_database_and_a_second_start,PASS,0.88
+test_database,test_r014_every_required_column_refuses_null,PASS,3.62
+test_database,test_r010_r013_every_foreign_key_refuses_a_missing_parent,PASS,1.59
+test_database,test_r016_every_check_rule_refuses_a_wrong_value,PASS,1.42
+test_database,test_r011_r012_r015_every_unique_rule,PASS,1.89
+test_database,test_r023_the_important_searches_use_an_index,PASS,1.03
+test_database,test_r024_the_table_of_the_first_version_is_left_alone,PASS,0.23
+test_database,test_r025_a_failed_migration_is_not_marked_as_done_and_can_be_repeated,PASS,0.73
+test_database,test_two_applications_that_start_together,PASS,1.00
+test_database,test_r017_r018_an_error_after_half_of_an_acceptance_undoes_all,PASS,1.92
+test_database,test_r019_r020_the_connection_dies_during_a_booking,PASS,1.46
+test_database,test_a_deadlock_is_repeated_and_nothing_happens_twice,PASS,0.16
+test_database,test_a_real_deadlock_becomes_a_busy_error,PASS,0.43
+test_database,test_r021_connections_are_closed_after_success_and_failure,PASS,2.82
+test_database,test_messages_never_show_sql_or_passwords,PASS,2.27
+test_database,test_v004_the_application_starts_without_mysql_and_recovers,PASS,2.20
+test_database,test_r022_values_are_never_part_of_the_sql,PASS,4.03
+test_database,test_r026_backup_holds_everything_and_a_broken_restore_saves_nothing,PASS,2.06
+test_database,test_restore_of_a_damaged_file_gives_a_clear_message[],PASS,0.09
+test_database,test_restore_of_a_damaged_file_gives_a_clear_message[not json],PASS,0.11
+test_database,test_restore_of_a_damaged_file_gives_a_clear_message[[]],PASS,0.08
+test_database,test_restore_of_a_damaged_file_gives_a_clear_message[{}],PASS,0.08
+test_database,"test_restore_of_a_damaged_file_gives_a_clear_message[{""migrations"": 5}]",PASS,0.08
+test_database,test_times_are_stored_as_lahore_time,PASS,0.38
+test_database,test_the_application_user_is_not_root,PASS,0.04
+test_database,test_connect_waits_when_no_connection_is_free[1040-Too many connections],PASS,0.19
+test_database,test_connect_waits_when_no_connection_is_free[2003-Can't connect to MySQL server on 'x' (10048)],PASS,0.17
+test_database,test_connect_does_not_wait_when_mysql_is_off,PASS,0.15
+test_dsa_contracts,test_o001_o005_o012_empty_and_first,PASS,0.00
+test_dsa_contracts,test_o006_to_o010_o014_o015_remove_and_find,PASS,0.00
+test_dsa_contracts,test_list_can_hold_none_and_is_read_twice,PASS,0.00
+test_dsa_contracts,test_o016_o017_o019_o020_o024_o025_heap_borders,PASS,0.00
+test_dsa_contracts,test_o021_o022_o023_equal_and_negative_keys,PASS,0.00
+test_dsa_contracts,test_o028_o031_o034_empty_table,PASS,0.00
+test_dsa_contracts,test_o035_o036_o037_o040_every_key_in_one_chain,PASS,0.01
+test_dsa_contracts,test_o038_table_grows_exactly_above_two_per_bucket,PASS,0.00
+test_dsa_contracts,test_o032_o039_same_key_replaces_and_none_is_a_value,PASS,0.00
+test_dsa_contracts,test_keys_that_look_alike,PASS,0.01
+test_dsa_contracts,test_o041_to_o050_queue_with_two_places,PASS,0.00
+test_dsa_contracts,test_o051_to_o058_stack,PASS,0.00
+test_dsa_contracts,test_o059_to_o068_graph,PASS,0.01
+test_dsa_contracts,test_bfs[P-001 one junction],PASS,0.01
+test_dsa_contracts,test_bfs[P-002 line],PASS,0.01
+test_dsa_contracts,test_bfs[P-003 branches],PASS,0.00
+test_dsa_contracts,test_bfs[P-004 circle],PASS,0.01
+test_dsa_contracts,test_bfs[P-005 P-006 two pieces],PASS,0.01
+test_dsa_contracts,test_bfs[P-007 two equal ways],PASS,0.00
+test_dsa_contracts,test_p008_p019_start_that_does_not_exist[reachable_from],PASS,0.00
+test_dsa_contracts,test_p008_p019_start_that_does_not_exist[<lambda>],PASS,0.00
+test_dsa_contracts,test_dijkstra[P-009 P-011 the longer way is shorter],PASS,0.00
+test_dsa_contracts,test_dijkstra[P-010 line],PASS,0.01
+test_dsa_contracts,test_dijkstra[P-012 equal ways],PASS,0.00
+test_dsa_contracts,test_dijkstra[P-013 P-014 not reachable],PASS,0.00
+test_dsa_contracts,test_dijkstra[P-015 one-way road],PASS,0.01
+test_dsa_contracts,test_dijkstra[P-016 length 0],PASS,0.00
+test_dsa_contracts,test_radius[P-030 zero],PASS,0.00
+test_dsa_contracts,test_radius[P-029 just outside],PASS,0.00
+test_dsa_contracts,test_radius[P-028 exactly],PASS,0.00
+test_dsa_contracts,test_radius[between],PASS,0.00
+test_dsa_contracts,test_radius[P-027 all],PASS,0.00
+test_dsa_contracts,test_radius[P-032 huge],PASS,0.00
+test_dsa_contracts,test_p034_to_p039_pruning_and_early_stop,PASS,0.01
+test_dsa_contracts,test_p042_to_p048_paths,PASS,0.00
+test_dsa_contracts,test_p049_to_p057_haversine,PASS,0.00
+test_dsa_contracts,test_merge_sort[P-058],PASS,0.01
+test_dsa_contracts,test_merge_sort[P-059],PASS,0.00
+test_dsa_contracts,test_merge_sort[P-060],PASS,0.00
+test_dsa_contracts,test_merge_sort[P-061],PASS,0.01
+test_dsa_contracts,test_merge_sort[P-062],PASS,0.00
+test_dsa_contracts,test_merge_sort[P-063],PASS,0.00
+test_dsa_contracts,test_merge_sort[P-064],PASS,0.40
+test_dsa_contracts,test_p065_stable_and_merge_alone,PASS,0.00
+test_dsa_contracts,test_count_up_to[P-066],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-067],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-067 below],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-068],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-069],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-070],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-071],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-072],PASS,0.00
+test_dsa_contracts,test_count_up_to[P-073],PASS,0.00
+test_dsa_contracts,test_count_up_to[all],PASS,0.00
+test_dsa_contracts,test_count_up_to[none],PASS,0.00
+test_dsa_contracts,test_p073_binary_search_needs_few_steps,PASS,0.00
+test_dsa_contracts,test_o020_the_smallest_can_be_read_without_removing_it,PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[a],PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[b],PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[c0],PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[c1],PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[c2],PASS,0.00
+test_dsa_mutants,test_a_length_that_was_rounded_down_never_loses_a_rider[d],PASS,0.00
+test_dsa_mutants,test_visited_junctions_are_counted_exactly,PASS,0.01
+test_dsa_mutants,test_no_search_when_nobody_is_near[c0],PASS,0.00
+test_dsa_mutants,test_no_search_when_nobody_is_near[d],PASS,0.00
+test_dsa_mutants,test_d_does_not_search_for_riders_who_cannot_reach_uet,PASS,0.00
+test_dsa_mutants,test_o040_keys_are_spread_over_the_buckets[texts],PASS,0.03
+test_dsa_mutants,test_o040_keys_are_spread_over_the_buckets[cells of the grid],PASS,0.02
+test_dsa_mutants,test_o040_keys_are_spread_over_the_buckets[junction ids],PASS,0.02
+test_dsa_mutants,test_o038_o047_table_and_queue_double_when_they_grow,PASS,0.00
+test_dsa_mutants,test_p053_opposite_ends_of_the_earth,PASS,0.02
+test_dsa_properties,test_linked_list_behaves_like_a_list,PASS,1.69
+test_dsa_properties,test_heap_order_after_every_step,PASS,1.72
+test_dsa_properties,test_hash_table_never_loses_a_key,PASS,3.00
+test_dsa_properties,test_queue_is_first_in_first_out,PASS,1.46
+test_dsa_properties,test_stack_is_last_in_first_out,PASS,1.78
+test_dsa_properties,test_merge_sort_is_ordered_complete_and_stable,PASS,1.29
+test_dsa_properties,test_binary_search_counts_like_bisect,PASS,1.13
+test_dsa_properties,test_haversine_is_a_distance,PASS,0.97
+test_dsa_properties,test_dijkstra_distances_cannot_be_improved,PASS,2.00
+test_dsa_properties,test_bounded_search_equals_the_full_one_inside_the_radius,PASS,1.90
+test_dsa_properties,test_all_variants_equal_networkx,PASS,10.57
+test_dsa_properties,test_larger_limits_never_lose_a_match,PASS,2.56
+test_dsa_properties,test_a_match_exactly_on_both_limits_stays,PASS,4.04
+test_dsa_properties,test_every_map_with_three_junctions,PASS,65.18
+test_guards,test_seats_never_leave_their_limits,PASS,0.35
+test_guards,test_a_driver_without_a_vehicle_cannot_publish,PASS,0.35
+test_guards,test_a_second_current_vehicle_is_refused,PASS,0.35
+test_guards,test_acceptance_looks_at_everything_again[ride_offers-values0-no longer open],PASS,0.63
+test_guards,test_acceptance_looks_at_everything_again[ride_offers-values1-no longer open],PASS,0.65
+test_guards,test_acceptance_looks_at_everything_again[ride_requests-values2-no longer needs],PASS,0.51
+test_guards,test_acceptance_looks_at_everything_again[ride_offers-values3-No seat is left],PASS,0.68
+test_guards,test_a_missing_request_and_impossible_times,PASS,0.18
+test_guards,test_a_button_shows_no_details_of_an_unexpected_error,PASS,1.46
+test_guards,test_logout_works_without_the_database,PASS,1.32
+test_guards,test_leaving_the_page_during_a_question_changes_nothing,PASS,2.19
+test_guards,test_place_gate_changes_nothing_twice,PASS,0.17
+test_guards,test_place_gate_cuts_one_road_of_the_real_map,PASS,3.35
+test_guards,test_place_gate_refuses_a_wrong_place[nodes0-edges0-gate0-nearest road is],PASS,0.01
+test_guards,test_place_gate_refuses_a_wrong_place[nodes1-edges1-gate1-two-way],PASS,0.02
+test_guards,test_backup_from_the_command_line,PASS,1.03
+test_guards,test_a_student_sees_the_smallest_detour_first_not_the_nearest_driver,PASS,0.94
+test_guards,test_the_matching_itself_refuses_an_offer_without_seats,PASS,0.52
+test_guards,test_an_old_session_stays_dead_after_a_reactivation[suspend],PASS,0.58
+test_guards,test_an_old_session_stays_dead_after_a_reactivation[deactivate],PASS,0.65
+test_inputs,test_text_is_cleaned[  a   b -a b],PASS,0.01
+test_inputs,test_text_is_cleaned[a\nb\tc-a b c],PASS,0.01
+test_inputs,test_text_is_cleaned[\u0633\u0627\u0631\u06c1 \u062e\u0627\u0646-\u0633\u0627\u0631\u06c1 \u062e\u0627\u0646],PASS,0.01
+test_inputs,test_text_is_cleaned[\U0001f600-\U0001f600],PASS,0.01
+test_inputs,test_text_is_cleaned[O'Brien-Smith-O'Brien-Smith],PASS,0.00
+test_inputs,test_text_is_cleaned[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa],PASS,0.00
+test_inputs,test_text_is_cleaned[12-12],PASS,0.00
+test_inputs,test_text_is_refused[],PASS,0.00
+test_inputs,test_text_is_refused[   ],PASS,0.00
+test_inputs,test_text_is_refused[\t\n],PASS,0.00
+test_inputs,test_text_is_refused[None],PASS,0.00
+test_inputs,test_text_is_refused[value4],PASS,0.00
+test_inputs,test_text_is_refused[a\x00b],PASS,0.00
+test_inputs,test_text_is_refused[a\x07],PASS,0.00
+test_inputs,test_text_is_refused[\u202eevil],PASS,0.00
+test_inputs,test_text_is_refused[a\u200bb],PASS,0.00
+test_inputs,test_text_is_refused[\ud800],PASS,0.01
+test_inputs,test_text_is_refused[False],PASS,0.00
+test_inputs,test_text_is_refused[0],PASS,0.00
+test_inputs,test_text_is_refused[value12],PASS,0.00
+test_inputs,test_whole_number[1-1],PASS,0.00
+test_inputs,test_whole_number[7-7],PASS,0.00
+test_inputs,test_whole_number[3-3],PASS,0.00
+test_inputs,test_whole_number[3.0-3],PASS,0.00
+test_inputs,test_whole_number[ 2 -2],PASS,0.00
+test_inputs,test_whole_number[2e0-2],PASS,0.00
+test_inputs,test_whole_number_is_refused[0],PASS,0.00
+test_inputs,test_whole_number_is_refused[8],PASS,0.00
+test_inputs,test_whole_number_is_refused[-1],PASS,0.00
+test_inputs,test_whole_number_is_refused[1.5_0],PASS,0.00
+test_inputs,test_whole_number_is_refused[1.5_1],PASS,0.00
+test_inputs,test_whole_number_is_refused[],PASS,0.01
+test_inputs,test_whole_number_is_refused[None],PASS,0.00
+test_inputs,test_whole_number_is_refused[x],PASS,0.00
+test_inputs,test_whole_number_is_refused[nan],PASS,0.00
+test_inputs,test_whole_number_is_refused[inf],PASS,0.00
+test_inputs,test_whole_number_is_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],PASS,0.00
+test_inputs,test_whole_number_is_refused[1e999],PASS,0.01
+test_inputs,test_whole_number_is_refused[value12],PASS,0.01
+test_inputs,test_whole_number_is_refused[value13],PASS,0.01
+test_inputs,test_kilometres_become_whole_metres[F-022 F-026 zero is allowed],PASS,0.00
+test_inputs,test_kilometres_become_whole_metres[2.01-2010],PASS,0.00
+test_inputs,test_kilometres_become_whole_metres[0.0005-0],PASS,0.01
+test_inputs,test_kilometres_become_whole_metres[4-4000],PASS,0.01
+test_inputs,test_kilometres_become_whole_metres[29.9994-29999],PASS,0.01
+test_inputs,test_kilometres_become_whole_metres[the largest],PASS,0.00
+test_inputs,test_kilometres_are_refused[F-021 F-025 negative],PASS,0.01
+test_inputs,test_kilometres_are_refused[F-023 too large],PASS,0.00
+test_inputs,test_kilometres_are_refused[F-020 F-024],PASS,0.00
+test_inputs,test_kilometres_are_refused[None],PASS,0.01
+test_inputs,test_kilometres_are_refused[],PASS,0.00
+test_inputs,test_kilometres_are_refused[nan],PASS,0.00
+test_inputs,test_kilometres_are_refused[inf],PASS,0.01
+test_inputs,test_kilometres_are_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],PASS,0.00
+test_inputs,test_kilometres_are_refused[value8],PASS,0.00
+test_inputs,test_checks_answer_rubbish_with_a_user_error,PASS,1.59
+test_inputs,test_vehicle_answers_rubbish_with_a_user_error,PASS,2.23
+test_inputs,test_password_check_answers_every_text,PASS,1.68
+test_inputs,test_t001_to_t003_t012_to_t014_t016_departures,PASS,0.00
+test_inputs,test_t004_t005_not_a_moment,PASS,0.01
+test_inputs,test_t008_t009_a_time_with_a_zone_is_changed_to_lahore_time,PASS,0.00
+test_inputs,test_clock_is_five_hours_ahead_of_utc,PASS,0.01
+test_inputs,test_t017_t018_t019_time_window,PASS,0.00
+test_inputs,test_offer_and_request_with_rubbish,PASS,9.39
+test_inputs,test_ids_and_reasons_with_rubbish,PASS,47.42
+test_inputs,test_login_with_rubbish,PASS,13.05
+test_inputs,test_half_characters_from_a_changed_request,PASS,1.02
+test_inputs,test_e_f_the_same_place_checks_for_student_and_driver,PASS,0.07
+test_inputs,test_registration_number_from_the_email,PASS,0.01
+test_inputs,test_vehicle_values_are_cleaned,PASS,0.01
+test_lifecycles,test_every_booking_state_with_every_action[driver accepts-PENDING],PASS,0.70
+test_lifecycles,test_every_booking_state_with_every_action[driver accepts-ACCEPTED],PASS,0.62
+test_lifecycles,test_every_booking_state_with_every_action[driver accepts-REJECTED],PASS,0.62
+test_lifecycles,test_every_booking_state_with_every_action[driver accepts-CANCELLED],PASS,0.58
+test_lifecycles,test_every_booking_state_with_every_action[driver accepts-COMPLETED],PASS,0.71
+test_lifecycles,test_every_booking_state_with_every_action[driver rejects-PENDING],PASS,1.13
+test_lifecycles,test_every_booking_state_with_every_action[driver rejects-ACCEPTED],PASS,0.64
+test_lifecycles,test_every_booking_state_with_every_action[driver rejects-REJECTED],PASS,0.95
+test_lifecycles,test_every_booking_state_with_every_action[driver rejects-CANCELLED],PASS,0.82
+test_lifecycles,test_every_booking_state_with_every_action[driver rejects-COMPLETED],PASS,1.06
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the booking-PENDING],PASS,1.03
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the booking-ACCEPTED],PASS,0.73
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the booking-REJECTED],PASS,1.03
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the booking-CANCELLED],PASS,0.62
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the booking-COMPLETED],PASS,0.72
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the booking-PENDING],PASS,0.66
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the booking-ACCEPTED],PASS,0.88
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the booking-REJECTED],PASS,0.73
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the booking-CANCELLED],PASS,0.75
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the booking-COMPLETED],PASS,0.75
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the booking-PENDING],PASS,1.03
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the booking-ACCEPTED],PASS,0.63
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the booking-REJECTED],PASS,0.82
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the booking-CANCELLED],PASS,1.05
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the booking-COMPLETED],PASS,0.92
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the request-PENDING],PASS,0.75
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the request-ACCEPTED],PASS,0.65
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the request-REJECTED],PASS,0.88
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the request-CANCELLED],PASS,0.88
+test_lifecycles,test_every_booking_state_with_every_action[student cancels the request-COMPLETED],PASS,0.87
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the request-PENDING],PASS,0.87
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the request-ACCEPTED],PASS,0.86
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the request-REJECTED],PASS,0.69
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the request-CANCELLED],PASS,0.66
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the request-COMPLETED],PASS,0.82
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the offer-PENDING],PASS,0.70
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the offer-ACCEPTED],PASS,0.83
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the offer-REJECTED],PASS,1.12
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the offer-CANCELLED],PASS,1.05
+test_lifecycles,test_every_booking_state_with_every_action[driver cancels the offer-COMPLETED],PASS,1.05
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the offer-PENDING],PASS,0.73
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the offer-ACCEPTED],PASS,0.71
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the offer-REJECTED],PASS,0.67
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the offer-CANCELLED],PASS,0.76
+test_lifecycles,test_every_booking_state_with_every_action[Admin cancels the offer-COMPLETED],PASS,0.78
+test_lifecycles,test_every_booking_state_with_every_action[driver completes the ride-PENDING],PASS,0.88
+test_lifecycles,test_every_booking_state_with_every_action[driver completes the ride-ACCEPTED],PASS,1.01
+test_lifecycles,test_every_booking_state_with_every_action[driver completes the ride-REJECTED],PASS,0.88
+test_lifecycles,test_every_booking_state_with_every_action[driver completes the ride-CANCELLED],PASS,0.80
+test_lifecycles,test_every_booking_state_with_every_action[driver completes the ride-COMPLETED],PASS,1.19
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the student-PENDING],PASS,0.77
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the student-ACCEPTED],PASS,0.77
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the student-REJECTED],PASS,0.83
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the student-CANCELLED],PASS,0.63
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the student-COMPLETED],PASS,0.81
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the driver-PENDING],PASS,0.63
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the driver-ACCEPTED],PASS,0.79
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the driver-REJECTED],PASS,0.71
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the driver-CANCELLED],PASS,0.78
+test_lifecycles,test_every_booking_state_with_every_action[Admin suspends the driver-COMPLETED],PASS,0.73
+test_lifecycles,test_steps_in_the_code_are_the_documented_ones,PASS,0.01
+test_lifecycles,test_i008_to_i017_every_offer_state[ACTIVE],PASS,0.68
+test_lifecycles,test_i008_to_i017_every_offer_state[FULL],PASS,1.04
+test_lifecycles,test_i008_to_i017_every_offer_state[CANCELLED],PASS,0.79
+test_lifecycles,test_i008_to_i017_every_offer_state[COMPLETED],PASS,0.92
+test_lifecycles,test_f032_f033_edit_with_waiting_and_confirmed_passengers,PASS,1.19
+test_lifecycles,test_t_edit_after_departure_is_refused,PASS,0.33
+test_lifecycles,test_n001_to_n008_seats_from_empty_to_full_and_back[1],PASS,0.84
+test_lifecycles,test_n001_to_n008_seats_from_empty_to_full_and_back[2],PASS,1.32
+test_lifecycles,test_n001_to_n008_seats_from_empty_to_full_and_back[3],PASS,1.52
+test_lifecycles,test_n001_to_n008_seats_from_empty_to_full_and_back[7],PASS,2.41
+test_lifecycles,test_g011_g012_g013_offered_seats_and_capacity[1],PASS,0.52
+test_lifecycles,test_g011_g012_g013_offered_seats_and_capacity[3],PASS,0.89
+test_lifecycles,test_g011_g012_g013_offered_seats_and_capacity[7],PASS,0.76
+test_lifecycles,test_g024_g026_motorcycle_limit_holds_in_the_service_and_in_mysql,PASS,0.53
+test_lifecycles,test_g014_to_g016_g033_replace_the_vehicle,PASS,1.10
+test_lifecycles,test_h_request_from_creation_to_the_end,PASS,0.84
+test_lifecycles,test_h014_h018_full_offer_and_suspended_student_disappear,PASS,0.90
+test_lifecycles,test_random_sequences_keep_every_rule[0],PASS,22.73
+test_lifecycles,test_random_sequences_keep_every_rule[1],PASS,25.30
+test_lifecycles,test_random_sequences_keep_every_rule[5],PASS,23.20
+test_lifecycles,test_random_sequences_keep_every_rule[6],PASS,21.36
+test_lifecycles,test_random_sequences_keep_every_rule[7],PASS,26.65
+test_lifecycles,test_random_sequences_keep_every_rule[8],PASS,24.56
+test_lifecycles,test_random_sequences_keep_every_rule[9],PASS,23.30
+test_map_files,test_broken_file_is_refused[K-004 empty nodes file],PASS,0.02
+test_map_files,test_broken_file_is_refused[K-004 only the header],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-005 empty edges file],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-005 only the header of edges],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-006 missing column],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-006 missing column of edges],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-007 id is a word],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-008 the same id twice],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-009 road to an unknown junction],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-010 negative length],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-010 length is a word],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-010 length with decimals],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-011 length differs from the total],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-017 latitude above 90],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-017 longitude above 180],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-017 latitude nan],PASS,0.02
+test_map_files,test_broken_file_is_refused[K-018 no coordinates],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-018 the row ends early],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-018 a road ends early],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-018 road shape is broken],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-018 road without a shape],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-019 totals from another map],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-019 no UET],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-019 unknown UET],PASS,0.01
+test_map_files,test_broken_file_is_refused[K-019 wrong number of cut-off junctions],PASS,0.01
+test_map_files,test_broken_file_is_refused[V-007 binary rubbish],PASS,0.02
+test_map_files,test_k002_k003_missing_file[nodes.csv],PASS,0.01
+test_map_files,test_k002_k003_missing_file[edges.csv],PASS,0.01
+test_map_files,test_k002_k003_missing_file[map_info.csv],PASS,0.01
+test_map_files,test_bytes_that_are_not_utf8,PASS,0.01
+test_map_files,test_a_file_that_may_not_be_read,PASS,0.01
+test_map_files,test_missing_areas_are_allowed,PASS,0.01
+test_map_files,test_the_application_starts_with_a_broken_map_and_says_so,PASS,0.18
+test_map_files,test_k012_to_k016_directions_cut_off_and_parallel_roads,PASS,0.04
+test_map_files,test_k020_two_loads_give_the_same_map,PASS,0.02
+test_map_files,test_k016_the_shorter_of_two_parallel_roads_is_used,PASS,0.02
+test_map_files,test_real_map_against_networkx,PASS,4.43
+test_map_files,test_l_routes_from_every_side_join_and_end_at_the_gate,PASS,100.51
+test_map_files,test_c0_and_d_depend_on_this_no_road_is_shorter_than_the_straight_line,PASS,0.41
+test_map_files,test_l_clicks_on_and_off_the_map,PASS,0.44
+test_matching_rules,test_every_combination_of_limits_times_and_states[car],PASS,79.07
+test_matching_rules,test_every_combination_of_limits_times_and_states[motorcycle],PASS,71.83
+test_matching_rules,test_j017_a_booking_for_a_suspended_driver_is_impossible,PASS,0.40
+test_matching_rules,test_j018_a_suspended_student_cannot_book_and_is_not_shown,PASS,0.60
+test_matching_rules,test_j009_j010_no_road,PASS,0.94
+test_matching_rules,test_ranking_and_equal_values,PASS,2.28
+test_matching_rules,test_offers_are_ranked_by_detour_then_distance_then_number,PASS,1.25
+test_matching_rules,test_matching_lab_and_booking_agree,PASS,1.05
+test_permissions,test_action_refuses_every_wrong_caller[STUDENT create_request],PASS,0.89
+test_permissions,test_action_refuses_every_wrong_caller[STUDENT cancel_request],PASS,0.98
+test_permissions,test_action_refuses_every_wrong_caller[STUDENT book],PASS,0.86
+test_permissions,test_action_refuses_every_wrong_caller[STUDENT cancel_booking as student],PASS,1.02
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER publish_offer],PASS,0.88
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER edit_offer],PASS,0.96
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER cancel_offer],PASS,0.95
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER complete_offer],PASS,0.93
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER accept_booking],PASS,1.59
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER reject_booking],PASS,1.16
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER cancel_booking as driver],PASS,1.10
+test_permissions,test_action_refuses_every_wrong_caller[DRIVER replace_vehicle],PASS,1.22
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN change_status],PASS,0.74
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN change_role],PASS,0.77
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN reset_password],PASS,0.60
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN decide_vehicle],PASS,0.74
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN cancel_record],PASS,0.80
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN read],PASS,0.84
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN dashboard],PASS,0.58
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN list_accounts],PASS,0.87
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN activity],PASS,0.56
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN list_offers],PASS,0.88
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN list_requests],PASS,0.59
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN list_bookings],PASS,0.60
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN audit_log],PASS,0.85
+test_permissions,test_action_refuses_every_wrong_caller[ADMIN compare_variants],PASS,0.96
+test_permissions,test_action_refuses_another_person_of_the_same_role[cancel_request],PASS,0.84
+test_permissions,test_action_refuses_another_person_of_the_same_role[book],PASS,0.71
+test_permissions,test_action_refuses_another_person_of_the_same_role[cancel_booking as student],PASS,0.72
+test_permissions,test_action_refuses_another_person_of_the_same_role[edit_offer],PASS,0.64
+test_permissions,test_action_refuses_another_person_of_the_same_role[cancel_offer],PASS,0.58
+test_permissions,test_action_refuses_another_person_of_the_same_role[complete_offer],PASS,0.60
+test_permissions,test_action_refuses_another_person_of_the_same_role[accept_booking],PASS,0.53
+test_permissions,test_action_refuses_another_person_of_the_same_role[reject_booking],PASS,0.63
+test_permissions,test_action_refuses_another_person_of_the_same_role[cancel_booking as driver],PASS,0.82
+test_permissions,test_action_refuses_another_person_of_the_same_role[offer_of],PASS,0.75
+test_permissions,test_action_refuses_another_person_of_the_same_role[matches_for_offer],PASS,0.52
+test_permissions,test_action_refuses_another_person_of_the_same_role[request_of],PASS,0.51
+test_permissions,test_action_refuses_another_person_of_the_same_role[matches_for_request],PASS,0.79
+test_permissions,test_lists_hold_only_own_rows,PASS,1.06
+test_permissions,test_own_account_actions_refuse_other_roles[STUDENT],PASS,0.44
+test_permissions,test_own_account_actions_refuse_other_roles[DRIVER],PASS,0.48
+test_permissions,test_no_service_function_is_missing_here,PASS,0.01
+test_permissions,test_admin_account_is_out_of_reach,PASS,0.24
+test_remaining_cases,test_admin_logs_out,PASS,1.12
+test_remaining_cases,test_e_dashboard_of_the_student,PASS,2.48
+test_remaining_cases,test_f_dashboard_of_the_driver,PASS,3.22
+test_remaining_cases,test_e_no_match_page,PASS,1.02
+test_remaining_cases,test_no_action_takes_a_destination,PASS,0.01
+test_remaining_cases,test_s031_no_file_name_comes_from_a_visitor,PASS,0.01
+test_remaining_cases,test_s037_audit_log_only_grows,PASS,0.52
+test_remaining_cases,test_no_email_service_codes_chat_payments_or_ratings,PASS,0.04
+test_remaining_cases,test_wrong_motorcycle[make],PASS,0.16
+test_remaining_cases,test_wrong_motorcycle[model],PASS,0.17
+test_remaining_cases,test_wrong_motorcycle[color],PASS,0.20
+test_remaining_cases,test_wrong_motorcycle[plate],PASS,0.15
+test_remaining_cases,test_motorcycle_seats[0],PASS,0.36
+test_remaining_cases,test_motorcycle_seats[2],PASS,0.32
+test_remaining_cases,test_motorcycle_seats[7],PASS,0.35
+test_remaining_cases,test_motorcycle_seats[-1],PASS,0.35
+test_remaining_cases,test_n014_motorcycle_seat_is_free_again[student],PASS,0.84
+test_remaining_cases,test_n014_motorcycle_seat_is_free_again[driver],PASS,0.82
+test_remaining_cases,test_n014_motorcycle_seat_is_free_again[admin],PASS,0.92
+test_remaining_cases,test_l_gate_3_position,PASS,0.05
+test_remaining_cases,test_p020_wrong_target_and_wrong_predecessor,PASS,0.01
+test_remaining_cases,test_v009_matching_error_saves_nothing,PASS,0.61
+test_remaining_cases,test_v018_restart_keeps_people_and_bookings,PASS,7.46
+test_remaining_cases,test_y018_example_settings_are_complete_and_without_secrets,PASS,0.01
+test_remaining_cases,test_y020_no_debug_mode,PASS,0.00
+test_setup_scripts,test_local_database_script_makes_a_user_with_few_rights,PASS,2.23
+test_setup_scripts,test_local_database_script_with_a_wrong_root_password,PASS,0.05
+test_setup_scripts,test_admin_script_refuses_wrong_answers[no-at-sign-Admin-Good-word-2026-not a complete email],PASS,0.15
+test_setup_scripts,test_admin_script_refuses_wrong_answers[2099cs001@student.uet.edu.pk-Admin-Good-word-2026-no Student or Driver account needs],PASS,0.13
+test_setup_scripts,test_admin_script_refuses_wrong_answers[boss@example.com- -Good-word-2026-Enter the name],PASS,0.10
+test_setup_scripts,test_admin_script_refuses_wrong_answers[boss@example.com-Admin-short1-8 to 128],PASS,0.12
+test_setup_scripts,test_admin_script_from_the_command_line,PASS,0.31
+test_setup_scripts,test_demo_script_needs_an_admin,PASS,0.17
+test_web_session,test_s020_every_answer_has_the_security_headers,PASS,0.61
+test_web_session,test_v016_portal_pages_are_not_kept_by_the_browser[STUDENT-/student],PASS,1.05
+test_web_session,test_v016_portal_pages_are_not_kept_by_the_browser[DRIVER-/driver],PASS,1.25
+test_web_session,test_v016_portal_pages_are_not_kept_by_the_browser[ADMIN-/admin],PASS,0.97
+test_web_session,test_s018_cookie_is_hidden_from_scripts_and_other_websites,PASS,0.48
+test_web_session,test_s019_login_changes_the_browser_id_and_logout_forgets_the_token,PASS,1.18
+test_web_session,test_s021_changed_cookie_is_worth_nothing[],PASS,1.25
+test_web_session,test_s021_changed_cookie_is_worth_nothing[x],PASS,1.12
+test_web_session,test_s021_changed_cookie_is_worth_nothing[eyJ0b2tlbiI6ICJ4In0=.x.y],PASS,1.15
+test_web_session,test_s021_login_code_works_once,PASS,0.97
+test_web_session,test_s021_login_code_of_another_browser_or_an_old_one_is_refused[values0],PASS,0.83
+test_web_session,test_s021_login_code_of_another_browser_or_an_old_one_is_refused[values1],PASS,0.79
+test_web_session,test_s021_guessed_login_code_leads_to_the_first_page[/enter],PASS,0.47
+test_web_session,test_s021_guessed_login_code_leads_to_the_first_page[/enter?code=],PASS,0.46
+test_web_session,test_s021_guessed_login_code_leads_to_the_first_page[/enter?code=guess],PASS,0.49
+test_web_session,test_s021_guessed_login_code_leads_to_the_first_page[/enter?code=%00%ff],PASS,0.46
+test_web_session,test_k_broken_map_shows_its_reason_and_closes_the_portals,PASS,1.35
+test_web_session,test_r020_database_that_is_away_leads_to_the_first_page,PASS,1.28
+test_web_session,test_d_open_page_of_a_suspended_student_cannot_act,PASS,1.68
+test_web_session,test_s033_log_names_events_but_no_person_and_no_secret,PASS,1.25
+test_web_session,test_s033_a_step_that_was_rolled_back_is_not_in_the_log,PASS,0.17
+test_web_session,test_a_login_button_with_a_page_of_another_website,PASS,2.71
+test_web_session,test_s039_an_error_inside_a_page_shows_no_details[unexpected],PASS,1.16
+test_web_session,test_s039_an_error_inside_a_page_shows_no_details[database],PASS,1.17

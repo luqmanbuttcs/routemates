@@ -1,0 +1,9 @@
+MySQL was really stopped and started again while RouteMates ran, 26 December 2026
+
+MySQL runs, Student page: HTTP 200, ends at /student, 0.2 s, page says []
+MySQL stopped, Student page: HTTP 200, ends at /, 2.4 s, page says ['Could not reach the MySQL server', 'Try again']
+MySQL stopped, first page: HTTP 200, ends at /, 0.0 s, page says ['Could not reach the MySQL server', 'Try again']
+MySQL stopped, /health: HTTP 200, ends at /health, 0.0 s, page says []
+Application started while MySQL is stopped, first page: HTTP 200, ends at /, 0.4 s, page says ['Could not reach the MySQL server', 'Try again']
+MySQL runs again, first page: HTTP 200, ends at /, 0.0 s, page says ['Could not reach the MySQL server', 'Try again']
+MySQL runs again, same cookie, Student page: HTTP 200, ends at /student, 0.2 s, page says []

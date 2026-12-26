@@ -2,6 +2,15 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md).
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. The project folders already exist. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
+> **Changed on 26 Dec 2026:** Luqman decided that an AI assistant writes the DSA code. Where this page says that
+> the students write it themselves, that was the earlier plan. See [the DSA guide](../dsa-study-guide.md).
+
 ## What this phase covers
 
 ### Objective
@@ -9,7 +18,7 @@ Dec 25, 2026 · @Luqman Butt
 Install the tools, create the RouteMates folder structure, write the three README files, and push everything to GitHub.
 
 - Install VS Code or Antigravity IDE.
-- Install the Claude Code extension.
+- Install an AI coding extension (optional).
 - Install Python and Git, and set up the dependencies.
 - Create the folder structure with three README files and a .gitignore.
 - Give all three README files to your AI tool.
@@ -24,7 +33,7 @@ Skip anything you already have.
 | Tool | Where to get it | Note |
 | --- | --- | --- |
 | VS Code or Antigravity IDE | [VS Code](https://code.visualstudio.com/) or [Antigravity](https://antigravity.google/download) | One is enough. The course guidelines name VS Code and PyCharm. |
-| Claude Code extension | [Install steps](https://code.claude.com/docs/en/vs-code.md) | Search “Claude Code” in the Extensions view. It needs a paid Claude plan or a Console account. Without one, use the AI built into Antigravity. |
+| AI coding extension (optional) | Extensions view of the editor | Use the AI built into Antigravity, or install another one. Some of them need a paid plan. |
 | Python 3.12 | [Python 3.12.10](https://www.python.org/downloads/release/python-31210/) | Choose “Windows installer (64-bit)” and tick “Add python.exe to PATH”. Later 3.12 releases have [no Windows installer](https://www.python.org/downloads/release/python-31216/). |
 | Git | [Git downloads](https://git-scm.com/downloads) | Keep the default options. |
 | GitHub account | [github.com](https://github.com/) | You and Fareena each need one. |
@@ -137,7 +146,7 @@ Planned, not in the repository yet:
 
 ## Planned tools
 
-- Backend: Python 3.12, Flask, SQLite
+- Backend: Python 3.12, NiceGUI, MySQL
 - Frontend: HTML, CSS, JavaScript, Leaflet with OpenStreetMap
 - Tests: pytest
 
@@ -213,7 +222,7 @@ and the Flask server.
 - algorithms/ : Dijkstra, BFS, haversine, merge sort, binary search
 - matching/   : detour formula and variants A to D
 - services/   : students, undo, request queue, results
-- storage/    : save and load students with SQLite, load the map CSV files
+- storage/    : save and load students in MySQL, load the map CSV files
 - routes/     : Flask addresses
 - data/       : UET road map as CSV files
 - scripts/    : one-time map export with OSMnx
@@ -254,7 +263,7 @@ Every variant must return the same matches as A.
 - core/, algorithms/ and matching/ must not use dict, set, heapq, deque, bisect,
   sorted(), .sort(), hash() or any graph library.
 - Tests may use a graph library to check the answers independently.
-- Flask and SQLite code stays out of those three folders.
+- NiceGUI and MySQL code stays out of those three folders.
 - OSMnx only exports the map once. It is never used for routing.
 - Handle invalid input, homes that can't reach UET, R = 0, full cars and no matches.
 
@@ -297,11 +306,11 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m flask --version
 ```
 
-The last command should show Python 3.12 and Flask 3.1.3. SQLite comes with Python, so it needs no install. Leaflet and OSMnx are added in later phases. `cache/` is where OSMnx keeps its downloads.
+The last command should show Python 3.12 and Flask 3.1.3. MySQL Server is installed separately. Leaflet and OSMnx are added in later phases. `cache/` is where OSMnx keeps its downloads.
 
 ## 5. Give the README Files to Your AI Tool
 
-Open the `routemates` folder in your editor, open Claude Code (or another AI tool) and paste this:
+Open the `routemates` folder in your editor, open your AI coding tool and paste this:
 
 ```text
 Read README.md, frontend/README.md and backend/README.md.
@@ -321,7 +330,7 @@ You can write everything manually, or use an AI tool for faster development. The
 | --- | --- |
 | Folder setup and README files | The six data structures |
 | Pages, styling and map display | Dijkstra, BFS, haversine, merge sort, binary search |
-| Flask routes and SQLite storage | Detour formula and the six matching variants |
+| NiceGUI pages and MySQL storage | Detour formula and the six matching variants |
 | Explaining, reviewing and testing your code | The complexity analysis you will present |
 
 ## 6. Push to GitHub and Check

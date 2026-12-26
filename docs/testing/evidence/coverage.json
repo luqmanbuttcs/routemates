@@ -1,0 +1,1415 @@
+{
+ "backend/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/bfs.py": {
+  "summary": {
+   "covered_lines": 14,
+   "num_statements": 14,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 6,
+   "num_partial_branches": 0,
+   "covered_branches": 6,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/binary_search.py": {
+  "summary": {
+   "covered_lines": 10,
+   "num_statements": 10,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 4,
+   "num_partial_branches": 0,
+   "covered_branches": 4,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/dijkstra.py": {
+  "summary": {
+   "covered_lines": 53,
+   "num_statements": 53,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 26,
+   "num_partial_branches": 0,
+   "covered_branches": 26,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/haversine.py": {
+  "summary": {
+   "covered_lines": 9,
+   "num_statements": 9,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/algorithms/merge_sort.py": {
+  "summary": {
+   "covered_lines": 36,
+   "num_statements": 36,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 12,
+   "num_partial_branches": 0,
+   "covered_branches": 12,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/clock.py": {
+  "summary": {
+   "covered_lines": 4,
+   "num_statements": 4,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/config.py": {
+  "summary": {
+   "covered_lines": 46,
+   "num_statements": 50,
+   "percent_covered": 88.88888888888889,
+   "percent_covered_display": "89",
+   "missing_lines": 4,
+   "excluded_lines": 0,
+   "percent_statements_covered": 92.0,
+   "percent_statements_covered_display": "92",
+   "num_branches": 4,
+   "num_partial_branches": 2,
+   "covered_branches": 2,
+   "missing_branches": 2,
+   "percent_branches_covered": 50.0,
+   "percent_branches_covered_display": "50"
+  },
+  "missing_lines": [
+   20,
+   27,
+   35,
+   36
+  ],
+  "missing_branches": [
+   [
+    19,
+    20
+   ],
+   [
+    26,
+    27
+   ]
+  ]
+ },
+ "backend/core/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/circular_queue.py": {
+  "summary": {
+   "covered_lines": 32,
+   "num_statements": 32,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 8,
+   "num_partial_branches": 0,
+   "covered_branches": 8,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/graph.py": {
+  "summary": {
+   "covered_lines": 23,
+   "num_statements": 23,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 10,
+   "num_partial_branches": 0,
+   "covered_branches": 10,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/hash_table.py": {
+  "summary": {
+   "covered_lines": 69,
+   "num_statements": 69,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 28,
+   "num_partial_branches": 0,
+   "covered_branches": 28,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/linked_list.py": {
+  "summary": {
+   "covered_lines": 39,
+   "num_statements": 39,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 12,
+   "num_partial_branches": 0,
+   "covered_branches": 12,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/min_heap.py": {
+  "summary": {
+   "covered_lines": 39,
+   "num_statements": 39,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 14,
+   "num_partial_branches": 0,
+   "covered_branches": 14,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/core/stack.py": {
+  "summary": {
+   "covered_lines": 19,
+   "num_statements": 19,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 2,
+   "num_partial_branches": 0,
+   "covered_branches": 2,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/matching/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/matching/detour.py": {
+  "summary": {
+   "covered_lines": 2,
+   "num_statements": 2,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/matching/grid.py": {
+  "summary": {
+   "covered_lines": 57,
+   "num_statements": 58,
+   "percent_covered": 97.43589743589743,
+   "percent_covered_display": "97",
+   "missing_lines": 1,
+   "excluded_lines": 0,
+   "percent_statements_covered": 98.27586206896552,
+   "percent_statements_covered_display": "98",
+   "num_branches": 20,
+   "num_partial_branches": 1,
+   "covered_branches": 19,
+   "missing_branches": 1,
+   "percent_branches_covered": 95.0,
+   "percent_branches_covered_display": "95"
+  },
+  "missing_lines": [
+   69
+  ],
+  "missing_branches": [
+   [
+    68,
+    69
+   ]
+  ]
+ },
+ "backend/matching/variants.py": {
+  "summary": {
+   "covered_lines": 63,
+   "num_statements": 63,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 24,
+   "num_partial_branches": 0,
+   "covered_branches": 24,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/models.py": {
+  "summary": {
+   "covered_lines": 32,
+   "num_statements": 32,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/scripts/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/scripts/backup.py": {
+  "summary": {
+   "covered_lines": 49,
+   "num_statements": 49,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 2,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 14,
+   "num_partial_branches": 0,
+   "covered_branches": 14,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/scripts/create_admin.py": {
+  "summary": {
+   "covered_lines": 46,
+   "num_statements": 46,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 2,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 8,
+   "num_partial_branches": 0,
+   "covered_branches": 8,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/scripts/create_local_database.py": {
+  "summary": {
+   "covered_lines": 30,
+   "num_statements": 32,
+   "percent_covered": 94.44444444444444,
+   "percent_covered_display": "94",
+   "missing_lines": 2,
+   "excluded_lines": 2,
+   "percent_statements_covered": 93.75,
+   "percent_statements_covered_display": "94",
+   "num_branches": 4,
+   "num_partial_branches": 0,
+   "covered_branches": 4,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [
+   49,
+   50
+  ],
+  "missing_branches": []
+ },
+ "backend/scripts/gate_position.py": {
+  "summary": {
+   "covered_lines": 1,
+   "num_statements": 1,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/scripts/place_gate.py": {
+  "summary": {
+   "covered_lines": 89,
+   "num_statements": 89,
+   "percent_covered": 99.14529914529915,
+   "percent_covered_display": "99",
+   "missing_lines": 0,
+   "excluded_lines": 2,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 28,
+   "num_partial_branches": 1,
+   "covered_branches": 27,
+   "missing_branches": 1,
+   "percent_branches_covered": 96.42857142857143,
+   "percent_branches_covered_display": "96"
+  },
+  "missing_lines": [],
+  "missing_branches": [
+   [
+    38,
+    40
+   ]
+  ]
+ },
+ "backend/scripts/seed_demo.py": {
+  "summary": {
+   "covered_lines": 53,
+   "num_statements": 54,
+   "percent_covered": 98.52941176470588,
+   "percent_covered_display": "99",
+   "missing_lines": 1,
+   "excluded_lines": 2,
+   "percent_statements_covered": 98.14814814814815,
+   "percent_statements_covered_display": "98",
+   "num_branches": 14,
+   "num_partial_branches": 0,
+   "covered_branches": 14,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [
+   79
+  ],
+  "missing_branches": []
+ },
+ "backend/services/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/accounts.py": {
+  "summary": {
+   "covered_lines": 147,
+   "num_statements": 147,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 26,
+   "num_partial_branches": 0,
+   "covered_branches": 26,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/admin.py": {
+  "summary": {
+   "covered_lines": 137,
+   "num_statements": 137,
+   "percent_covered": 99.39393939393939,
+   "percent_covered_display": "99",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 28,
+   "num_partial_branches": 1,
+   "covered_branches": 27,
+   "missing_branches": 1,
+   "percent_branches_covered": 96.42857142857143,
+   "percent_branches_covered_display": "96"
+  },
+  "missing_lines": [],
+  "missing_branches": [
+   [
+    254,
+    256
+   ]
+  ]
+ },
+ "backend/services/app_state.py": {
+  "summary": {
+   "covered_lines": 21,
+   "num_statements": 21,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/checks.py": {
+  "summary": {
+   "covered_lines": 82,
+   "num_statements": 82,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 38,
+   "num_partial_branches": 0,
+   "covered_branches": 38,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/errors.py": {
+  "summary": {
+   "covered_lines": 2,
+   "num_statements": 2,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/lifecycle.py": {
+  "summary": {
+   "covered_lines": 77,
+   "num_statements": 78,
+   "percent_covered": 98.18181818181819,
+   "percent_covered_display": "98",
+   "missing_lines": 1,
+   "excluded_lines": 0,
+   "percent_statements_covered": 98.71794871794872,
+   "percent_statements_covered_display": "99",
+   "num_branches": 32,
+   "num_partial_branches": 1,
+   "covered_branches": 31,
+   "missing_branches": 1,
+   "percent_branches_covered": 96.875,
+   "percent_branches_covered_display": "97"
+  },
+  "missing_lines": [
+   111
+  ],
+  "missing_branches": [
+   [
+    110,
+    111
+   ]
+  ]
+ },
+ "backend/services/map_service.py": {
+  "summary": {
+   "covered_lines": 116,
+   "num_statements": 119,
+   "percent_covered": 97.45222929936305,
+   "percent_covered_display": "97",
+   "missing_lines": 3,
+   "excluded_lines": 0,
+   "percent_statements_covered": 97.47899159663865,
+   "percent_statements_covered_display": "97",
+   "num_branches": 38,
+   "num_partial_branches": 1,
+   "covered_branches": 37,
+   "missing_branches": 1,
+   "percent_branches_covered": 97.36842105263158,
+   "percent_branches_covered_display": "97"
+  },
+  "missing_lines": [
+   137,
+   169,
+   170
+  ],
+  "missing_branches": [
+   [
+    136,
+    137
+   ]
+  ]
+ },
+ "backend/services/matching.py": {
+  "summary": {
+   "covered_lines": 62,
+   "num_statements": 62,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 18,
+   "num_partial_branches": 0,
+   "covered_branches": 18,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/notifications.py": {
+  "summary": {
+   "covered_lines": 13,
+   "num_statements": 13,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/rides.py": {
+  "summary": {
+   "covered_lines": 222,
+   "num_statements": 222,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 70,
+   "num_partial_branches": 0,
+   "covered_branches": 70,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/services/vehicles.py": {
+  "summary": {
+   "covered_lines": 28,
+   "num_statements": 28,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 4,
+   "num_partial_branches": 0,
+   "covered_branches": 4,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/storage/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "backend/storage/database.py": {
+  "summary": {
+   "covered_lines": 118,
+   "num_statements": 119,
+   "percent_covered": 97.35099337748345,
+   "percent_covered_display": "97",
+   "missing_lines": 1,
+   "excluded_lines": 0,
+   "percent_statements_covered": 99.15966386554622,
+   "percent_statements_covered_display": "99",
+   "num_branches": 32,
+   "num_partial_branches": 3,
+   "covered_branches": 29,
+   "missing_branches": 3,
+   "percent_branches_covered": 90.625,
+   "percent_branches_covered_display": "91"
+  },
+  "missing_lines": [
+   183
+  ],
+  "missing_branches": [
+   [
+    83,
+    -81
+   ],
+   [
+    140,
+    -138
+   ],
+   [
+    182,
+    183
+   ]
+  ]
+ },
+ "backend/storage/map_files.py": {
+  "summary": {
+   "covered_lines": 64,
+   "num_statements": 64,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 38,
+   "num_partial_branches": 0,
+   "covered_branches": 38,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "main.py": {
+  "summary": {
+   "covered_lines": 19,
+   "num_statements": 21,
+   "percent_covered": 82.75862068965517,
+   "percent_covered_display": "83",
+   "missing_lines": 2,
+   "excluded_lines": 0,
+   "percent_statements_covered": 90.47619047619048,
+   "percent_statements_covered_display": "90",
+   "num_branches": 8,
+   "num_partial_branches": 3,
+   "covered_branches": 5,
+   "missing_branches": 3,
+   "percent_branches_covered": 62.5,
+   "percent_branches_covered_display": "62"
+  },
+  "missing_lines": [
+   20,
+   29
+  ],
+  "missing_branches": [
+   [
+    19,
+    20
+   ],
+   [
+    28,
+    29
+   ],
+   [
+    36,
+    -1
+   ]
+  ]
+ },
+ "ui/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "ui/components/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "ui/components/actions.py": {
+  "summary": {
+   "covered_lines": 56,
+   "num_statements": 56,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 8,
+   "num_partial_branches": 0,
+   "covered_branches": 8,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "ui/components/forms.py": {
+  "summary": {
+   "covered_lines": 114,
+   "num_statements": 118,
+   "percent_covered": 95.5223880597015,
+   "percent_covered_display": "96",
+   "missing_lines": 4,
+   "excluded_lines": 0,
+   "percent_statements_covered": 96.61016949152543,
+   "percent_statements_covered_display": "97",
+   "num_branches": 16,
+   "num_partial_branches": 2,
+   "covered_branches": 14,
+   "missing_branches": 2,
+   "percent_branches_covered": 87.5,
+   "percent_branches_covered_display": "88"
+  },
+  "missing_lines": [
+   134,
+   135,
+   136,
+   141
+  ],
+  "missing_branches": [
+   [
+    123,
+    -122
+   ],
+   [
+    140,
+    141
+   ]
+  ]
+ },
+ "ui/components/layout.py": {
+  "summary": {
+   "covered_lines": 129,
+   "num_statements": 136,
+   "percent_covered": 95.06172839506173,
+   "percent_covered_display": "95",
+   "missing_lines": 7,
+   "excluded_lines": 0,
+   "percent_statements_covered": 94.8529411764706,
+   "percent_statements_covered_display": "95",
+   "num_branches": 26,
+   "num_partial_branches": 1,
+   "covered_branches": 25,
+   "missing_branches": 1,
+   "percent_branches_covered": 96.15384615384616,
+   "percent_branches_covered_display": "96"
+  },
+  "missing_lines": [
+   131,
+   132,
+   154,
+   156,
+   157,
+   158,
+   159
+  ],
+  "missing_branches": [
+   [
+    153,
+    154
+   ]
+  ]
+ },
+ "ui/components/rides_view.py": {
+  "summary": {
+   "covered_lines": 51,
+   "num_statements": 52,
+   "percent_covered": 96.96969696969697,
+   "percent_covered_display": "97",
+   "missing_lines": 1,
+   "excluded_lines": 0,
+   "percent_statements_covered": 98.07692307692308,
+   "percent_statements_covered_display": "98",
+   "num_branches": 14,
+   "num_partial_branches": 1,
+   "covered_branches": 13,
+   "missing_branches": 1,
+   "percent_branches_covered": 92.85714285714286,
+   "percent_branches_covered_display": "93"
+  },
+  "missing_lines": [
+   16
+  ],
+  "missing_branches": [
+   [
+    15,
+    16
+   ]
+  ]
+ },
+ "ui/components/road_view.py": {
+  "summary": {
+   "covered_lines": 39,
+   "num_statements": 40,
+   "percent_covered": 95.65217391304348,
+   "percent_covered_display": "96",
+   "missing_lines": 1,
+   "excluded_lines": 0,
+   "percent_statements_covered": 97.5,
+   "percent_statements_covered_display": "98",
+   "num_branches": 6,
+   "num_partial_branches": 1,
+   "covered_branches": 5,
+   "missing_branches": 1,
+   "percent_branches_covered": 83.33333333333333,
+   "percent_branches_covered_display": "83"
+  },
+  "missing_lines": [
+   41
+  ],
+  "missing_branches": [
+   [
+    40,
+    41
+   ]
+  ]
+ },
+ "ui/pages/__init__.py": {
+  "summary": {
+   "covered_lines": 0,
+   "num_statements": 0,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 0,
+   "num_partial_branches": 0,
+   "covered_branches": 0,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "ui/pages/account.py": {
+  "summary": {
+   "covered_lines": 80,
+   "num_statements": 82,
+   "percent_covered": 96.15384615384616,
+   "percent_covered_display": "96",
+   "missing_lines": 2,
+   "excluded_lines": 0,
+   "percent_statements_covered": 97.5609756097561,
+   "percent_statements_covered_display": "98",
+   "num_branches": 22,
+   "num_partial_branches": 2,
+   "covered_branches": 20,
+   "missing_branches": 2,
+   "percent_branches_covered": 90.9090909090909,
+   "percent_branches_covered_display": "91"
+  },
+  "missing_lines": [
+   77,
+   78
+  ],
+  "missing_branches": [
+   [
+    30,
+    -29
+   ],
+   [
+    76,
+    77
+   ]
+  ]
+ },
+ "ui/pages/admin.py": {
+  "summary": {
+   "covered_lines": 173,
+   "num_statements": 173,
+   "percent_covered": 99.50248756218906,
+   "percent_covered_display": "99",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 28,
+   "num_partial_branches": 1,
+   "covered_branches": 27,
+   "missing_branches": 1,
+   "percent_branches_covered": 96.42857142857143,
+   "percent_branches_covered_display": "96"
+  },
+  "missing_lines": [],
+  "missing_branches": [
+   [
+    175,
+    -169
+   ]
+  ]
+ },
+ "ui/pages/driver.py": {
+  "summary": {
+   "covered_lines": 308,
+   "num_statements": 310,
+   "percent_covered": 98.00995024875621,
+   "percent_covered_display": "98",
+   "missing_lines": 2,
+   "excluded_lines": 0,
+   "percent_statements_covered": 99.35483870967742,
+   "percent_statements_covered_display": "99",
+   "num_branches": 92,
+   "num_partial_branches": 6,
+   "covered_branches": 86,
+   "missing_branches": 6,
+   "percent_branches_covered": 93.47826086956522,
+   "percent_branches_covered_display": "93"
+  },
+  "missing_lines": [
+   86,
+   347
+  ],
+  "missing_branches": [
+   [
+    85,
+    86
+   ],
+   [
+    90,
+    -84
+   ],
+   [
+    290,
+    292
+   ],
+   [
+    332,
+    334
+   ],
+   [
+    346,
+    347
+   ],
+   [
+    392,
+    394
+   ]
+  ]
+ },
+ "ui/pages/lab.py": {
+  "summary": {
+   "covered_lines": 116,
+   "num_statements": 120,
+   "percent_covered": 94.36619718309859,
+   "percent_covered_display": "94",
+   "missing_lines": 4,
+   "excluded_lines": 0,
+   "percent_statements_covered": 96.66666666666667,
+   "percent_statements_covered_display": "97",
+   "num_branches": 22,
+   "num_partial_branches": 4,
+   "covered_branches": 18,
+   "missing_branches": 4,
+   "percent_branches_covered": 81.81818181818181,
+   "percent_branches_covered_display": "82"
+  },
+  "missing_lines": [
+   57,
+   69,
+   70,
+   133
+  ],
+  "missing_branches": [
+   [
+    41,
+    -39
+   ],
+   [
+    56,
+    57
+   ],
+   [
+    68,
+    69
+   ],
+   [
+    132,
+    133
+   ]
+  ]
+ },
+ "ui/pages/public.py": {
+  "summary": {
+   "covered_lines": 131,
+   "num_statements": 131,
+   "percent_covered": 100.0,
+   "percent_covered_display": "100",
+   "missing_lines": 0,
+   "excluded_lines": 0,
+   "percent_statements_covered": 100.0,
+   "percent_statements_covered_display": "100",
+   "num_branches": 20,
+   "num_partial_branches": 0,
+   "covered_branches": 20,
+   "missing_branches": 0,
+   "percent_branches_covered": 100.0,
+   "percent_branches_covered_display": "100"
+  },
+  "missing_lines": [],
+  "missing_branches": []
+ },
+ "ui/pages/student.py": {
+  "summary": {
+   "covered_lines": 193,
+   "num_statements": 197,
+   "percent_covered": 96.01593625498008,
+   "percent_covered_display": "96",
+   "missing_lines": 4,
+   "excluded_lines": 0,
+   "percent_statements_covered": 97.96954314720813,
+   "percent_statements_covered_display": "98",
+   "num_branches": 54,
+   "num_partial_branches": 6,
+   "covered_branches": 48,
+   "missing_branches": 6,
+   "percent_branches_covered": 88.88888888888889,
+   "percent_branches_covered_display": "89"
+  },
+  "missing_lines": [
+   185,
+   187,
+   242,
+   243
+  ],
+  "missing_branches": [
+   [
+    100,
+    98
+   ],
+   [
+    157,
+    159
+   ],
+   [
+    184,
+    185
+   ],
+   [
+    216,
+    218
+   ],
+   [
+    232,
+    234
+   ],
+   [
+    241,
+    242
+   ]
+  ]
+ },
+ "ui/session.py": {
+  "summary": {
+   "covered_lines": 84,
+   "num_statements": 86,
+   "percent_covered": 96.15384615384616,
+   "percent_covered_display": "96",
+   "missing_lines": 2,
+   "excluded_lines": 0,
+   "percent_statements_covered": 97.67441860465117,
+   "percent_statements_covered_display": "98",
+   "num_branches": 18,
+   "num_partial_branches": 2,
+   "covered_branches": 16,
+   "missing_branches": 2,
+   "percent_branches_covered": 88.88888888888889,
+   "percent_branches_covered_display": "89"
+  },
+  "missing_lines": [
+   95,
+   104
+  ],
+  "missing_branches": [
+   [
+    94,
+    95
+   ],
+   [
+    103,
+    104
+   ]
+  ]
+ }
+}

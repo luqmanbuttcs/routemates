@@ -1,0 +1,2 @@
+# Needed once on the laptop, to export the road map
+osmnx==2.2.0

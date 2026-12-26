@@ -2,6 +2,12 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md). The data structures, variants and hand-calculated cases here are still valid.
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. The screens and rules here still apply. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
 ## What this phase covers
 
 ### Objective
@@ -233,7 +239,7 @@ Use the phone prompt on screens 6 and 7, because students are likely to use them
 
 The course also asks for system design diagrams and flowcharts, which Stitch does not make. Draw these three in [draw.io](https://app.diagrams.net/) or on paper, and save them in `docs/diagrams/`:
 
-- **Architecture:** browser, Flask server, matching engine, data structures, CSV map and SQLite.
+- **Architecture:** browser, NiceGUI application, matching engine, data structures, CSV map and MySQL.
 - **Matching flowchart:** from a driver’s request to the ranked list, including the no match path.
 - **Data structures:** how a junction, its linked list of roads and a hash bucket look in memory.
 

@@ -1,0 +1,221 @@
+{
+ "seed": 26122026,
+ "accounts": 2001,
+ "past_bookings": 5000,
+ "open_requests": 1500,
+ "open_offers": 500,
+ "road map": {
+  "seconds_with_memory_measurement": 2.0,
+  "python_objects_mb": 29.9,
+  "seconds": 0.65
+ },
+ "services": {
+  "matches for an offer (300 requests that morning)": {
+   "runs": 20,
+   "median_ms": 67.3,
+   "p95_ms": 135.1,
+   "worst_ms": 135.1,
+   "statements": 3.0,
+   "connections": 2.0
+  },
+  "matches for a request (100 offers that morning)": {
+   "runs": 20,
+   "median_ms": 271.8,
+   "p95_ms": 314.3,
+   "worst_ms": 314.3,
+   "statements": 3.0,
+   "connections": 2.0
+  },
+  "requests of a student": {
+   "runs": 20,
+   "median_ms": 33.4,
+   "p95_ms": 43.3,
+   "worst_ms": 43.3,
+   "statements": 1.0,
+   "connections": 1.0
+  },
+  "bookings of a student": {
+   "runs": 20,
+   "median_ms": 33.3,
+   "p95_ms": 34.6,
+   "worst_ms": 34.6,
+   "statements": 1.0,
+   "connections": 1.0
+  },
+  "bookings of a driver": {
+   "runs": 20,
+   "median_ms": 33.3,
+   "p95_ms": 39.1,
+   "worst_ms": 39.1,
+   "statements": 1.0,
+   "connections": 1.0
+  },
+  "Admin: numbers of the dashboard": {
+   "runs": 20,
+   "median_ms": 47.1,
+   "p95_ms": 63.4,
+   "worst_ms": 63.4,
+   "statements": 2.0,
+   "connections": 1.0
+  },
+  "Admin: list of 1,500 students": {
+   "runs": 20,
+   "median_ms": 33.9,
+   "p95_ms": 58.4,
+   "worst_ms": 58.4,
+   "statements": 2.0,
+   "connections": 1.0
+  },
+  "Admin: search in the bookings": {
+   "runs": 20,
+   "median_ms": 67.7,
+   "p95_ms": 141.0,
+   "worst_ms": 141.0,
+   "statements": 2.0,
+   "connections": 1.0
+  }
+ },
+ "larger matching": {
+  "students": 5000,
+  "drivers": 10,
+  "matches": [
+   20,
+   223,
+   50,
+   158,
+   153,
+   117,
+   1,
+   77,
+   104,
+   77
+  ],
+  "calls_with_different_answers": 0,
+  "variants": {
+   "B": {
+    "runs": 10,
+    "median_ms": 90.5,
+    "p95_ms": 93.5,
+    "worst_ms": 93.5
+   },
+   "C0": {
+    "runs": 10,
+    "median_ms": 99.2,
+    "p95_ms": 215.6,
+    "worst_ms": 215.6
+   },
+   "C1": {
+    "runs": 10,
+    "median_ms": 6.0,
+    "p95_ms": 10.5,
+    "worst_ms": 10.5
+   },
+   "C2": {
+    "runs": 10,
+    "median_ms": 4.4,
+    "p95_ms": 7.9,
+    "worst_ms": 7.9
+   },
+   "D": {
+    "runs": 10,
+    "median_ms": 3.2,
+    "p95_ms": 6.2,
+    "worst_ms": 6.2
+   }
+  }
+ },
+ "memory after 0, 600 ... 3000 searches, MB": [
+  118.1,
+  118.1,
+  118.3,
+  118.2,
+  118.2,
+  118.2
+ ],
+ "times the road map was loaded again": 0,
+ "pages": {
+  "start of the application, seconds": 2.7,
+  "/": {
+   "runs": 10,
+   "median_ms": 16.2,
+   "p95_ms": 25.3,
+   "worst_ms": 25.3,
+   "kilobytes": 543
+  },
+  "/student": {
+   "runs": 10,
+   "median_ms": 137.2,
+   "p95_ms": 216.5,
+   "worst_ms": 216.5,
+   "kilobytes": 18
+  },
+  "/student/notifications": {
+   "runs": 10,
+   "median_ms": 103.4,
+   "p95_ms": 176.3,
+   "worst_ms": 176.3,
+   "kilobytes": 15
+  },
+  "/student/requests/ID": {
+   "runs": 10,
+   "median_ms": 523.4,
+   "p95_ms": 639.6,
+   "worst_ms": 639.6,
+   "kilobytes": 19
+  },
+  "/driver": {
+   "runs": 10,
+   "median_ms": 219.5,
+   "p95_ms": 275.7,
+   "worst_ms": 275.7,
+   "kilobytes": 19
+  },
+  "/driver/offers/ID": {
+   "runs": 10,
+   "median_ms": 320.1,
+   "p95_ms": 398.4,
+   "worst_ms": 398.4,
+   "kilobytes": 43
+  },
+  "/admin": {
+   "runs": 10,
+   "median_ms": 152.7,
+   "p95_ms": 242.5,
+   "worst_ms": 242.5,
+   "kilobytes": 22
+  },
+  "/admin/students": {
+   "runs": 10,
+   "median_ms": 139.1,
+   "p95_ms": 307.3,
+   "worst_ms": 307.3,
+   "kilobytes": 160
+  },
+  "/admin/bookings": {
+   "runs": 10,
+   "median_ms": 150.2,
+   "p95_ms": 189.1,
+   "worst_ms": 189.1,
+   "kilobytes": 142
+  },
+  "/admin/map": {
+   "runs": 10,
+   "median_ms": 207.4,
+   "p95_ms": 448.1,
+   "worst_ms": 448.1,
+   "kilobytes": 19
+  },
+  "20 students open their dashboard at the same moment": {
+   "runs": 20,
+   "median_ms": 395.4,
+   "p95_ms": 416.6,
+   "worst_ms": 416.6,
+   "all_answered": true,
+   "together_ms": 427
+  },
+  "memory of the server, MB": 319.9,
+  "memory after 300 more pages, MB": 379.9,
+  "memory 75 seconds later, MB": 375.7
+ },
+ "broken database rules": 0
+}

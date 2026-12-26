@@ -1,0 +1,75 @@
+.............FF..FF.F.........F...........................FF             [100%]
+================================== FAILURES ===================================
+____________ test_broken_file_is_refused[K-017 latitude above 90] _____________
+backend\tests\qa\test_map_files.py:69: in test_broken_file_is_refused
+    with pytest.raises(MapFileError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE MapFileError
+___________ test_broken_file_is_refused[K-017 longitude above 180] ____________
+backend\tests\qa\test_map_files.py:69: in test_broken_file_is_refused
+    with pytest.raises(MapFileError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE MapFileError
+____________ test_broken_file_is_refused[K-018 the row ends early] ____________
+backend\tests\qa\test_map_files.py:70: in test_broken_file_is_refused
+    map_service.load()
+backend\services\map_service.py:161: in load
+    _loaded = MapService(map_files.read_map_files())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\storage\map_files.py:47: in read_map_files
+    files.junctions.append([int(row["id"]), float(row["lat"]), float(row["lon"])])
+                                            ^^^^^^^^^^^^^^^^^
+E   TypeError: float() argument must be a string or a real number, not 'NoneType'
+____________ test_broken_file_is_refused[K-018 a road ends early] _____________
+backend\tests\qa\test_map_files.py:70: in test_broken_file_is_refused
+    map_service.load()
+backend\services\map_service.py:161: in load
+    _loaded = MapService(map_files.read_map_files())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\storage\map_files.py:50: in read_map_files
+    row["name"], row["kind"], read_points(row["points"])))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\storage\map_files.py:35: in read_points
+    for pair in text.split(";"):
+                ^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'split'
+___________ test_broken_file_is_refused[K-018 road without a shape] ___________
+backend\tests\qa\test_map_files.py:69: in test_broken_file_is_refused
+    with pytest.raises(MapFileError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE MapFileError
+______________________ test_a_file_that_may_not_be_read _______________________
+backend\tests\qa\test_map_files.py:92: in test_a_file_that_may_not_be_read
+    map_files.read_rows("nodes.csv")
+backend\storage\map_files.py:28: in read_rows
+    with open(path, newline="", encoding="utf-8") as file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\tests\qa\test_map_files.py:89: in refuse
+    raise PermissionError(13, "Permission denied")
+E   PermissionError: [Errno 13] Permission denied
+__________________________ test_many_logins_at_once ___________________________
+backend\tests\qa\test_concurrency.py:152: in test_many_logins_at_once
+    only_clear_errors(wrong)
+backend\tests\qa\test_concurrency.py:18: in only_clear_errors
+    assert all(error is None or isinstance(error, (UserError, BusyError)) for error in results), results
+E   AssertionError: [UserError('Too many wrong logins. Wait 15 minutes and try again.'), UserError('Too many wrong logins. Wait 15 minutes...rong logins. Wait 15 minutes and try again.'), UserError('Too many wrong logins. Wait 15 minutes and try again.'), ...]
+E   assert False
+E    +  where False = all(<generator object only_clear_errors.<locals>.<genexpr> at 0x000002139081CF40>)
+_______________ test_drivers_change_offers_while_students_book ________________
+backend\tests\qa\test_concurrency.py:174: in test_drivers_change_offers_while_students_book
+    only_clear_errors(at_the_same_moment(actions))
+backend\tests\qa\test_concurrency.py:18: in only_clear_errors
+    assert all(error is None or isinstance(error, (UserError, BusyError)) for error in results), results
+E   AssertionError: [None, UserError('This booking is already cancelled.'), None, None, UserError('This booking is already cancelled.'), UserError('No seat is left in this offer.'), ...]
+E   assert False
+E    +  where False = all(<generator object only_clear_errors.<locals>.<genexpr> at 0x000002139075F970>)
+=========================== short test summary info ===========================
+FAILED backend/tests/qa/test_map_files.py::test_broken_file_is_refused[K-017 latitude above 90]
+FAILED backend/tests/qa/test_map_files.py::test_broken_file_is_refused[K-017 longitude above 180]
+FAILED backend/tests/qa/test_map_files.py::test_broken_file_is_refused[K-018 the row ends early]
+FAILED backend/tests/qa/test_map_files.py::test_broken_file_is_refused[K-018 a road ends early]
+FAILED backend/tests/qa/test_map_files.py::test_broken_file_is_refused[K-018 road without a shape]
+FAILED backend/tests/qa/test_map_files.py::test_a_file_that_may_not_be_read
+FAILED backend/tests/qa/test_concurrency.py::test_many_logins_at_once - Asser...
+FAILED backend/tests/qa/test_concurrency.py::test_drivers_change_offers_while_students_book
+8 failed, 52 passed in 66.16s (0:01:06)

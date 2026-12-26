@@ -1,0 +1,139 @@
+NiceGUI ready to go on http://127.0.0.1:8091
+2026-12-26 21:00:56,218 INFO routemates: account 42 registered as STUDENT
+2026-12-26 21:01:00,581 INFO routemates: account 43 registered as STUDENT
+2026-12-26 21:01:03,904 INFO routemates: account 44 registered as STUDENT
+2026-12-26 21:01:07,232 INFO routemates: account 45 registered as STUDENT
+2026-12-26 21:01:13,018 INFO routemates: account 46 registered as DRIVER
+2026-12-26 21:01:18,997 INFO routemates: account 47 registered as DRIVER
+2026-12-26 21:01:39,734 WARNING routemates: login refused: account 42 is PENDING_APPROVAL
+2026-12-26 21:01:42,184 WARNING routemates: login failed: wrong password for account 42
+2026-12-26 21:01:44,696 WARNING routemates: login refused: account 42 is not a DRIVER
+2026-12-26 21:01:48,191 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:02:03,714 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 42
+2026-12-26 21:02:07,809 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 43
+2026-12-26 21:02:12,116 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 45
+2026-12-26 21:02:16,349 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 46
+2026-12-26 21:02:20,554 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 47
+2026-12-26 21:02:24,590 INFO routemates: Admin 41: REJECT_ACCOUNT ACCOUNT 44
+2026-12-26 21:02:27,172 WARNING routemates: login refused: account 44 is REJECTED
+2026-12-26 21:02:44,454 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:03:32,031 INFO routemates: offer 21: published by driver 46
+2026-12-26 21:03:35,513 INFO routemates: account 47 logged in as DRIVER
+2026-12-26 21:03:42,646 INFO routemates: offer 22: published by driver 47
+2026-12-26 21:03:45,365 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:04:17,443 INFO routemates: request 29: created by student 42
+2026-12-26 21:04:23,422 INFO routemates: booking 49: student 42 asks for offer 21
+2026-12-26 21:04:25,085 INFO routemates: booking 50: student 42 asks for offer 22
+2026-12-26 21:04:28,644 INFO routemates: booking 49: PENDING to CANCELLED
+2026-12-26 21:04:29,310 INFO routemates: booking 51: student 42 asks for offer 21
+2026-12-26 21:04:31,400 INFO routemates: booking 51: PENDING to ACCEPTED
+2026-12-26 21:04:31,400 INFO routemates: request 29: now BOOKED
+2026-12-26 21:04:31,400 INFO routemates: booking 50: PENDING to CANCELLED
+2026-12-26 21:04:34,474 INFO routemates: booking 51: ACCEPTED to CANCELLED
+2026-12-26 21:04:34,474 INFO routemates: request 29: now ACTIVE
+2026-12-26 21:04:36,957 INFO routemates: booking 52: student 42 asks for offer 21
+2026-12-26 21:04:38,645 INFO routemates: booking 53: student 42 asks for offer 22
+2026-12-26 21:04:44,240 INFO routemates: booking 52: PENDING to REJECTED
+2026-12-26 21:04:50,940 INFO routemates: account 43 logged in as STUDENT
+2026-12-26 21:04:55,541 INFO routemates: request 30: created by student 43
+2026-12-26 21:04:56,380 INFO routemates: booking 54: student 43 asks for offer 21
+2026-12-26 21:05:09,871 INFO routemates: booking 54: PENDING to ACCEPTED
+2026-12-26 21:05:09,871 INFO routemates: request 30: now BOOKED
+2026-12-26 21:05:11,373 INFO routemates: booking 53: PENDING to ACCEPTED
+2026-12-26 21:05:11,373 INFO routemates: request 29: now BOOKED
+2026-12-26 21:05:13,983 INFO routemates: booking 54: ACCEPTED to CANCELLED
+2026-12-26 21:05:13,983 INFO routemates: request 30: now ACTIVE
+2026-12-26 21:05:15,994 INFO routemates: booking 55: student 43 asks for offer 21
+2026-12-26 21:05:17,284 INFO routemates: booking 55: PENDING to ACCEPTED
+2026-12-26 21:05:17,284 INFO routemates: request 30: now BOOKED
+2026-12-26 21:05:21,526 INFO routemates: booking 55: ACCEPTED to COMPLETED
+2026-12-26 21:05:21,526 INFO routemates: request 30: now COMPLETED
+2026-12-26 21:05:21,526 INFO routemates: offer 21: now COMPLETED
+2026-12-26 21:05:25,908 INFO routemates: booking 53: ACCEPTED to COMPLETED
+2026-12-26 21:05:25,909 INFO routemates: request 29: now COMPLETED
+2026-12-26 21:05:25,909 INFO routemates: offer 22: now COMPLETED
+2026-12-26 21:05:45,529 INFO routemates: account 42 changed the password
+2026-12-26 21:05:56,376 INFO routemates: Admin 41: REJECT_VEHICLE VEHICLE 24
+2026-12-26 21:06:04,844 INFO routemates: Admin 41: APPROVE_VEHICLE VEHICLE 25
+2026-12-26 21:06:09,080 INFO routemates: Admin 41: RESET_PASSWORD ACCOUNT 42
+2026-12-26 21:06:12,935 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:06:16,638 INFO routemates: account 42 changed the password
+2026-12-26 21:06:21,380 INFO routemates: Admin 41: SUSPEND_ACCOUNT ACCOUNT 42
+2026-12-26 21:06:25,635 WARNING routemates: login refused: account 42 is SUSPENDED
+2026-12-26 21:06:29,754 INFO routemates: Admin 41: REACTIVATE_ACCOUNT ACCOUNT 42
+2026-12-26 21:06:32,240 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:06:36,895 INFO routemates: Admin 41: DEACTIVATE_ACCOUNT ACCOUNT 45
+2026-12-26 21:06:41,155 INFO routemates: Admin 41: APPROVE_ACCOUNT ACCOUNT 44
+2026-12-26 21:06:45,070 INFO routemates: Admin 41: CHANGE_ROLE ACCOUNT 44
+2026-12-26 21:06:49,349 INFO routemates: Admin 41: CHANGE_ROLE ACCOUNT 44
+2026-12-26 21:07:08,790 INFO routemates: offer 23: published by driver 46
+2026-12-26 21:07:13,615 INFO routemates: request 31: created by student 42
+2026-12-26 21:07:14,608 INFO routemates: booking 56: student 42 asks for offer 23
+2026-12-26 21:07:43,429 INFO routemates: booking 56: PENDING to CANCELLED
+2026-12-26 21:07:43,429 INFO routemates: Admin 41: CANCEL_BOOKING BOOKING 56
+2026-12-26 21:07:47,159 INFO routemates: request 31: now CANCELLED
+2026-12-26 21:07:51,089 INFO routemates: offer 23: now CANCELLED
+2026-12-26 21:07:56,553 INFO routemates: offer 24: published by driver 46
+2026-12-26 21:08:01,025 INFO routemates: request 32: created by student 42
+2026-12-26 21:08:01,865 INFO routemates: booking 57: student 42 asks for offer 24
+2026-12-26 21:08:06,719 INFO routemates: booking 57: PENDING to CANCELLED
+2026-12-26 21:08:06,720 INFO routemates: offer 24: now CANCELLED
+2026-12-26 21:08:06,720 INFO routemates: Admin 41: CANCEL_OFFER OFFER 24
+2026-12-26 21:08:11,287 INFO routemates: request 32: now CANCELLED
+2026-12-26 21:08:11,287 INFO routemates: Admin 41: CANCEL_REQUEST REQUEST 32
+2026-12-26 21:08:35,134 INFO routemates: account 41 changed the password
+2026-12-26 21:08:37,425 INFO routemates: account 41 changed the password
+2026-12-26 21:08:50,001 INFO routemates: account 46 changed the password
+2026-12-26 21:08:52,443 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:08:55,845 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:09:17,131 INFO routemates: offer 25: published by driver 46
+2026-12-26 21:09:21,782 INFO routemates: request 33: created by student 42
+2026-12-26 21:09:22,878 INFO routemates: booking 58: student 42 asks for offer 25
+2026-12-26 21:09:24,411 INFO routemates: booking 58: PENDING to CANCELLED
+2026-12-26 21:09:38,356 INFO routemates: request 34: created by student 42
+2026-12-26 21:09:39,382 INFO routemates: booking 59: student 42 asks for offer 25
+2026-12-26 21:09:40,881 INFO routemates: booking 59: PENDING to ACCEPTED
+2026-12-26 21:09:40,882 INFO routemates: request 34: now BOOKED
+2026-12-26 21:09:42,226 INFO routemates: booking 59: ACCEPTED to CANCELLED
+2026-12-26 21:09:42,226 INFO routemates: request 34: now ACTIVE
+2026-12-26 21:09:43,948 INFO routemates: booking 60: student 42 asks for offer 25
+2026-12-26 21:09:58,020 INFO routemates: booking 60: PENDING to REJECTED
+2026-12-26 21:10:07,901 INFO routemates: Admin 41: SUSPEND_ACCOUNT ACCOUNT 47
+2026-12-26 21:10:11,979 INFO routemates: Admin 41: DEACTIVATE_ACCOUNT ACCOUNT 47
+2026-12-26 21:10:16,171 INFO routemates: Admin 41: REACTIVATE_ACCOUNT ACCOUNT 47
+2026-12-26 21:10:40,168 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:10:48,485 INFO routemates: account 43 logged in as STUDENT
+2026-12-26 21:10:57,356 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:02,029 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:05,413 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:09,047 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:12,378 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:15,723 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:30,335 WARNING nicegui: http://127.0.0.1:8091/no/such/page not found
+2026-12-26 21:11:34,943 INFO routemates: account 43 logged in as STUDENT
+2026-12-26 21:11:40,714 INFO routemates: request 35: created by student 43
+2026-12-26 21:11:44,497 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:11:59,681 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:11:59,858 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:12:10,757 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:12:20,509 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:12:24,195 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:12:29,698 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:12:45,101 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:12:46,852 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:12:48,856 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:13:07,556 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:13:09,947 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:13:14,916 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:13:25,118 INFO routemates: account 42 logged in as STUDENT
+2026-12-26 21:13:35,462 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:13:38,929 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:13:58,549 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:14:00,481 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:14:15,815 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:14:21,372 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:14:31,186 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:14:42,793 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:14:50,093 INFO routemates: account 46 logged in as DRIVER
+2026-12-26 21:15:04,301 INFO routemates: account 41 logged in as ADMIN
+2026-12-26 21:15:25,793 INFO routemates: account 41 logged in as ADMIN

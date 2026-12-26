@@ -1,0 +1,15 @@
+Clean installation in an empty folder, 2026-12-26
+> py -3.14 -m venv .venv
+ok
+Python 3.14.11
+> pip install -r requirements.txt
+ok
+> pip check
+No broken requirements found.
+> main.py without any setting
+STORAGE_SECRET is missing or shorter than 32 characters. See .env.example, or run backend.scripts.create_local_database.
+> main.py with settings and an empty database, port 8095
+/health: {"status":"ok"}
+first page: HTTP 200
+tables made at the start: 10
+no warning and no error in the log

@@ -2,6 +2,18 @@
 
 Each returns (matches, visited_count). matches is ranked by detour, then pickup distance,
 then registration number. radius and detour_limit are whole metres, and both limits are included.
+
+What the parameters hold (the classes are in backend/models.py):
+    road_map.graph, road_map.reversed_graph    your Graph, and the same graph with every road turned
+    road_map.uet                               the junction number of UET
+    road_map.to_uet[v]                         distance from v to UET, or float("inf"). Already
+                                               calculated once at the start. A must not use it
+    road_map.latitudes[v], .longitudes[v]      position of junction v, for the straight line in C0
+    road_map.grid                              your GridIndex with every rider, for D
+    driver, passengers                         a Student and a list of Student. student.vertex is
+                                               the number of the home junction
+Each match in the result is a Match(student, pickup_metres, to_uet_metres, detour_metres).
+The driver's seats, and a driver who cannot reach UET, are checked before a variant is called.
 """
 
 

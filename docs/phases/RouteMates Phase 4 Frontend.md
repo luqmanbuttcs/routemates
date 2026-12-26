@@ -2,13 +2,19 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md). The data structures, variants and hand-calculated cases here are still valid.
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. The nine screens are built in `ui/`, so there is no `frontend/` folder; the screen requirements here still apply. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
 ## What this phase covers
 
 ### Objective
 
 Convert the 10 Stitch screens into a working frontend for RouteMates, using sample data until the backend is ready in Phase 6.
 
-The result does not need to be pixel-perfect. It must be functional, easy to understand and easy to connect to your Python code. You may use Claude Code or any other AI coding assistant for this whole phase, because it contains no data structures or algorithms.
+The result does not need to be pixel-perfect. It must be functional, easy to understand and easy to connect to your Python code. You may use any AI coding assistant for this whole phase, because it contains no data structures or algorithms.
 
 ### Development approach
 
@@ -234,7 +240,7 @@ A screen is not complete just because it looks like the Stitch image. For exampl
 - Selecting a match changes the route on the map.
 - The detour filter changes both the list and the map.
 
-## 4. How to Use Claude Code or Another AI Tool
+## 4. How to Use an AI Coding Tool
 
 Do not ask the AI to build all the screens in one request. Work one screen at a time.
 

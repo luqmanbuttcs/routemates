@@ -1,0 +1,57 @@
+file,line,mistake,result,noticed by
+backend/services/accounts.py,74,"""STUDENT"", ""PENDING_APPROVAL"") -> ""STUDENT"", ""ACTIVE"")",noticed,test_account_rules.py::test_a001_registration_saves_a_waiting_account[STUDENT]
+backend/services/accounts.py,85,"""DRIVER"", ""PENDING_APPROVAL"") -> ""DRIVER"", ""ACTIVE"")",noticed,test_account_rules.py::test_a001_registration_saves_a_waiting_account[DRIVER]
+backend/services/accounts.py,115,by_address > config -> by_address >= config,noticed,test_accounts.py::test_too_many_logins_from_one_address
+backend/services/accounts.py,115,by_email > config -> by_email >= config,noticed,test_account_rules.py::test_a014_a024_five_failures_block_the_sixth_try_also_for_the_admin
+backend/services/accounts.py,115,or by_address > config.MAX_FAILURES_PER_ADDRESS -> (removed),noticed,test_accounts.py::test_too_many_logins_from_one_address
+backend/services/accounts.py,130,if account is None or not fits: -> if account is None:,noticed,test_account_rules.py::test_wrong_login_gives_one_answer_and_no_session[A-003
+backend/services/accounts.py,141,"db.run(""DELETE FROM login_failures WHERE email = %s"", (account[""email""],)) -> pass",noticed,test_account_rules.py::test_a014_a024_five_failures_block_the_sixth_try_also_for_the_admin
+backend/services/accounts.py,142,"if account[""role""] != role: log -> if False: log",noticed,test_account_rules.py::test_a020_a021_a_login_works_only_in_its_own_portal[STUDENT-DRIVER]
+backend/services/accounts.py,146,"if account[""status""] != ""ACTIVE"": log -> if False: log",noticed,test_account_rules.py::test_a015_a016_a017_only_active_accounts_log_in[PENDING_APPROVAL-STUDENT]
+backend/services/accounts.py,153,"(token_hash(token), account[ -> (token[:64], account[",noticed,test_account_rules.py::test_a002_login_creates_a_session_and_stores_only_its_hash[STUDENT]
+backend/services/accounts.py,168,"AND a.status = 'ACTIVE'"" -> """,noticed,test_account_rules.py::test_a_left_over_session_of_a_closed_account_is_worthless[STUDENT]
+backend/services/accounts.py,168,s.expires_at > %s -> s.expires_at >= %s,noticed,test_account_rules.py::test_a013_a023_session_ends_exactly_at_its_limits[STUDENT]
+backend/services/accounts.py,168,s.last_seen > %s -> s.last_seen >= %s,noticed,test_account_rules.py::test_a013_a023_session_ends_exactly_at_its_limits[STUDENT]
+backend/services/accounts.py,202,"if account is None or account[""role""] != role: -> if account is None:",noticed,test_account_rules.py::test_c014_nobody_changes_their_own_role_or_status[STUDENT]
+backend/services/accounts.py,205,"if account[""status""] != ""ACTIVE"": log.warning(""access -> if False: log.warning(""access",noticed,test_accounts.py::test_suspended_account_stops_at_once[suspend]
+backend/services/accounts.py,235,"raise UserError(""The current password is wrong."") -> pass",noticed,test_accounts.py::test_change_password_signs_out_other_devices
+backend/services/accounts.py,239,"end_sessions(db, account_id, except_token=token) -> pass",noticed,test_accounts.py::test_change_password_signs_out_other_devices
+backend/services/admin.py,38,"if account is None or account[""role""] == ""ADMIN"": -> if account is None:",noticed,test_admin_and_storage.py::test_reset_password_of_a_student
+backend/services/admin.py,59,"if account[""status""] not in allowed: -> if False:",noticed,test_admin_and_storage.py::test_account_steps_and_audit_log
+backend/services/admin.py,69,"end_sessions(db, account_id) lifecycle -> lifecycle",SURVIVED,
+backend/services/admin.py,70,"lifecycle.cancel_everything(db, account_id -> (lambda *x: None)(db, account_id",noticed,test_admin_and_storage.py::test_suspending_a_driver_frees_the_students
+backend/services/admin.py,89,"raise UserError(""This account still has open rides. -> print(""This account still has open rides.",noticed,test_admin_and_storage.py::test_role_change_needs_closed_rides_and_keeps_history
+backend/services/admin.py,170,"""""""Run a SELECT for the Admin only."""""" with transaction() as db: require(db, admin_id, ""ADMIN"") -> """"""x"""""" with transaction() as db: pass",noticed,test_admin_and_storage.py::test_only_the_admin_can_use_admin_actions
+backend/services/checks.py,36,"re.fullmatch(config.STUDENT_EMAIL_PATTERN, email) -> re.search('cs[0-9]{3}@student', email)",noticed,test_account_rules.py::test_invalid_email_saves_nothing[B-011]
+backend/services/checks.py,51,8 <= len(value) <= 128 -> 8 < len(value) <= 128,noticed,test_account_rules.py::test_password_length_limits
+backend/services/checks.py,70,smallest <= number <= largest -> smallest <= number,noticed,test_rides.py::test_wrong_offer[change0-from
+backend/services/checks.py,96,if value <= now(): -> if value < now():,noticed,test_inputs.py::test_t001_to_t003_t012_to_t014_t016_departures
+backend/services/checks.py,113,capacity = 1 -> capacity = 2,noticed,test_inputs.py::test_vehicle_values_are_cleaned
+backend/services/lifecycle.py,19,"""SELECT * FROM ride_offers WHERE id = %s FOR UPDATE"" -> ""SELECT * FROM ride_offers WHERE id = %s""",noticed,test_rides.py::test_many_students_and_the_last_seats[0]
+backend/services/lifecycle.py,44,if status not in BOOKING_STEPS -> if False and status not in BOOKING_STEPS,noticed,test_rides.py::test_reject
+backend/services/lifecycle.py,62,"offer[""status""] = ""FULL"" if seats == 0 else ""ACTIVE"" -> offer[""status""] = ""ACTIVE""",noticed,test_rides.py::test_motorcycle_takes_exactly_one_passenger
+backend/services/lifecycle.py,72,"change_seats(db, offer, +1) -> pass",noticed,test_rides.py::test_motorcycle_takes_exactly_one_passenger
+backend/services/lifecycle.py,73,"set_request_status(db, booking[""request_id""], ""ACTIVE"") -> pass",noticed,test_rides.py::test_cancelled_offer_frees_its_students
+backend/services/matching.py,39,abs(first - second) <= timedelta -> abs(first - second) < timedelta,noticed,test_rides.py::test_time_window_is_checked_apart_from_the_roads
+backend/services/matching.py,71,"offer[""radius_m""], offer[""detour_m""]) -> offer[""detour_m""], offer[""radius_m""])",noticed,test_rides.py::test_matches_are_the_hand_calculated_ones
+backend/services/matching.py,77,"if offer[""seats_available""] < 1: return [] -> if False: return []",SURVIVED,
+backend/services/matching.py,85,"if offer[""seats_available""] < 1 or not -> if not",SURVIVED,
+backend/services/matching.py,85,"or not times_fit(offer[""departure_at""], request[""departure_at""]) -> (removed)",noticed,test_matching_rules.py::test_every_combination_of_limits_times_and_states[car]
+backend/services/matching.py,93,"return found.detour_metres, found.pickup_metres -> return found.pickup_metres, found.detour_metres",SURVIVED,
+backend/services/rides.py,63,"refuse_overlap(db, ""ride_offers"", ""driver_id"", driver_id, values[2], ""('ACTIVE', 'FULL')"") -> pass",noticed,test_rides.py::test_trips_of_one_person_may_not_overlap
+backend/services/rides.py,76,"if offer[""driver_id""] != driver_id: raise AccessError(""This ride -> if False: raise AccessError(""This ride",noticed,test_rides.py::test_nobody_can_touch_records_of_others
+backend/services/rides.py,94,if seats < taken: -> if seats < taken - 1:,noticed,test_rides.py::test_edit_offer_never_breaks_a_booking
+backend/services/rides.py,99,if values != old and lifecycle -> if False and lifecycle,noticed,test_rides.py::test_edit_offer_never_breaks_a_booking
+backend/services/rides.py,123,"if offer[""departure_at""] > now(): raise UserError(""You can complete -> if False: raise UserError(""You can complete",noticed,test_rides.py::test_book_accept_complete
+backend/services/rides.py,183,"refuse_overlap(db, ""ride_requests"" -> (lambda *x: None)(db, ""ride_requests""",noticed,test_rides.py::test_trips_of_one_person_may_not_overlap
+backend/services/rides.py,193,"request is None or request[""student_id""] != student_id -> request is None",noticed,test_rides.py::test_nobody_can_touch_records_of_others
+backend/services/rides.py,252,"AND status = 'REJECTED'"" -> AND status = 'NEVER'""",noticed,test_rides.py::test_reject
+backend/services/rides.py,256,"if match is None: raise UserError(""This ride does not fit your request."") -> (removed)",noticed,test_rides.py::test_booking_that_does_not_fit_is_refused
+backend/services/rides.py,275,"if offer[""driver_id""] != driver_id: raise AccessError(""This booking -> if False: raise AccessError(""This booking",noticed,test_rides.py::test_nobody_can_touch_records_of_others
+backend/services/rides.py,291,"if offer[""status""] == ""FULL"" or offer[""seats_available""] < 1: -> if False:",noticed,test_rides.py::test_motorcycle_takes_exactly_one_passenger
+backend/services/rides.py,295,"if request[""status""] != ""ACTIVE"": raise -> if False: raise",SURVIVED,
+backend/services/rides.py,298,"lifecycle.change_seats(db, offer, -1) -> pass",noticed,test_rides.py::test_book_accept_complete
+backend/services/rides.py,299,"lifecycle.set_request_status(db, request[""id""], ""BOOKED"") -> pass",noticed,test_rides.py::test_book_accept_complete
+backend/services/rides.py,303,"if other[""id""] != booking_id: -> if False:",noticed,test_rides.py::test_first_accepted_seat_cancels_the_other_questions
+backend/services/rides.py,324,if owner != account_id: -> if owner is None:,noticed,test_rides.py::test_nobody_can_touch_records_of_others
+backend/services/vehicles.py,49,"raise UserError(""Complete or cancel -> print(""Complete or cancel",noticed,test_lifecycles.py::test_g014_to_g016_g033_replace_the_vehicle

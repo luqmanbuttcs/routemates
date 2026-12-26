@@ -1,0 +1,733 @@
+# ID | scenario | priority C H M L | input | expected | evidence
+# Evidence: t:name = pytest test (all its variants), t:name[part] = only variants with this text, w:text = check in Chrome
+# and Edge whose title begins with this text, f:file = saved evidence, m:text = checked by hand, n:reason = not run,
+# b:reason = blocked. A case passes only when every piece of evidence passed in the last run.
+## A Authentication
+A-001 | Student and Driver register with a valid CS email | C | name, valid email, password twice | account saved with status PENDING_APPROVAL | t:a001_registration ; w:six people register
+A-002 | Login after the approval | C | right email and password | portal opens, one session row with only a hash | t:a002_login_creates ; w:the Admin approves five accounts
+A-003 | Wrong password | C | one letter different, other capitals | general message, no session | t:wrong_login_gives[A-003] ; w:no login before the approval
+A-004 | Unknown email | H | an email without account | the same message as for a wrong password | t:wrong_login_gives[A-004]
+A-005 | Empty email | M | empty | refused, no session | t:wrong_login_gives[A-005] ; w:empty login fields
+A-006 | Empty password | M | empty and None | refused, no session | t:wrong_login_gives[A-006] ; w:empty login fields
+A-007 | Both fields empty | M | empty | refused, no session | t:wrong_login_gives[A-007] ; w:empty login fields
+A-008 | Password with special characters | M | symbols, Urdu letters, emoji | works exactly as typed | t:unusual_passwords[A-008]
+A-009 | Password with spaces | M | spaces inside; one space more | exact text works, other text is refused | t:unusual_passwords[A-009] ; t:wrong_login_gives[A-009]
+A-010 | Capitals in the email at login | M | email in capitals | login works | t:a010_a011
+A-011 | Logout | C | Log out button | session row is gone | t:a010_a011 ; w:logout in one tab
+A-012 | Protected page after logout | C | typed address, Back button | login page | w:logout in one tab ; t:s019_login_changes
+A-013 | Expired session | C | 60 minutes idle; 8 hours in total | ends exactly at the limit | t:a013_a023[STUDENT] ; t:a013_a023[DRIVER]
+A-014 | Repeated wrong logins | H | 5 wrong tries, then the right password | sixth try is blocked for 15 minutes | t:a014_a024 ; t:too_many_logins
+A-015 | Suspended Student or Driver logs in | C | right password | refused | t:a015_a016_a017[SUSPENDED] ; w:suspend, reactivate
+A-016 | Pending account logs in | C | right password | refused with an explanation | t:a015_a016_a017[PENDING] ; w:no login before the approval
+A-017 | Rejected account logs in | C | right password | refused | t:a015_a016_a017[REJECTED] ; w:the Admin approves five accounts
+A-018 | Correct Admin login | C | right email and password | dashboard opens | w:the Admin logs in ; t:a_role_opens_only[ADMIN]
+A-019 | Wrong Admin password | C | wrong password | refused | t:wrong_login_gives[A-003 wrong password-ADMIN]
+A-020 | Student uses the Admin login | C | right password of a Student | refused, no session | t:a020_a021[STUDENT-ADMIN]
+A-021 | Driver uses the Admin login | C | right password of a Driver | refused, no session | t:a020_a021[DRIVER-ADMIN]
+A-022 | Admin logout | H | Log out | session row is gone | t:admin_logs_out
+A-023 | Admin session expires | C | 60 minutes idle; 8 hours in total | ends exactly at the limit | t:a013_a023[ADMIN]
+A-024 | Repeated wrong Admin logins | H | 5 wrong tries | blocked for 15 minutes | t:a014_a024
+A-025 | create_admin without an Admin | C | email, name, password | one ACTIVE Admin, only a hash saved | t:create_one_admin ; t:admin_script_from_the_command_line
+A-026 | create_admin when an Admin exists | C | second run | refused, nothing changed | t:create_one_admin ; t:only_one_admin ; t:admin_script_from_the_command_line
+A-027 | No Admin through registration | C | role in the request, Admin page | no such page; role cannot be chosen | t:a027_registration ; w:links between login and registration
+## B UET Email Validation
+B-001 | 2025cs999@student.uet.edu.pk | C | as given | accepted | t:valid_email[B-001]
+B-002 | Another year | H | four other digits | accepted | t:valid_email[B-002]
+B-003 | Another student number | H | three other digits | accepted | t:valid_email[B-003]
+B-004 | Small letters | M | small letters | accepted | t:valid_email[B-004]
+B-005 | Capitals and mixed letters | M | mixed | saved in small letters | t:valid_email[B-005]
+B-006 | Spaces around the address | M | spaces before and after | removed, accepted | t:valid_email[B-006]
+B-007 | Other department (ee) | C | 2025ee999@... | refused, nothing saved | t:invalid_email[B-007] ; w:wrong registrations
+B-008 | gmail.com | C | 2025cs999@gmail.com | refused | t:invalid_email[B-008] ; w:wrong registrations
+B-009 | uet.edu.pk without student | H | as named | refused | t:invalid_email[B-009]
+B-010 | Another sub-domain | H | other.uet.edu.pk, student-uet | refused | t:invalid_email[B-010]
+B-011 | Missing year | M | cs999@... | refused | t:invalid_email[B-011]
+B-012 | Year with three digits | M | 202cs999 | refused | t:invalid_email[B-012]
+B-013 | Year with five digits | M | 20255cs999 | refused | t:invalid_email[B-013]
+B-014 | Missing cs | M | 2025350 | refused | t:invalid_email[B-014]
+B-015 | Wrong department letters; capital CS | M | 2025cc999, 2025CS999 | wrong letters refused; capitals become small | t:invalid_email[B-015] ; t:valid_email[B-015]
+B-016 | Number with two digits | M | cs35 | refused | t:invalid_email[B-016]
+B-017 | Number with four digits | M | cs9990 | refused | t:invalid_email[B-017]
+B-018 | Letters or other digits as number | M | csabc, Arabic digits | refused | t:invalid_email[B-018]
+B-019 | Missing @ | M | no @ | refused | t:invalid_email[B-019]
+B-020 | Missing domain | M | 2025cs999@ | refused | t:invalid_email[B-020]
+B-021 | Characters before the address | H | x2025cs999, null character | refused | t:invalid_email[B-021]
+B-022 | Characters after the domain | H | .evil.com, new line | refused | t:invalid_email[B-022]
+B-023 | Two addresses in one field | M | comma and space | refused | t:invalid_email[B-023]
+B-024 | Empty email | M | empty, None, spaces | refused | t:invalid_email[B-024]
+B-025 | Very long input | M | thousands of characters | refused quickly | t:invalid_email[B-025]
+B-026 | Backend refuses without the form | C | service called directly | refused, no row | t:invalid_email
+## C Account Management
+C-001 | New Student account waits | C | registration | PENDING_APPROVAL | t:a001_registration[STUDENT] ; w:six people register
+C-002 | New Driver account waits | C | registration with vehicle | PENDING_APPROVAL, vehicle PENDING | t:a001_registration[DRIVER] ; w:six people register
+C-003 | Waiting account has no access | C | login, typed address | refused | t:a015_a016_a017[PENDING] ; w:no login before the approval
+C-004 | Approval activates the right account | C | Approve | only this account becomes ACTIVE | t:c004_to_c007 ; w:the Admin approves five accounts
+C-005 | Rejection prevents login | C | Reject | REJECTED, no login | t:c004_to_c007 ; w:the Admin approves five accounts
+C-006 | Suspension ends the open session | C | Suspend while signed in | next action is refused | t:suspended_account_stops ; t:suspended_student_loses ; w:suspend, reactivate
+C-007 | Reactivation gives access back | H | Reactivate | login works | t:c004_to_c007 ; w:suspend, reactivate
+C-008 | Closing keeps the history | H | Deactivate | old rides stay | t:c008_c012
+C-009 | Same email, same role | C | second registration | refused | t:c009_c010_c011[STUDENT-STUDENT] ; t:c009_c010_c011[DRIVER-DRIVER] ; w:an email or a number plate
+C-010 | Same email, other role | C | Student email as Driver and the reverse | refused | t:c009_c010_c011[STUDENT-DRIVER] ; t:c009_c010_c011[DRIVER-STUDENT] ; w:an email or a number plate
+C-011 | Same email in capitals | H | capitals | refused | t:c009_c010_c011
+C-012 | Register again after closing | M | email of a closed account | refused; the Admin can reactivate it | t:c008_c012
+C-013 | Admin corrects a role | H | Student to Driver | role changes, sessions end | t:role_change_needs ; w:suspend, reactivate
+C-014 | Person changes the own role or status | C | service calls with the own id | refused | t:c014_nobody
+C-015 | Role change with bookings | H | open booking | refused until it is closed | t:c015_c016
+C-016 | Role change with an active offer | H | active offer | refused until it is closed | t:c015_c016
+C-020 | No email service, codes, chat, payments or ratings | H | all code and all addresses | none exists | t:no_email_service
+## D Authorization
+D-001 | Student cannot publish an offer | C | service call | refused, no row | t:action_refuses_every_wrong_caller[publish_offer]
+D-002 | Student cannot accept or reject a booking | C | service call | refused | t:action_refuses_every_wrong_caller[accept_booking] ; t:action_refuses_every_wrong_caller[reject_booking]
+D-003 | Student cannot change records of another Student | C | other request id | looks missing | t:action_refuses_another_person ; t:nobody_can_touch
+D-004 | Student cannot change an offer | C | edit, cancel, complete | refused | t:action_refuses_every_wrong_caller[offer]
+D-005 | Student cannot open Admin pages | C | all 10 addresses | sent back to the own portal | t:a_role_opens_only[STUDENT] ; w:typed addresses
+D-006 | Student cannot change roles | C | service call | refused | t:action_refuses_every_wrong_caller[change_role]
+D-007 | Student cannot approve accounts | C | service call | refused | t:action_refuses_every_wrong_caller[change_status]
+D-008 | Student reaches no other table through an action | C | every service function | each one checks the role | t:no_service_function_is_missing ; t:action_refuses_every_wrong_caller
+D-009 | Driver cannot create a ride request | C | service call | refused | t:action_refuses_every_wrong_caller[create_request]
+D-010 | Driver cannot change the offer of another Driver | C | other offer id | looks missing | t:action_refuses_another_person ; t:nobody_can_touch
+D-011 | Driver cannot answer bookings of another Driver | C | other booking id | looks missing | t:action_refuses_another_person
+D-012 | Driver cannot change the own role | C | service call | refused | t:c014_nobody[DRIVER]
+D-013 | Driver cannot open Admin pages | C | all 10 addresses | sent back | t:a_role_opens_only[DRIVER] ; w:typed addresses
+D-014 | Driver cannot approve users or vehicles | C | service call | refused | t:action_refuses_every_wrong_caller[change_status] ; t:action_refuses_every_wrong_caller[decide_vehicle]
+D-015 | Driver cannot change a Student's profile | C | other id | refused | t:own_account_actions ; t:profile_changes_only
+D-016 | Admin opens the Admin Portal and no other | C | every page | only /admin pages | t:a_role_opens_only[ADMIN] ; w:typed addresses
+D-017 | Admin manages Students and Drivers | C | every step on every status | allowed steps only | t:c004_to_c007
+D-018 | Admin manages rides and bookings | C | cancel offer, request, booking | works, people are told | t:admin_cancels_records ; w:the Admin cancels an offer
+D-019 | Admin reads the audit log | H | search | matching lines | t:account_steps_and_audit_log ; w:audit log, benchmark
+D-020 | Admin never sees passwords or hashes | C | every list | no such column | t:lists_hide_password_hashes
+D-021 | No second Admin; the Admin account is out of reach | C | change role, status or password of the Admin | refused | t:admin_account_is_out_of_reach ; t:only_one_admin
+D-022 | Access without login | C | all portal addresses | login page | t:without_login_every_portal
+D-023 | Session that ended or was changed | C | old, changed and missing cookie | login page | t:s021_changed_cookie ; t:s019_login_changes ; t:a013_a023
+D-024 | Open page of a suspended person | C | button on the open page | nothing is saved | t:d_open_page ; w:suspend, reactivate
+## E Student Portal
+E-001 | Dashboard of a new Student | M | no data | zeros and a hint | w:every link of the Student menu
+E-002 | Dashboard with one request | M | one request | 1 open request | t:e_dashboard_of_the_student
+E-003 | Dashboard with several requests | M | three requests | 3 open requests | t:e_dashboard_of_the_student
+E-004 | Pending bookings | M | one question | counted as waiting | t:e_dashboard_of_the_student
+E-005 | Confirmed bookings | M | one accepted | counted as confirmed | t:e_dashboard_of_the_student
+E-006 | Cancelled and completed history | M | closed rides | listed under History | t:e_dashboard_of_the_student
+E-007 | No matching offer | M | request without offers | empty state | t:e_no_match_page
+E-008 | Dashboard agrees with MySQL | H | every state | same numbers as SELECT COUNT | t:e_dashboard_of_the_student
+E-009 | Refresh keeps the data | M | reload | same page and data | w:after the login the wanted page
+E-010 | Own profile | M | open page | own name and email | w:name, usual place
+E-011 | Change allowed fields | M | name, place | saved | w:name, usual place ; t:profile_changes_only
+E-012 | Empty required field | M | empty name | error at the field | w:name, usual place
+E-013 | Very long values | M | longer than the column | refused | t:longest_values ; t:text_is_refused
+E-014 | Change the own role | C | service call | refused | t:c014_nobody[STUDENT]
+E-015 | Change the own status | C | service call | refused | t:c014_nobody[STUDENT]
+E-016 | Change the profile of another Student | C | own id decides | only the own row changes | t:profile_changes_only ; t:own_account_actions
+E-017 | Valid pickup and time | C | area, 07:40 | request saved | w:a request finds both drivers
+E-018 | Invalid pickup | H | unknown junction | refused | t:wrong_times_and_places ; t:offer_and_request_with_rubbish
+E-019 | Missing pickup | H | nothing chosen | message | w:a place by pressing the map
+E-020 | Missing time | H | empty time | message | w:a place by pressing the map
+E-021 | Past time | H | one minute ago | refused | t:t001_to_t003 ; t:wrong_times_and_places
+E-022 | Future time | H | tomorrow | saved | w:a request finds both drivers
+E-023 | Fixed destination | H | page and route | always Gate 3 | w:a request finds both drivers ; t:gate_3_is_reached
+E-024 | Changed destination | H | no such parameter exists | cannot be sent | t:no_action_takes_a_destination
+E-025 | Pickup near a junction | M | press on the map | nearest junction | t:l_clicks_on_and_off
+E-026 | Pickup between two junctions | M | point on a road | nearest junction | t:l_clicks_on_and_off
+E-027 | Pickup outside the map | H | far away | refused with a message | t:l_clicks_on_and_off
+E-028 | Pickup without a road to Gate 3 | H | cut-off junction | refused | t:wrong_times_and_places
+E-029 | Same request twice | H | second request within 60 minutes | refused | t:trips_of_one_person ; w:a second trip
+E-030 | Refresh right after saving | M | reload of the request page | one request | w:a request finds both drivers
+E-031 | Leave before saving | L | another page | nothing saved | w:a place by pressing the map
+E-032 | Cancel a request | H | Cancel this request | CANCELLED | w:the student cancels the request ; t:h_request_from
+E-033 | Cancel in a wrong state | H | after the departure, twice | refused | t:nothing_can_be_cancelled ; t:h_request_from
+E-034 | Student sees every status of the own bookings | H | five states | right badge and text | t:every_booking_state ; w:the route on the map
+E-035 | Student sees only own bookings | C | two Students | no foreign row | t:lists_hold_only_own_rows
+## F Driver Portal
+F-001 | Dashboard without offers | M | new Driver | zeros and a hint | w:empty lists explain
+F-002 | One active offer | M | one offer | 1 open offer | t:f_dashboard_of_the_driver
+F-003 | Several offers | M | three offers | 3 open offers | t:f_dashboard_of_the_driver
+F-004 | Incoming questions | M | one question | counted | t:f_dashboard_of_the_driver
+F-005 | Accepted bookings | M | one accepted | counted | t:f_dashboard_of_the_driver
+F-006 | Full offer | M | last seat taken | FULL | w:the driver accepts ; t:n001_to_n008
+F-007 | Cancelled and completed offers | M | closed offers | own groups | w:after the departure ; t:f_dashboard_of_the_driver
+F-008 | Dashboard agrees with MySQL | H | every state | same numbers as SELECT COUNT | t:f_dashboard_of_the_driver
+F-009 | Own profile | M | open page | own data | w:every link of the Driver menu
+F-010 | Change the profile | M | name, place | saved | t:profile_changes_only
+F-011 | Change the own role | C | service call | refused | t:c014_nobody[DRIVER]
+F-012 | Change another Driver's profile | C | own id decides | only the own row | t:profile_changes_only
+F-013 | Offer while suspended | C | service call | refused | t:suspended_account_stops
+F-014 | Offer while waiting for approval | C | service call | refused | t:action_refuses_every_wrong_caller[publish_offer]
+F-015 | Valid start | C | area on the map | saved | w:a car offer
+F-016 | Missing start | H | nothing chosen | message | w:wrong offers are refused
+F-017 | Invalid start | H | unknown junction | refused | t:offer_and_request_with_rubbish ; t:wrong_times_and_places
+F-018 | Valid time | C | tomorrow 07:30 | saved | w:a car offer
+F-019 | Invalid date or time | H | empty, past, too far | message | w:wrong offers are refused ; t:t004_t005
+F-020 | Invalid R | H | text, empty | refused | t:kilometres_are_refused ; w:wrong offers are refused
+F-021 | Negative R | H | -1 | refused by the service | t:kilometres_are_refused[F-021]
+F-022 | R = 0 | M | 0 | allowed | t:kilometres_become[F-022]
+F-023 | Very large R | H | 31 km | refused; the field goes back to 30 | t:kilometres_are_refused[F-023] ; w:wrong offers are refused
+F-024 | Invalid L | H | text | refused | t:kilometres_are_refused[F-020]
+F-025 | Negative L | H | -1 | refused; the field goes to 0 | t:kilometres_are_refused[F-021] ; w:wrong offers are refused
+F-026 | L = 0 | M | 0 | allowed | t:kilometres_become[F-022]
+F-027 | More seats than the vehicle has | C | 4 of 3 | refused | t:g011_g012_g013 ; t:wrong_offer
+F-028 | No seat | H | 0 | refused | t:wrong_offer
+F-029 | Same offer twice | H | second offer within 60 minutes; double click | refused; one row | t:trips_of_one_person ; w:exactly two offers
+F-030 | Cancel an offer | H | Cancel offer | CANCELLED | w:the student cancels the request ; t:i008_to_i017
+F-031 | Edit without bookings | H | seats, times | saved | t:edit_offer_never ; w:the driver changes the number
+F-032 | Edit with questions | H | time or limits | waiting bookings that no longer fit are handled, others stay | t:f032_f033
+F-033 | Edit with confirmed passengers | C | time, fewer seats than taken | refused | t:f032_f033
+F-034 | Cancel with confirmed passengers | C | Cancel offer | bookings cancelled, requests open again | t:cancelled_offer_frees
+## G Car and Motorcycle
+G-001 | Valid car | C | Suzuki Alto, 3 seats | saved | t:a001_registration[DRIVER] ; w:six people register
+G-002 | Missing make | H | empty | refused | t:wrong_vehicle[make]
+G-003 | Missing model | H | empty | refused | t:wrong_vehicle[model]
+G-004 | Missing color | H | empty | refused | t:wrong_vehicle[color]
+G-005 | Missing number plate | H | empty | refused | t:wrong_vehicle[registration] ; w:wrong registrations
+G-006 | Capacity is not a number | H | text, 2.5 | refused | t:wrong_vehicle[whole number] ; t:whole_number_is_refused
+G-007 | Capacity 0 | H | 0 | refused | t:wrong_vehicle[whole number] ; w:wrong registrations
+G-008 | Negative capacity | H | -1 | refused | t:whole_number_is_refused[-1]
+G-009 | Smallest capacity | M | 1 | accepted | t:whole_number[1-1] ; t:n001_to_n008[1]
+G-010 | Largest capacity | M | 7 | accepted | t:whole_number[7-7] ; t:n001_to_n008[7]
+G-011 | All seats offered | H | equal to the capacity | accepted | t:g011_g012_g013
+G-012 | Fewer seats offered | H | below the capacity | accepted | t:g011_g012_g013
+G-013 | More seats offered | C | above the capacity | refused | t:g011_g012_g013
+G-014 | Replace a vehicle without offers | H | new vehicle | old one is kept as history | t:g014_to_g016 ; w:a changed vehicle
+G-015 | Replace with an active offer | H | open offer | refused | t:g014_to_g016
+G-016 | Replace with confirmed bookings | H | open offer with passenger | refused | t:g014_to_g016
+G-017 | Same number plate twice | H | plate of another Driver | refused | t:a_number_plate_has_one ; w:an email or a number plate
+G-018 | Valid motorcycle | C | Honda CD 70 | saved with 1 seat | w:six people register ; t:motorcycle_takes
+G-019 | Motorcycle without make | H | empty | refused | t:wrong_motorcycle[make]
+G-020 | Motorcycle without model | H | empty | refused | t:wrong_motorcycle[model]
+G-021 | Motorcycle without color | H | empty | refused | t:wrong_motorcycle[color]
+G-022 | Motorcycle with one passenger | C | 1 | accepted | t:motorcycle_takes ; w:a motorcycle offer
+G-023 | Motorcycle offer with 0 seats | H | 0 | refused | t:motorcycle_seats[0]
+G-024 | Motorcycle offer with 2 seats | C | 2 | refused | t:g024_g026 ; t:motorcycle_seats[2]
+G-025 | Motorcycle offer with more seats | C | 7 | refused | t:motorcycle_seats[7]
+G-026 | Limit without the form | C | service and SQL directly | both refuse | t:g024_g026
+G-027 | Motorcycle with one accepted booking | C | Accept | FULL, 0 seats | t:motorcycle_takes
+G-028 | Second booking of a motorcycle | C | second Student | refused | t:motorcycle_takes
+G-029 | Cancellation frees the motorcycle seat | C | Cancel | 1 seat, ACTIVE | t:n014_motorcycle_seat
+G-030 | First vehicle | H | registration | one current vehicle | t:a001_registration[DRIVER]
+G-031 | Second active vehicle at the same time | C | second row | old one is replaced; MySQL refuses two | t:r011_r012_r015 ; t:replace_vehicle_keeps
+G-032 | Replace the vehicle | H | new data | waits for the Admin | t:replace_vehicle_keeps ; w:a changed vehicle
+G-033 | Old offers keep their vehicle | H | history | old vehicle is shown | t:g014_to_g016
+G-034 | Another Driver changes the vehicle | C | service call | only the own vehicle changes | t:action_refuses_every_wrong_caller[replace_vehicle]
+## H Ride Requests
+H-001 | Create | C | valid values | ACTIVE request | t:h_request_from ; w:a request finds both drivers
+H-002 | Read | H | own request | same values | t:h_request_from
+H-003 | Edit | M | - | - | n:A request cannot be edited in this version. The Student cancels it and makes a new one
+H-004 | Cancel | H | open request | CANCELLED | t:h_request_from ; w:the student cancels the request
+H-005 | Change the request of another Student | C | other id | looks missing | t:nobody_can_touch ; t:action_refuses_another_person
+H-006 | Delete an unrelated request | C | other id | looks missing; rows are never deleted | t:nobody_can_touch
+H-007 | Same request twice | H | double click | one row | t:x009_double_clicks ; w:a request finds both drivers
+H-008 | Pickups close to each other | M | two Students in one cell | both are found | t:grid_keeps_two ; t:all_variants_equal_networkx
+H-009 | Pickup at the border of the map | M | corner of the map | nearest junction, or refused when too far | t:l_clicks_on_and_off
+H-010 | Pickup without a road | H | cut-off junction | refused | t:wrong_times_and_places
+H-011 | No Driver | M | no offer | empty answer | t:e_no_match_page
+H-012 | One Driver | H | one offer | this offer | t:book_accept_complete
+H-013 | Several Drivers | H | two offers | ranked | w:a request finds both drivers ; t:offers_are_ranked
+H-014 | Only full offers | C | 0 seats | not shown | t:h014_h018
+H-015 | All offers cancelled | H | CANCELLED | not shown | t:every_combination_of_limits
+H-016 | Times do not fit | H | 31 minutes | not shown | t:every_combination_of_limits
+H-017 | Driver suspended | C | SUSPENDED | not shown | t:every_combination_of_limits ; t:j017
+H-018 | Student suspended | C | SUSPENDED | not shown to Drivers | t:h014_h018 ; t:j018
+## I Ride Offers
+I-001 | Car offer | C | valid | ACTIVE | w:a car offer
+I-002 | Motorcycle offer | C | valid | ACTIVE, 1 seat | w:a motorcycle offer
+I-003 | One seat | H | 1 | saved | t:g011_g012_g013[1]
+I-004 | Several seats | H | 3 and 7 | saved | t:g011_g012_g013[3] ; t:g011_g012_g013[7]
+I-005 | No seats | H | 0 | refused | t:wrong_offer
+I-006 | Vehicle not approved | C | PENDING or REJECTED vehicle | refused | t:vehicle_waits_until ; t:replace_vehicle_keeps ; w:a changed vehicle
+I-007 | Suspended Driver | C | service call | refused | t:suspended_account_stops
+I-008 | Valid edit | H | open offer | saved | t:i008_to_i017 ; w:the driver changes the number
+I-009 | Invalid edit | H | closed offer, wrong values | refused | t:i008_to_i017
+I-010 | Cancel an active offer | H | ACTIVE | CANCELLED | t:i008_to_i017
+I-011 | Cancel with questions | H | PENDING booking | cancelled too | t:cancelled_offer_frees
+I-012 | Cancel with confirmed passengers | C | ACCEPTED booking | cancelled, request ACTIVE again | t:cancelled_offer_frees
+I-013 | Complete | H | after the departure | COMPLETED | t:book_accept_complete ; w:after the departure
+I-014 | Book a completed offer | C | COMPLETED | refused | t:every_combination_of_limits ; t:i008_to_i017
+I-015 | Book a cancelled offer | C | CANCELLED | refused | t:every_combination_of_limits ; t:i008_to_i017
+I-016 | Another Driver edits | C | other id | looks missing | t:nobody_can_touch
+I-017 | Status and seats after every step | C | random steps | all table rules hold | t:random_sequences ; t:i008_to_i017
+## J Matching
+J-001 | Pickup much nearer than R | C | R = 30 km | match | t:every_combination_of_limits
+J-002 | Pickup exactly R | C | R = distance | match | t:every_combination_of_limits ; t:a_match_exactly
+J-003 | Pickup 1 m farther than R | C | R = distance - 1 | no match | t:every_combination_of_limits
+J-004 | Detour much smaller than L | C | L = 30 km | match | t:every_combination_of_limits
+J-005 | Detour exactly L | C | L = detour | match | t:every_combination_of_limits ; t:a_match_exactly
+J-006 | Detour 1 m larger than L | C | L = detour - 1 | no match | t:every_combination_of_limits
+J-007 | Detour 0 | H | L = 0, Student on the way | match | t:hand_calculated_cases
+J-008 | Negative limits | H | -1 | refused | t:kilometres_are_refused[F-021]
+J-009 | No road from the Driver to the Student | C | one-way road | no match | t:j009_j010
+J-010 | No road from the Student to Gate 3 | C | cut-off junction | no match | t:j009_j010
+J-011 | Map in pieces | C | two pieces | no match, no error | t:hand_calculated_cases ; t:every_map_with_three
+J-012 | 0 seats left | C | FULL | no match | t:every_combination_of_limits
+J-013 | 1 seat left | H | 1 | match | t:every_combination_of_limits[car]
+J-014 | Several seats left | H | 3 | match | t:matches_are_the_hand_calculated
+J-015 | Full offer | C | FULL | not shown | t:every_combination_of_limits
+J-016 | Cancelled offer | C | CANCELLED | not shown | t:every_combination_of_limits
+J-017 | Suspended Driver | C | SUSPENDED | not shown, cannot be booked | t:every_combination_of_limits ; t:j017
+J-018 | Suspended Student | C | SUSPENDED | not shown, cannot book | t:j018
+J-019 | Ranking: smallest detour first | C | several Students | right order | t:ranking_and_equal_values ; t:offers_are_ranked ; t:a_student_sees_the_smallest
+J-020 | Equal detour: shorter pickup first | C | equal detours | right order | t:ranking_and_equal_values
+J-021 | Both equal: registration number as text | C | equal values | right order | t:ranking_and_equal_values
+J-022 | Same order in every run | H | repeated runs | same list | t:ranking_and_equal_values ; t:all_variants_equal_networkx
+J-023 | Detour formula | C | whole metres, no rounding | equals hand calculation and NetworkX | t:detour_of_the_first_map ; t:all_variants_equal_networkx
+## K Routing and Map
+K-001 | Real map files load | C | 4 files | 7,723 junctions | t:real_map_against_networkx
+K-002 | Nodes file missing | H | no nodes.csv | clear message | t:k002_k003[nodes]
+K-003 | Edges file missing | H | no edges.csv | clear message | t:k002_k003[edges]
+K-004 | Nodes file empty | H | 0 bytes; only the header | clear message | t:broken_file[K-004]
+K-005 | Edges file empty | H | 0 bytes; only the header | clear message | t:broken_file[K-005]
+K-006 | Column missing | H | no lat; no length | clear message | t:broken_file[K-006]
+K-007 | Wrong id | H | a word | clear message | t:broken_file[K-007]
+K-008 | Same id twice | H | duplicate | clear message | t:broken_file[K-008]
+K-009 | Road to an unknown junction | H | unknown id | clear message | t:broken_file[K-009]
+K-010 | Length negative or not a whole number | C | -5, x, 1.5 | clear message | t:broken_file[K-010]
+K-011 | Very long road | M | total differs | clear message | t:broken_file[K-011]
+K-012 | Directed road | C | one row | one direction | t:k012_to_k016
+K-013 | Reverse direction missing | C | one row | no way back | t:k012_to_k016
+K-014 | One-way road | C | one-way | route goes around | t:k012_to_k016 ; t:graph_one_way
+K-015 | Cut-off junction | H | no road | not reachable | t:k012_to_k016
+K-016 | Two parallel roads | H | 100 m and 50 m | the shorter one | t:k016_the_shorter
+K-017 | Wrong coordinates | H | latitude 95, longitude 200, nan | clear message | t:broken_file[K-017]
+K-018 | Missing coordinates or shape | H | row ends early | clear message | t:broken_file[K-018]
+K-019 | Files do not belong together | H | other totals | clear message | t:broken_file[K-019]
+K-020 | Two loads | M | same files | same map | t:k020_two_loads
+## L Gate 3
+L-001 | Coordinates of Gate 3 | H | 31.57697, 74.35668 given by Luqman | inside Lahore, in the map files | t:l_gate_3_position
+L-002 | Marker | M | page with a map | marker at Gate 3 | t:l_gate_3_position ; w:the route on the map
+L-003 | Gate 3 is a junction of the graph | H | map files | valid junction | t:l_gate_3_position
+L-004 | Gate 3 is connected | C | backward search | reached from other junctions | t:every_area_has ; t:real_map_against_networkx
+L-005 | Route ends at Gate 3 | C | 27 areas | last point is Gate 3 | t:every_area_has ; t:l_routes_from_every_side
+L-006 | From the west | C | start in the west | arrives on the side of the gate | t:l_routes_from_every_side
+L-007 | From the east | C | start in the east | arrives on the side of the gate | t:l_routes_from_every_side
+L-008 | From the north | C | start in the north | arrives on the side of the gate | t:l_routes_from_every_side
+L-009 | From the south | C | start in the south | arrives on the side of the gate | t:l_routes_from_every_side
+L-010 | One-way approaches | C | all routes | every road exists in this direction | t:l_routes_from_every_side ; t:real_map_against_networkx
+L-011 | Destination not reachable | H | cut-off junction | refused, no crash | t:wrong_times_and_places
+L-012 | Wrong end point | C | junction of Gate 3 | on the correct side of G.T. Road | t:gate_3_is_reached
+L-013 | Impossible crossing of G.T. Road | C | last road of every route | no jump across the road | t:gate_3_is_reached
+L-014 | Old junction 179 m away | C | end of every route | not used any more | t:gate_3_is_reached ; t:l_gate_3_position
+L-015 | Correct last road | C | last road | ends at the gate | t:gate_3_is_reached
+L-016 | Press on the map chooses a place | H | mouse press | nearest junction and distance | w:a place by pressing the map
+L-017 | Route line and end points | H | Show this route | line and pins | w:the route on the map
+L-018 | No Internet for the map pictures | M | tiles blocked | routes and buttons still work | w:31 pages at 8 sizes
+L-019 | No live download of roads | H | loading and matching | only local files | t:real_map_against_networkx
+L-020 | Place outside the exported map | H | far away | message | t:l_clicks_on_and_off
+## M Booking
+M-001 | PENDING to ACCEPTED | C | Driver accepts | seat taken | t:every_booking_state[PENDING] ; w:the driver accepts
+M-002 | PENDING to REJECTED | C | Driver rejects | no seat taken | t:every_booking_state[PENDING] ; w:the route on the map
+M-003 | PENDING to CANCELLED | C | Student withdraws | no seat taken | t:every_booking_state[PENDING] ; w:ask both drivers
+M-004 | ACCEPTED to CANCELLED | C | Student, Driver or Admin before the departure | seat is free again | t:every_booking_state[ACCEPTED] ; w:the student gives the seat back
+M-005 | ACCEPTED to COMPLETED | C | Driver completes the offer | COMPLETED | t:every_booking_state[ACCEPTED] ; w:after the departure
+M-006 | REJECTED to ACCEPTED | C | Accept | refused | t:every_booking_state[REJECTED]
+M-007 | CANCELLED to ACCEPTED | C | Accept | refused | t:every_booking_state[CANCELLED]
+M-008 | COMPLETED to CANCELLED | C | Cancel | refused | t:every_booking_state[COMPLETED]
+M-009 | Another Driver accepts | C | other Driver | looks missing | t:nobody_can_touch
+M-010 | Student accepts the own booking | C | service call | refused | t:action_refuses_every_wrong_caller[accept_booking]
+M-011 | Admin sees all states | H | filter for each state | right rows | t:search_and_filter ; w:tables of rides and bookings
+M-012 | Same booking twice | C | second question for one offer | refused | t:same_seat_cannot ; t:double_click_books_once
+M-013 | Student books the own offer | C | one person, both roles | impossible, because one email has one role | t:one_email_has_one_role ; t:action_refuses_every_wrong_caller[publish_offer]
+M-014 | Book a cancelled offer | C | CANCELLED | refused | t:every_combination_of_limits
+M-015 | Book a completed offer | C | COMPLETED | refused | t:every_combination_of_limits
+M-016 | Book a suspended Driver | C | SUSPENDED | refused | t:j017
+M-017 | Suspended Student books | C | SUSPENDED | refused | t:j018
+M-018 | One booking is one seat | C | Accept twice | one seat only | t:accepting_twice
+M-019 | All 60 pairs of state and action | C | 5 states, 12 actions | as in the state table | t:every_booking_state ; t:steps_in_the_code
+## N Seats
+N-001 | Capacity 1 | C | one passenger | FULL | t:n001_to_n008[1]
+N-002 | Capacity 2 | C | two passengers | FULL after the second | t:n001_to_n008[2]
+N-003 | Capacity 3 | C | three Students | FULL after the third | t:n001_to_n008[3]
+N-004 | Last seat | C | last Accept | 0 seats, FULL | t:n001_to_n008 ; w:the driver accepts
+N-005 | One more than full | C | further Accept | refused | t:n001_to_n008
+N-006 | Cancel an accepted booking | C | Cancel | 1 seat more | t:n001_to_n008 ; w:the student gives the seat back
+N-007 | Reject | H | Reject | seats unchanged | t:reject ; t:n001_to_n008
+N-008 | Cancel a question | H | Withdraw | seats unchanged | t:n001_to_n008
+N-009 | Offer below the capacity | H | 2 of 3 | saved | t:g011_g012_g013
+N-010 | Offer above the capacity | C | 4 of 3 | refused | t:g011_g012_g013
+N-011 | Motorcycle: one seat | C | new offer | 1 free | t:motorcycle_takes
+N-012 | Motorcycle: accepted booking | C | Accept | FULL | t:motorcycle_takes
+N-013 | Motorcycle: second Student | C | second question | refused | t:motorcycle_takes
+N-014 | Motorcycle: cancellation | C | Cancel | 1 free | t:n014_motorcycle_seat
+N-015 | Two motorcycle seats in the page | H | field allows 1 to 1 | cannot be offered | t:motorcycle_seats[2]
+N-016 | Two motorcycle seats without the page | C | service and SQL | refused | t:g024_g026
+N-017 | Seats equal offered minus accepted | C | after every random step | always equal | t:random_sequences ; w:all rules between the tables
+N-018 | Questions take no seat | C | several PENDING | seats unchanged | t:n001_to_n008
+N-019 | Completed bookings keep the seat count | H | COMPLETED | consistent | t:book_accept_complete ; w:all rules between the tables
+## O DSA Structures
+O-001 | List: create empty | C | - | size 0, no head | t:o001_o005 ; t:list_empty
+O-002 | List: insert at the beginning | C | b, a | a, b | t:o001_o005 ; t:list_add_first
+O-003 | List: insert at the end | M | - | - | n:Not part of this list. The project only needs add_first (textbook LIST-PREPEND)
+O-004 | List: insert at a position | M | - | - | n:Not part of this list; nothing in the project needs a position
+O-005 | List: delete the first node | C | first value | next node is the head | t:o001_o005 ; t:list_remove_first
+O-006 | List: delete the last node | C | last value | the one before is last | t:o006_to_o010 ; t:list_remove_first
+O-007 | List: delete by value | C | a value in the middle | only this node goes | t:o006_to_o010
+O-008 | List: search an existing value | C | a value | found | t:o006_to_o010 ; t:list_find
+O-009 | List: search a missing value | C | no such value | None | t:o006_to_o010
+O-010 | List: equal values | H | a, a, b | first one is removed | t:o006_to_o010 ; t:list_remove_takes_only
+O-011 | List: single node | H | one value | empty afterwards | t:list_remove_only_node
+O-012 | List: delete from an empty list | H | - | False | t:o001_o005
+O-013 | List: invalid position | L | - | - | n:The list has no positions, see O-004
+O-014 | List: walk through | C | all nodes | every value once | t:o006_to_o010 ; t:list_can_hold_none
+O-015 | List: head and size after every change | C | random steps | same as a Python list | t:linked_list_behaves ; t:o006_to_o010
+O-016 | Heap: create empty | C | - | size 0 | t:o016_o017
+O-017 | Heap: insert one | C | one entry | it is the smallest | t:o016_o017
+O-018 | Heap: insert many | C | random entries | heap order holds | t:heap_order_after ; t:heap_push_and_pop
+O-019 | Heap: take the smallest | C | pop_min | smallest first | t:o016_o017 ; t:heap_1000
+O-020 | Heap: look at the smallest | H | items[0] | not removed | t:o020_the_smallest
+O-021 | Heap: equal priorities | H | equal keys | all come out | t:o021_o022 ; t:heap_equal_keys
+O-022 | Heap: equal elements | H | same entry twice | both come out | t:o021_o022
+O-023 | Heap: negative keys | M | -5 | works | t:o021_o022
+O-024 | Heap: take from an empty heap | H | - | IndexError | t:o016_o017 ; t:heap_empty
+O-025 | Heap: take the only entry | H | one entry | empty afterwards | t:o016_o017
+O-026 | Heap: order after every step | C | random steps, all nodes | parent never larger than child | t:heap_order_after
+O-027 | Heap: many entries | H | 1,000 random entries | sorted order | t:heap_1000
+O-028 | Hash table: empty | C | - | size 0 | t:o028_o031
+O-029 | Hash table: insert | C | new key | found | t:table_put_get
+O-030 | Hash table: read a key | C | existing key | its value | t:table_put_get ; t:table_many_keys
+O-031 | Hash table: read a missing key | C | missing | default | t:o028_o031
+O-032 | Hash table: change a value | C | same key again | new value, same size | t:o032_o039
+O-033 | Hash table: delete | C | existing key | gone | t:table_remove ; t:hash_table_never_loses
+O-034 | Hash table: delete a missing key | H | missing | KeyError | t:o028_o031
+O-035 | Hash table: collision | C | keys of one bucket | both found | t:o035_o036
+O-036 | Hash table: many collisions | C | all keys in one bucket | all found | t:o035_o036 ; t:table_with_one_bucket
+O-037 | Hash table: search inside a chain | C | first, middle, last | found | t:o035_o036
+O-038 | Hash table: grow | H | more than 2 per bucket | twice the buckets, nothing lost | t:o038_table_grows ; t:o038_o047
+O-039 | Hash table: same key twice | C | same key | one entry | t:o032_o039
+O-040 | Hash table: nothing is lost, keys are spread | C | 1,000 texts, cells and ids | all found, chains stay short | t:hash_table_never_loses ; t:o040_keys
+O-041 | Queue: empty | C | - | size 0 | t:o041_to_o050
+O-042 | Queue: add one | C | one value | size 1 | t:o041_to_o050
+O-043 | Queue: add until full | C | all places | nothing lost | t:o041_to_o050
+O-044 | Queue: take one | C | dequeue | the oldest | t:o041_to_o050 ; t:queue_first_in_first_out
+O-045 | Queue: add after taking | C | mixed | order is kept | t:o041_to_o050
+O-046 | Queue: wrap around | C | tail passes the end | order is kept | t:queue_order_after
+O-047 | Queue: full | C | one more | grows, order is kept | t:queue_order_when ; t:o038_o047
+O-048 | Queue: take from an empty queue | H | - | IndexError | t:queue_dequeue
+O-049 | Queue: many rounds | H | random steps | same as a Python list | t:queue_is_first_in
+O-050 | Queue: head and size agree | C | every step | consistent | t:o041_to_o050
+O-051 | Stack: empty | C | - | size 0 | t:o051_to_o058
+O-052 | Stack: push one | C | one value | size 1 | t:o051_to_o058
+O-053 | Stack: push several | C | several | size grows | t:o051_to_o058
+O-054 | Stack: last in, first out | C | pop all | reverse order | t:stack_last_in ; t:stack_is_last_in
+O-055 | Stack: look at the top | M | - | - | n:The stack has no peek, because nothing in the project needs it
+O-056 | Stack: pop when empty | H | - | IndexError | t:stack_pop_when
+O-057 | Stack: equal values | M | 1, 1 | both come out | t:o051_to_o058
+O-058 | Stack: size after every step | H | random steps | right size | t:stack_is_last_in
+O-059 | Graph: empty | C | 0 vertices | no error | t:empty_graph ; t:o059_to_o068
+O-060 | Graph: vertices | C | n | n empty lists | t:o059_to_o068
+O-061 | Graph: directed edge | C | 0 to 1 | only this direction | t:graph_one_way ; t:o059_to_o068
+O-062 | Graph: undirected edge | M | two directed edges | both directions | t:o059_to_o068
+O-063 | Graph: several neighbours | C | three edges | all three | t:o059_to_o068
+O-064 | Graph: several pieces | H | no edge between | separate | t:bfs_second_map
+O-065 | Graph: same edge twice | H | parallel roads | both are kept | t:graph_keeps_two
+O-066 | Graph: wrong vertex | H | -1, n | IndexError | t:o059_to_o068 ; t:structures_refuse
+O-067 | Graph: one-way edges turned round | C | reversed() | every edge turned | t:graph_one_way
+O-068 | Graph: adjacency lists are right | C | random graphs | equal NetworkX | t:real_map_against_networkx ; t:o059_to_o068
+O-069 | No forbidden built-in | C | all files of the three folders | no dict, set, heapq, deque, bisect, sorted, sort, hash | t:no_built_in_shortcuts ; t:checker_catches
+## P Algorithms
+P-001 | BFS: one vertex | C | one junction | reaches itself | t:bfs[P-001]
+P-002 | BFS: line | C | line | all behind the start | t:bfs[P-002]
+P-003 | BFS: branches | C | tree | all | t:bfs[P-003]
+P-004 | BFS: circle | C | cycle | ends, all once | t:bfs[P-004]
+P-005 | BFS: several pieces | C | two pieces | only the own piece | t:bfs[P-005]
+P-006 | BFS: unreachable vertex | C | other piece | False | t:bfs[P-005]
+P-007 | BFS: two equal ways | M | diamond | visited once | t:bfs[P-007]
+P-008 | BFS: wrong start | M | not in the graph | IndexError | t:p008_p019[reachable_from]
+P-009 | Dijkstra: small weighted graph | C | by hand | right distances | t:dijkstra[P-009
+P-010 | Dijkstra: line | C | line | sums | t:dijkstra[P-010]
+P-011 | Dijkstra: several ways | C | longer in hops, shorter in metres | shortest metres | t:dijkstra[P-009
+P-012 | Dijkstra: equal distances | H | two equal ways | right distance | t:dijkstra[P-012]
+P-013 | Dijkstra: several pieces | C | two pieces | infinity | t:dijkstra[P-013
+P-014 | Dijkstra: unreachable target | C | other piece | infinity, no path | t:dijkstra[P-013
+P-015 | Dijkstra: one-way edges | C | one direction | direction is respected | t:dijkstra[P-015]
+P-016 | Dijkstra: length 0 | M | 0 m | works | t:dijkstra[P-016]
+P-017 | Dijkstra: negative length | C | -1 | the graph refuses the edge | t:structures_refuse ; t:o059_to_o068
+P-018 | Dijkstra: large graph | C | the real map, 7,723 junctions | equal NetworkX | t:real_map_against_networkx
+P-019 | Dijkstra: wrong start | M | not in the graph | IndexError | t:p008_p019[<lambda>]
+P-020 | Dijkstra: wrong target | M | target not in the graph | IndexError from build_path | t:p020_wrong_target
+P-021 | Reverse Dijkstra: small graph | C | map 1 | by hand | t:reverse_dijkstra_first
+P-022 | Reverse Dijkstra: one-way roads | C | turned graph | right direction | t:graph_one_way ; t:dijkstra_bfs_and_path
+P-023 | Reverse Dijkstra: many starts to Gate 3 | C | all junctions | one search is enough | t:real_map_against_networkx
+P-024 | Reverse Dijkstra: several pieces | C | random maps | infinity | t:dijkstra_bfs_and_path
+P-025 | Reverse Dijkstra: unreachable | C | junction 6 | infinity | t:reverse_dijkstra_first
+P-026 | Reverse Dijkstra against NetworkX | C | random maps | equal | t:dijkstra_bfs_and_path
+P-027 | Radius: all inside | C | large R | all | t:radius[P-027
+P-028 | Radius: exactly R | C | distance = R | included | t:radius[P-028
+P-029 | Radius: 1 m more | C | distance = R + 1 | left out | t:radius[P-029
+P-030 | Radius: 0 | H | 0 | only the start | t:radius[P-030
+P-031 | Radius: unreachable vertex | H | other piece | infinity | t:bounded_search
+P-032 | Radius: very large | M | larger than the map | all | t:radius[P-032
+P-033 | Radius: same as the full search inside R | C | random maps | equal | t:bounded_search
+P-034 | Pruning keeps every match | C | random maps | equal NetworkX | t:p034_to_p039 ; t:all_variants_equal_networkx
+P-035 | Detour exactly L | C | equal | kept | t:p034_to_p039 ; t:a_match_exactly
+P-036 | Detour 1 m above L | C | L + 1 | left out | t:p034_to_p039
+P-037 | No candidate is lost too early | C | all maps with 3 junctions | equal brute force | t:every_map_with_three
+P-038 | Early stop | C | all wanted junctions settled | stops, right answer, exact count | t:p034_to_p039 ; t:visited_junctions
+P-039 | Early stop with equal distances | H | equal distances | nobody lost | t:p034_to_p039
+P-040 | Unreachable candidate | C | no road | ignored | t:d_does_not_search ; t:hand_calculated_cases
+P-041 | Fast variants against brute force | C | random maps | equal | t:random_maps_against ; t:all_variants_equal_networkx
+P-042 | Path: one road | C | direct | one road number | t:p042_to_p048
+P-043 | Path: several roads | C | three roads | travel order | t:p042_to_p048 ; t:path_gives_road
+P-044 | Path: one-way or turned graph | C | reverse search | right direction | t:p042_to_p048
+P-045 | Path: none | H | unreachable | empty | t:p042_to_p048
+P-046 | Path: wrong predecessor | M | broken list | IndexError, no endless loop | t:p020_wrong_target
+P-047 | Path: start is the target | H | same | empty | t:p042_to_p048
+P-048 | Path: every road exists and joins | C | all areas, random maps | connected, lengths add up | t:every_area_has ; t:dijkstra_bfs_and_path
+P-049 | Haversine: same point | H | equal | 0 | t:p049_to_p057
+P-050 | Haversine: near points | H | some metres | right | t:p049_to_p057
+P-051 | Haversine: known distance | C | known pair | within the tolerance | t:haversine_known ; t:p049_to_p057
+P-052 | Haversine: equal latitude or longitude | M | one equal | right | t:p049_to_p057
+P-053 | Haversine: other latitudes, opposite points | M | poles, opposite ends of the Earth | right, no error from rounding | t:p049_to_p057 ; t:p053_opposite
+P-054 | Haversine: 180 degrees | M | 179.9 and -179.9 | short distance | t:p049_to_p057
+P-055 | Haversine: wrong latitude | M | above 90 | the map loader refuses it before | t:broken_file[K-017 latitude]
+P-056 | Haversine: wrong longitude | M | above 180 | the map loader refuses it before | t:broken_file[K-017 longitude]
+P-057 | Haversine: very small distances | M | nearly 0 | no error | t:p049_to_p057
+P-058 | Merge sort: empty | C | [] | [] | t:merge_sort[P-058]
+P-059 | Merge sort: one | C | [1] | [1] | t:merge_sort[P-059]
+P-060 | Merge sort: sorted | C | sorted | same | t:merge_sort[P-060]
+P-061 | Merge sort: reversed | C | reversed | sorted | t:merge_sort[P-061]
+P-062 | Merge sort: equal values | C | duplicates | all kept | t:merge_sort[P-062]
+P-063 | Merge sort: negative values | M | negative | sorted | t:merge_sort[P-063]
+P-064 | Merge sort: many | H | large list | sorted | t:merge_sort[P-064] ; t:merge_sort_random
+P-065 | Merge sort: stable | C | equal keys | first stays first | t:p065_stable ; t:merge_sort_is_stable ; t:merge_sort_is_ordered
+P-066 | Binary search: empty | C | [] | 0 | t:count_up_to[P-066]
+P-067 | Binary search: one | C | one item | 0 or 1 | t:count_up_to[P-067
+P-068 | Binary search: first | C | first value | 1 | t:count_up_to[P-068]
+P-069 | Binary search: last | C | last value | all | t:count_up_to[P-069]
+P-070 | Binary search: middle | C | middle value | right count | t:count_up_to[P-070]
+P-071 | Binary search: missing value | C | between two | right count | t:count_up_to[P-071]
+P-072 | Binary search: equal values | C | duplicates | behind the last equal one | t:count_up_to[P-072] ; t:count_up_to_with_equal
+P-073 | Binary search: very long | H | long list | few steps | t:count_up_to[P-073] ; t:p073
+P-074 | Binary search: unsorted input | M | matches from the engine | the engine always sorts; the function says that it needs a sorted list | t:every_combination_of_limits ; t:binary_search_counts
+## Q Six Variants
+Q-001 | 0 and 1 Student | C | empty and single | same answer in A to D | t:hand_calculated_cases ; t:all_variants_equal_networkx
+Q-002 | Few, more and many Students | C | up to 500 | same answer | f:../../backend/data/benchmark.csv ; t:random_maps_against
+Q-003 | 0, 1 and many Drivers | C | one driver a call; 10 in the benchmark | same answer | f:../../backend/data/benchmark.csv ; t:matches_are_the_hand
+Q-004 | Car and motorcycle | C | both | same rules | t:every_combination_of_limits
+Q-005 | 0, 1 and more seats | C | seats | no match with 0 | t:every_combination_of_limits ; t:n001_to_n008
+Q-006 | R: 0, on the border, small, large | C | 0 to 30 km | same answer | t:every_combination_of_limits ; t:hand_calculated_cases
+Q-007 | L: 0, on the border, small, large | C | 0 to 30 km | same answer | t:every_combination_of_limits ; t:hand_calculated_cases
+Q-008 | Reachable and unreachable | C | pieces, one-way roads | same answer | t:all_variants_equal_networkx
+Q-009 | Connected and broken maps | C | random maps | same answer | t:all_variants_equal_networkx ; t:random_maps_against
+Q-010 | Every offer state | C | ACTIVE, FULL, CANCELLED, COMPLETED | only ACTIVE | t:every_combination_of_limits
+Q-011 | Account states | C | ACTIVE, waiting, suspended | only ACTIVE | t:every_combination_of_limits ; t:j018
+Q-012 | Times: fitting, not fitting, on the border | C | 0, 30, 31 minutes | border included | t:every_combination_of_limits
+Q-013 | Equal distances | C | ties | same order | t:ranking_and_equal_values ; t:all_variants_equal_networkx
+Q-014 | All 1,200 combinations of place, time, limits, state and vehicle | C | 600 for each kind of vehicle | page of the Driver, page of the Student and booking agree | t:every_combination_of_limits
+Q-015 | Random maps, fixed seed | C | 1,500 maps with random limits | A to D equal NetworkX | t:all_variants_equal_networkx
+Q-016 | All maps with 3 junctions | C | every set of roads | A to D equal | t:every_map_with_three
+Q-017 | Larger limits never lose a match | H | random maps | more or equal matches | t:larger_limits
+Q-018 | Matching Lab | H | real offer | six times Yes | w:the Matching Lab ; t:matching_lab_and_booking
+Q-019 | Rounding of road lengths | C | road rounded below the straight line | nobody is lost | t:a_length_that_was ; t:c0_and_d_depend
+## R Database
+R-001 | New database | C | empty database | all tables | t:r001_r002
+R-002 | Start again | C | second start | nothing changes | t:r001_r002 ; t:migrations_run_once
+R-003 | First Admin | C | create_admin | one row | t:create_one_admin
+R-004 | Second Admin | C | script and SQL | refused by both | t:only_one_admin ; t:r011_r012_r015
+R-005 | Registration is saved | C | new account | read with a new connection | t:records_survive ; w:six people register
+R-006 | Vehicle is saved | C | new vehicle | read again | t:records_survive ; t:a001_registration[DRIVER]
+R-007 | Request is saved | C | new request | read again | t:records_survive
+R-008 | Offer is saved | C | new offer | read again | t:records_survive ; w:exactly two offers
+R-009 | Booking is saved | C | new booking | read again | t:records_survive
+R-010 | Foreign keys | C | every foreign key | refuses a missing parent | t:r010_r013
+R-011 | Email is unique | C | same email in SQL | refused | t:r011_r012_r015
+R-012 | Role is consistent | C | offer of a Student in SQL | refused | t:r011_r012_r015 ; t:database_rules
+R-013 | Wrong foreign key | C | id 999999 | refused | t:r010_r013
+R-014 | Required column is NULL | H | every required column | refused | t:r014
+R-015 | Same primary key twice | H | same id | refused | t:r011_r012_r015
+R-016 | Wrong status | C | every CHECK rule | refused | t:r016
+R-017 | Rollback | C | error in the middle | nothing saved | t:a_failed_transaction ; t:r017_r018
+R-018 | Error during an acceptance | C | after the seat was taken | everything is undone | t:r017_r018
+R-019 | Connection is cut | C | KILL during a booking | nothing saved, clear message | t:r019_r020
+R-020 | Works again afterwards | C | next action | works | t:r019_r020 ; t:v004 ; t:r020_database
+R-021 | Connections are closed | H | after success and failure | no connection stays open | t:r021
+R-022 | Values are parameters | C | quotes, SQL words | stay text | t:r022 ; t:sql_in_text
+R-023 | Indexes | M | EXPLAIN of the main searches | an index is used | t:r023
+R-024 | Tables of the first version | H | old table | left alone | t:r024
+R-025 | Migration that failed | H | error, then again | repeated, not marked as done | t:r025
+R-026 | Backup and restore | C | all tables | same rows; damaged file changes nothing | t:r026 ; t:backup_and_restore ; t:restore_of_a_damaged
+R-027 | Closed account with old bookings | H | Deactivate | history stays | t:c008_c012 ; w:all rules between the tables
+R-028 | Replaced vehicle with old offers | H | Replace | history stays | t:g014_to_g016
+R-029 | The application is not root | C | user of MySQL | few rights | t:the_application_user ; t:local_database_script_makes
+R-030 | Deadlock | H | two real transactions | repeated or clear message | t:a_deadlock_is ; t:a_real_deadlock
+## S Security
+S-001 | Password hash | C | registration | Argon2id | t:a001_registration ; t:register_approve
+S-002 | No password in the database | C | all tables | only the hash | t:a001_registration
+S-003 | No password in the log | C | right, wrong and temporary passwords | not found | t:s033_log ; w:the log of the server
+S-004 | Session ends at the logout | C | old cookie after the logout | refused | t:s019_login_changes ; w:logout in one tab
+S-005 | Session expires | C | 60 minutes, 8 hours | refused | t:a013_a023
+S-006 | Session fixation | C | cookie from before the login | worth nothing | t:s019_login_changes ; w:the cookie is hidden
+S-007 | Cookie settings | C | COOKIE_SECURE, HttpOnly, SameSite | right values | t:s018_cookie ; t:production_defaults ; w:the cookie is hidden
+S-008 | Password guessing | C | 5 per email, 30 per address in 15 minutes | blocked | t:too_many_logins ; t:a014_a024
+S-009 | Same answer for every wrong login | H | wrong password, unknown email | same text | t:wrong_login_gives
+S-010 | Session of somebody else | C | changed or invented cookie and code | refused | t:s021
+S-011 | Student uses a Driver action | C | every Driver function | refused | t:action_refuses_every_wrong_caller
+S-012 | Driver uses a Student action | C | every Student function | refused | t:action_refuses_every_wrong_caller
+S-013 | Student opens Admin pages | C | 10 addresses | sent back | t:a_role_opens_only[STUDENT]
+S-014 | Driver opens Admin pages | C | 10 addresses | sent back | t:a_role_opens_only[DRIVER]
+S-015 | Changed role | C | role in a request | ignored; role comes from MySQL | t:a027_registration ; t:c014_nobody
+S-016 | Changed user id | C | id of another person | refused | t:action_refuses_another_person ; t:lists_hold_only
+S-017 | Profile of somebody else | C | no address holds an id | only the own profile | t:profile_changes_only
+S-018 | Booking of somebody else | C | other booking id | looks missing | t:nobody_can_touch
+S-019 | Offer of another Driver | C | other offer id | looks missing | t:nobody_can_touch ; w:typed addresses
+S-020 | Approval without being Admin | C | service call | refused | t:only_the_admin_can ; t:action_refuses_every_wrong_caller[change_status]
+S-021 | SQL in the email | C | ' OR 1=1 | refused as an email | t:login_with_rubbish ; t:r022
+S-022 | SQL in names | C | '; DROP TABLE | stays text | t:sql_in_text ; t:r022
+S-023 | SQL in places | C | quotes | stays text | t:sql_in_text ; t:r022
+S-024 | SQL and % in search fields | C | %, _, quotes | plain search | t:search_and_filter ; t:r022 ; w:search, status filter
+S-025 | HTML in a name | C | <b>Bold</b> | shown as text | w:a name with HTML ; t:typed_html
+S-026 | Stored script | C | <img onerror> | shown as text | t:typed_html ; w:a name with HTML
+S-027 | Script in the address | C | ?next=javascript:, wrong address | not used | t:a_login_button ; w:after the login the wanted page
+S-028 | Very long input | H | 1 million characters | refused quickly | t:longest_values ; t:wrong_login_gives[S-028] ; t:checks_answer
+S-029 | Broken requests | H | wrong ids, wrong types, half characters | clear answer, no traceback | t:half_characters ; t:ids_and_reasons ; w:typed addresses
+S-030 | Wrong status or action | H | unknown word | refused | t:c004_unknown ; t:r016
+S-031 | File paths from a visitor | H | no page takes a file name | nothing to attack | t:s031_no_file_name
+S-032 | Many registrations | M | same person twice at the same moment | one account; the number of different accounts is not limited, the Admin approves each | t:double_registration
+S-033 | Same account twice | C | two requests at the same time | one account | t:double_registration ; t:student_and_driver_registration
+S-034 | Many booking questions | H | fast clicks | one booking | t:x009_double_clicks ; t:double_click_books
+S-035 | Seats without permission | C | other person, SQL below 0 | refused | t:action_refuses_every_wrong_caller ; t:r016
+S-036 | Change of a full offer | H | fewer seats than taken | refused | t:f032_f033 ; t:edit_offer_never
+S-037 | Audit log | C | other roles; no function changes a line | read only, Admin only | t:s037_audit_log ; t:action_refuses_every_wrong_caller[audit_log]
+S-038 | Suspended person with an open page | C | button | nothing saved | t:d_open_page ; w:suspend, reactivate
+S-039 | Errors show no SQL and no password | C | every storage error | plain message | t:messages_never_show
+S-040 | Security headers | M | every answer | frame, type and referrer headers | t:s020_every ; t:v016_portal
+## T Date, Time, Input
+T-001 | Future departure | C | tomorrow | accepted | t:t001_to_t003
+T-002 | Past departure | C | one minute ago | refused | t:t001_to_t003
+T-003 | Exactly now | H | this moment | refused | t:t001_to_t003
+T-004 | Not a date | H | text | refused | t:t004_t005
+T-005 | Not a time | H | text | refused | t:t004_t005
+T-006 | No date | H | empty | message | w:wrong offers are refused
+T-007 | No time | H | empty | message | w:a place by pressing the map
+T-008 | Time with a time zone | H | UTC and others | changed to Lahore time | t:t008_t009
+T-009 | Time without a time zone | H | plain | Lahore time | t:t008_t009
+T-010 | Saved and shown time agree | C | 07:30 | the same | t:times_are_stored ; w:a browser in New York
+T-011 | Browser in another time zone | H | New York | Lahore time is saved and shown | w:a browser in New York
+T-012 | Same day | H | later today | accepted | t:t001_to_t003
+T-013 | Next day | H | tomorrow | accepted | t:t001_to_t003
+T-014 | Too far away | H | more than 30 days | refused | t:t001_to_t003
+T-015 | Day that does not exist | H | 30 February | refused | t:t004_t005
+T-016 | 29 February | M | leap day | accepted in a leap year | t:t001_to_t003
+T-017 | Exactly 30 minutes | C | 30 | fits | t:t017 ; t:every_combination_of_limits
+T-018 | Just inside | C | 29:59 | fits | t:t017
+T-019 | Just outside | C | 30:01 | does not fit | t:t017
+T-020 | Empty and only spaces | H | text fields | refused | t:text_is_refused
+T-021 | Longest and one more | H | length limits | border accepted, more refused | t:longest_values ; t:password_length
+T-022 | Wrong type, negative, 0, decimals | H | numbers | refused | t:whole_number_is_refused ; t:kilometres_are_refused
+T-023 | Urdu letters, emoji, hidden characters | H | text | letters accepted, hidden control characters refused | t:text_is_cleaned ; t:text_is_refused
+T-024 | Random rubbish | H | Hypothesis, fixed seed | always a clear answer | t:checks_answer ; t:offer_and_request ; t:vehicle_answers ; t:password_check
+## U UI/UX
+U-001 | First page | C | / | three portals | w:every button of the first page
+U-002 | Student navigation | C | every link | right page | w:every link of the Student menu ; w:every menu link
+U-003 | Driver navigation | C | every link | right page | w:every link of the Driver menu ; w:every menu link
+U-004 | Admin navigation | C | every link | right page | w:the numbers of the dashboard are ; w:every menu link
+U-005 | Registration forms | C | both | account saved | w:six people register
+U-006 | Login forms | C | three | portal opens | w:the Admin logs in ; w:every link of the Student menu ; w:every link of the Driver menu
+U-007 | Messages for wrong input | H | every form | text at the field or at the top | w:wrong registrations ; w:empty login fields ; w:wrong offers are refused
+U-008 | Messages after success | H | every action | text at the top | w:a car offer ; w:name, usual place
+U-009 | Messages after an error | H | wrong password | text | w:no login before the approval
+U-010 | Button while an action runs | M | double click on every save button used | one record | w:exactly two offers ; w:a request finds both drivers
+U-011 | Empty lists | H | new accounts | explanation and next step | w:empty lists explain
+U-012 | Dashboard numbers are links | H | each number | right page | w:the numbers and buttons ; w:the numbers of the dashboard are
+U-013 | Refresh of the browser | H | reload | same page, still signed in | w:after the login the wanted page
+U-014 | Back button | H | after pages and after the logout | right page; login after the logout | w:every button of the first page ; w:logout in one tab
+U-015 | Typed address | H | own, foreign, missing | right answer | w:typed addresses
+U-016 | Page after the logout | C | Log out | first page | w:logout in one tab
+U-017 | Map | H | press, zoom | place and zoom change | w:a place by pressing the map ; w:every menu link
+U-018 | Matching results | C | Student and Driver page | names, distances, detour | w:a request finds both drivers ; w:the route on the map
+U-019 | Booking state changes | C | every step | right badge | w:the driver accepts ; w:the student gives the seat back
+U-020 | Seat number changes | C | accept, cancel, edit | right number | w:the driver accepts ; w:the driver changes the number
+U-021 | Search and filter | H | every table | right rows | w:search, status filter ; w:tables of rides and bookings ; w:audit log, benchmark
+U-022 | Questions before dangerous steps | H | every one | Go back changes nothing | w:dialogs close ; w:the Driver answers
+U-023 | No button without a function | C | every control on 31 pages | each one was used | x:controls
+U-024 | No broken link or error | H | whole test | no error in the console | w:no error in the browser console ; w:every menu link
+U-025 | 360 x 800 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes ; w:the menu of a phone
+U-026 | 390 x 844 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-027 | 768 x 1024 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-028 | 1024 x 768 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-029 | 1280 x 720 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-030 | 1366 x 768 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-031 | 1440 x 900 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-032 | 1920 x 1080 | H | 31 pages | nothing is cut off | w:31 pages at 8 sizes
+U-033 | Keyboard only | H | Tab and Enter | login and menu work, order is logical | w:login and menu with the keyboard
+U-034 | Dialog with the keyboard | H | Tab, Escape | focus stays inside, Escape closes | w:the keyboard stays
+U-035 | Names, contrast, language | H | WCAG 2.1 A and AA rules of axe-core | no serious problem | w:WCAG
+U-036 | Screen reader | M | - | - | n:No test with a real screen reader. Only the names and roles were checked with axe-core
+U-037 | Firefox | M | - | - | b:Firefox is not installed on the laptop. Chrome and Edge were tested
+## V Validation and Recovery (counted with Local Setup)
+V-001 | Wrong form | H | every form | message, nothing saved | w:wrong registrations ; w:wrong offers are refused
+V-002 | Missing field | H | every required field | message | w:wrong registrations ; w:empty login fields
+V-003 | Broken request | H | rubbish | clear answer | t:half_characters ; w:typed addresses
+V-004 | Database is not available | C | wrong port | message and Try again; works later | t:v004 ; t:clear_messages ; t:r020_database
+V-005 | Connection lost during an action | C | KILL | nothing half saved | t:r019_r020
+V-006 | Map file missing | C | no file | the start works and says so | t:k002_k003 ; t:the_application_starts_with ; t:k_broken_map
+V-007 | Map file damaged | C | rubbish | the start works and says so | t:broken_file[V-007] ; t:bytes_that ; t:k_broken_map
+V-008 | Wrong graph data | C | 25 kinds of mistakes | refused | t:broken_file ; t:bfs_must_agree
+V-009 | Error inside the matching | H | error on purpose | nothing saved, message for the visitor | t:v009_matching_error
+V-010 | No match | M | request without offers | explanation | t:e_no_match_page
+V-011 | Wrong booking step | C | all 60 pairs | refused | t:every_booking_state
+V-012 | Wrong account status | H | unknown word | refused | t:c004_unknown ; t:r016
+V-013 | Two changes at the same time | C | 8 pairs | only one order, rules hold | t:accepting_against ; t:accept_cancel_and_suspend
+V-014 | Session ends while a form is open | C | submit after the logout | login page, nothing saved | w:logout in one tab ; w:suspend, reactivate
+V-015 | Refresh during an action | M | reload after saving | one record | w:a request finds both drivers
+V-016 | Double click | C | save buttons | one record | w:exactly two offers ; t:x009_double_clicks
+V-017 | Half a transaction | C | error in the middle | undone | t:r017_r018
+V-018 | Restart during a question | H | server stopped and started while a booking waits | booking and login are still there | t:v018_restart
+V-019 | Slow and lost network | M | offline, 400 ms delay | works again | w:a lost connection
+## W Performance (counted with Matching)
+W-001 | Benchmark with 50 Students | H | 10 Drivers, 3 runs, 6 variants | same matches, times saved | f:../../backend/data/benchmark.csv
+W-002 | Benchmark with 200 Students | H | same | same | f:../../backend/data/benchmark.csv
+W-003 | Benchmark with 500 Students | H | same | same | f:../../backend/data/benchmark.csv
+W-004 | Larger data | M | 5,000 Students, variants B to D | same matches | f:evidence/performance.json
+W-005 | Memory | M | map and matching | measured | f:evidence/performance.json
+W-006 | Speed of the main searches | M | 2,000 accounts, 5,000 bookings | measured | f:evidence/performance.json
+W-007 | Queries for each page | M | counted | no query for every row | f:evidence/performance.json
+W-008 | Road map is loaded once | M | many matches | one load | f:evidence/performance.json
+W-009 | Memory after many actions | M | 3,000 matches | does not keep growing | f:evidence/performance.json
+W-010 | Heap operations and distance calculations | L | - | - | n:The benchmark counts visited junctions, not heap steps. Counters in the graded code would only slow it down
+## X Concurrency
+X-001 | Last car seat, two Students | C | same moment | exactly one | t:two_students_and_one_seat[X-001]
+X-002 | Several Students, few seats | C | 8 for 2 seats | exactly 2 | t:many_students_and_the_last
+X-003 | Motorcycle seat, two Students | C | same moment | exactly one | t:two_students_and_one_seat[X-003]
+X-004 | Driver accepts two at once | C | one seat left | exactly one | t:two_students_and_one_seat ; t:many_students_and_the_last
+X-005 | Student cancels while the Driver accepts | C | same moment | one clear result | t:accepting_against[X-005]
+X-006 | Driver cancels the offer meanwhile | C | same moment | one clear result | t:accepting_against[X-006]
+X-007 | Admin suspends meanwhile | C | same moment | one clear result | t:accepting_against[X-007]
+X-008 | Two Admin windows | H | same account | one change, one message | t:x008
+X-009 | Same request twice | C | fast double click | one record | t:x009 ; w:exactly two offers
+X-010 | Two sessions of one account | H | two browsers | both work, one logout leaves the other | t:x010
+X-011 | Offers change while Students book | C | many threads | all rules hold | t:drivers_change ; t:booking_while
+X-012 | Many logins at once | H | 20 | nobody gets a raw error | t:many_logins
+X-013 | Many people with mixed rides | C | several Students, cars, motorcycles | nobody changes other records | t:random_sequences ; t:nobody_can_touch
+## Y Local Setup
+Y-001 | New virtual environment with Python 3.14.11 | H | empty folder | works | f:evidence/clean-setup.txt
+Y-002 | Install the packages | H | requirements.txt | works, pip check is clean | f:evidence/clean-setup.txt
+Y-003 | MySQL is installed and runs | H | MySQL 8.0 | answers | t:r001_r002
+Y-004 | Create the database | C | create_local_database | database and .env | t:local_database_script_makes
+Y-005 | User with few rights | C | same script | only its own databases | t:local_database_script_makes
+Y-006 | Tables | C | first start | created | t:r001_r002
+Y-007 | Admin | C | create_admin | works | t:admin_script_from
+Y-008 | Demo data | M | seed_demo | 12 people, matches | t:demo_data
+Y-009 | Start | C | main.py | /health answers | f:evidence/clean-setup.txt ; w:every button of the first page
+Y-010 | Opens in the browser | C | Chrome and Edge | first page | w:every button of the first page
+Y-011 | MySQL comes back | H | stop, start | Try again works | t:v004
+Y-012 | Restart of the application | H | stop, start | people stay signed in | t:v018_restart
+Y-013 | Wrong setting | H | 9 wrong values | one clear line | t:wrong_setting
+Y-014 | No .env | H | no settings | clear line | t:short_storage_secret ; t:defaults_are_used
+Y-015 | Missing setting | H | STORAGE_SECRET | clear line | t:short_storage_secret
+Y-016 | Wrong password for MySQL | H | wrong | clear message without the password | t:clear_message_for_a_wrong
+Y-017 | No secret in Git | C | all files and the history | none | f:evidence/secrets.txt
+Y-018 | .env.example has only placeholders | H | file | no real value | t:y018_example
+Y-019 | Railway settings are described | M | README | table of settings | t:y018_example
+Y-020 | No debug mode | H | main.py | no reload, no traceback for visitors | t:y020_no_debug
+Y-021 | create_local_database on the real MySQL server | H | - | - | n:It needs the root password of the laptop's own server, which only Luqman knows. The same code was tested on a separate test server
+Y-022 | Railway with https | M | - | - | n:Not deployed. Needs Luqman's permission
+## Z Full Demonstrations (counted with the portals)
+Z-001 | Student: register to waiting | C | steps 1 to 3 | PENDING_APPROVAL | w:six people register ; w:wrong registrations
+Z-002 | Student: login, request, matches of car and motorcycle | C | steps 4 to 7 | both, with distance and detour | w:a request finds both drivers
+Z-003 | Student: ask, follow the state | C | steps 8 to 11 | waiting, confirmed | w:ask both drivers ; w:the driver accepts
+Z-004 | Student: no other portal | C | step 12 | sent back | w:typed addresses
+Z-005 | Car Driver: register to offer | C | steps 1 to 6 | ACTIVE offer | w:six people register ; w:a car offer
+Z-006 | Car Driver: matches, question, acceptance, seats | C | steps 7 to 11 | one seat less | w:the driver accepts ; w:a second student
+Z-007 | Car Driver: no other portal | C | step 12 | sent back | w:typed addresses
+Z-008 | Motorcycle Driver: register to offer | C | steps 1 to 6 | 1 seat | w:six people register ; w:a motorcycle offer
+Z-009 | Motorcycle Driver: acceptance fills it; second is refused | C | steps 7 to 11 | FULL, refused | w:a second student ; t:motorcycle_takes
+Z-010 | Admin: approvals | C | steps 1 to 6 | three accounts ACTIVE | w:the Admin approves five accounts
+Z-011 | Admin: suspend, rides, bookings, log | C | steps 7 to 11 | works | w:suspend, reactivate ; w:tables of rides and bookings ; w:audit log, benchmark
+Z-012 | Admin: normal people cannot do this | C | step 12 | refused | w:typed addresses ; t:only_the_admin_can
+Z-013 | Final check of the database | C | 13 groups of rules | nothing broken | w:all rules between the tables ; t:random_sequences

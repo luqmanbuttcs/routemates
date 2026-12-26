@@ -2,6 +2,12 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md).
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
 ## What this phase covers
 
 ### Objective
@@ -17,7 +23,7 @@ RouteMates needs only four services. All are free, and none of them gives you a 
 | Leaflet with OpenStreetMap tiles | Map picture in the browser | No |
 | PythonAnywhere | Free hosting in Phase 8 | Yes |
 
-The database is SQLite. It is a file inside your project, so it needs no service or account.
+The database is MySQL Community Server on the laptop, and a separate MySQL service on Railway online.
 
 This phase is about accounts and map data. Do not start the backend or upload the website yet.
 
@@ -64,7 +70,7 @@ OSMnx runs **once, on your laptop**. It is never installed on the host and never
 
 Setup instructions:
 
-1. Create `backend/requirements-map.txt` with one line:
+1. `requirements-map.txt` in the main folder has one line:
 
 ```
 osmnx==2.2.0
@@ -73,7 +79,7 @@ osmnx==2.2.0
 2. Install it from the main `routemates` folder:
 
 ```
-.venv\Scripts\python -m pip install -r backend/requirements-map.txt
+.venv\Scripts\python -m pip install -r requirements-map.txt
 ```
 
 3. Create `backend/scripts/export_map.py` with this code:
@@ -84,6 +90,7 @@ import argparse
 import csv
 import math
 import os
+import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -96,8 +103,8 @@ CENTRE = (31.5799, 74.3561)   # middle of the map only, not the destination
 
 # Fill these in by hand. Phase 5 explains how.
 GATE_NAME = "Gate 3"  # the UET gate that students enter by
-GATE = None           # its position, as (latitude, longitude)
-UET_JUNCTION = None   # the junction id you checked on the map
+GATE = (31.57697, 74.35668)   # its position, as (latitude, longitude); confirmed by Luqman on 26 Dec 2026
+UET_JUNCTION = 6248821812   # G.T. Road, the first junction after the gate on the same side of the road
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -261,6 +268,7 @@ def save(graph, closed, roads, distance):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Urdu road names stop a Windows terminal otherwise
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roads", choices=list(KINDS), default="all")
     parser.add_argument("--distance", type=int, default=15000, help="metres from CENTRE to each side")
@@ -275,7 +283,7 @@ if __name__ == "__main__":
 ```
 
 4. Choose the UET entrance by hand. Every distance in RouteMates ends there, so do not let the script guess it.
-   1. RouteMates uses **Gate 3**, where students enter UET. Its exact position is not in this document, because it must be read from the map.
+   1. RouteMates uses **Gate 3**, where students enter UET. Luqman confirmed its position, 31.57697, 74.35668, on 26 December 2026. The steps below are only needed to choose another gate.
    2. On openstreetmap.org, move the map until Gate 3 is exactly in the middle at the highest zoom. Its latitude and longitude appear in the page address.
    3. Write the position in `GATE`, for example `GATE = (31.0000, 74.0000)` with your own numbers. Leave `UET_JUNCTION = None`.
 5. Run the script. It needs the internet and may take several minutes:
@@ -416,7 +424,7 @@ It has a few ordinary settings. Note them here, and in Phase 6 put them in one f
 | Roads file | backend/data/edges.csv |
 | Areas file | backend/data/areas.csv |
 | Map facts file | backend/data/map_info.csv |
-| Database file | backend/data/routemates.db |
+| Database | MYSQLHOST, MYSQLPORT, MYSQLUSER, MYSQLPASSWORD and MYSQLDATABASE in `.env` |
 | UET junction | Read `uet_id` from map_info.csv. Do not type the UET location again in another file |
 | Default R and L | 4 km and 2 km, the sample case from Phase 3 |
 
@@ -442,21 +450,21 @@ Fill in this table as you finish each service. Do not write passwords in it.
 
 Write these down for the final report:
 
-- Date of the map export:
-- Roads option and distance used:
-- Number of junctions:
-- Number of directed edges (a two-way road counts as two):
-- Position of Gate 3, junction id, who checked it on the map, and the date:
-- Road pieces removed because they are not public, by tag value:
-- Separate pieces found, and junctions dropped with them:
-- Junctions that can’t reach UET:
-- Distance from the gate to the chosen UET junction:
+- Date of the map export: 26 December 2026
+- Roads option and distance used: `--roads main`, 15000 m to each side
+- Number of junctions: 7,722
+- Number of directed edges (a two-way road counts as two): 15,813
+- Position of Gate 3, junction id, who checked it on the map, and the date: 31.57697, 74.35668, confirmed by Luqman on 26 December 2026. OpenStreetMap has a gate here, on a road named Gate-3 Road. Junction 6248821812 was chosen from the road data: it is the first junction after the gate on the gate's own side of G.T. Road
+- Road pieces removed because they are not public, by tag value: 300 (access=no 270, access=private 14, motor_vehicle=destination 12, motor_vehicle=no 4)
+- Separate pieces found, and junctions dropped with them: 127 pieces, 324 junctions
+- Junctions that can’t reach UET: 149
+- Distance from the gate to the chosen UET junction: 179 m in a straight line. Every route ends at this junction, so a driver from the west passes the gate just before the end of the route
 
 ## 5. Services We Are Not Using
 
 | Service | Why RouteMates does not need it |
 | --- | --- |
-| MongoDB Atlas | The approved proposal uses SQLite, which needs no account. |
+| MongoDB Atlas | RouteMates uses MySQL. |
 | Cloudflare R2 | Students do not upload files. |
 | Cloudflare Workers | Flask is the only server. |
 | OpenAI | The matching must come from your own algorithms. |
@@ -468,7 +476,7 @@ Write these down for the final report:
 
 At the end of this phase, you should have:
 
-1. `backend/scripts/export_map.py` and `backend/requirements-map.txt`.
+1. `backend/scripts/export_map.py` and `requirements-map.txt`.
 2. `backend/data/nodes.csv`, `edges.csv` and `map_info.csv`, with at least 300 junctions.
 3. `backend/data/areas.csv` from Fareena.
 4. A PythonAnywhere account with a confirmed email.

@@ -2,6 +2,15 @@
 
 Dec 25, 2026 · @Luqman Butt
 
+> **First version:** this page describes the version without accounts, up to commit `2d23772`. The present application has three portals and
+> bookings. See [the architecture](../architecture-update.md). The data structures, variants and hand-calculated cases here are still valid.
+
+> **Updated 26 Dec 2026:** RouteMates now uses NiceGUI, MySQL and Railway. The test cases here still apply. Where this page still says
+> Flask, HTML/CSS/JavaScript or PythonAnywhere, follow [the architecture update](../architecture-update.md).
+
+> **Changed on 26 Dec 2026:** Luqman decided that an AI assistant writes the DSA code. Where this page says that
+> the students write it themselves, that was the earlier plan. See [the DSA guide](../dsa-study-guide.md).
+
 ## What this phase covers
 
 ### Objective
@@ -27,7 +36,7 @@ This section is not in the SaaS example. It comes first because it is what the c
 Run all automatic tests from the main `routemates` folder:
 
 ```
-.venv\Scripts\python -m pytest backend -v
+.venv\Scripts\python -m pytest -v
 ```
 
 ### Small test maps
@@ -88,21 +97,25 @@ Then repeat with about 10 drivers on the real Lahore map. If a variant disagrees
 
 ## 2. Functional Testing
 
+The filled rows in sections 2, 4, 5 and 8 were checked in the real application on 26 December 2026 by the AI assistant, with made-up students
+and a separate test database. Empty rows were not checked by hand. Without internet (all outside addresses blocked in the browser) the results, pins and route still
+appeared, and only the map background was missing.
+
 | Test | Steps | Expected | Actual | Result |
 | --- | --- | --- | --- | --- |
 | F1 Navigation | Open every link in the navigation bar | Right page, and the current link is highlighted |  |  |
-| F2 Add student | Add a rider with correct values | Success message, and the rider is in the list |  |  |
-| F3 Edit student | Change the home of a rider | New area in the list and new pin on the map |  |  |
-| F4 Delete student | Delete, then confirm | The student is gone |  |  |
-| F5 Cancel delete | Delete, then cancel | Nothing changes |  |  |
-| F6 Search | Search an existing and a missing registration number | Student shown; clear “not found” message |  |  |
-| F7 Undo | Undo an add, an edit, a delete and a limit change | Each one is reversed, newest first |  |  |
-| F8 Queue | Add three drivers, then process one at a time | They are served in the order they were added |  |  |
-| F9 Find a match | Choose a driver and press Find Matches | Ranked results with the smallest detour first |  |  |
+| F2 Add student | Add a rider with correct values | Success message, and the rider is in the list | 2099-CS-777 saved with the area Saddar | Pass |
+| F3 Edit student | Change the home of a rider | New area in the list and new pin on the map | Area changed from Shahdara Bagh to Saddar in the list and in MySQL, pin moved | Pass |
+| F4 Delete student | Delete, then confirm | The student is gone | Rider gone from the list, MySQL went from 120 to 119 rows | Pass |
+| F5 Cancel delete | Delete, then cancel | Nothing changes | The Keep button closed the question, the list did not change | Pass |
+| F6 Search | Search an existing and a missing registration number | Student shown; clear “not found” message | 2099-CE-116 shown; 2099-ZZ-1 gave Student not found | Pass |
+| F7 Undo | Undo an add, an edit, a delete and a limit change | Each one is reversed, newest first | By hand: limit change, delete and edit, newest first. Undo of an add: automated test | Pass |
+| F8 Queue | Add three drivers, then process one at a time | They are served in the order they were added | 2099-CE-116, then 2099-CE-16, in the order added | Pass |
+| F9 Find a match | Choose a driver and press Find Matches | Ranked results with the smallest detour first | 5 riders with detours 0.00, 0.00, 0.25, 0.79 and 1.45 km | Pass |
 | F10 Select a match | Select each match | Its route is highlighted on the map |  |  |
-| F11 Detour filter | Lower the highest detour | List and map show only matches within it |  |  |
-| F12 Match details | Open one match | Calculation is correct when done by hand |  |  |
-| F13 Benchmark page | Open it and export the CSV | Values match the saved benchmark file |  |  |
+| F11 Detour filter | Lower the highest detour | List and map show only matches within it | With 0.5 km, 3 of the 5 riders stayed | Pass |
+| F12 Match details | Open one match | Calculation is correct when done by hand | 1135 + 4741 - 5876 = 0 m | Pass |
+| F13 Benchmark page | Open it and export the CSV | Values match the saved benchmark file | Exported file identical to benchmark.csv | Pass |
 
 If a listed screen was not finished, write “Not built” instead of leaving it out.
 
@@ -123,19 +136,19 @@ Decide the highest number of seats yourself, for example 7, and write it in the 
 
 ## 4. Data Correctness & Database Testing
 
-Check the real database, not only the message on the screen. Python can read the file directly. Change the table name if yours is different:
+Check the real database, not only the message on the screen. Open MySQL Workbench and run `SELECT * FROM routemates.students;`, or save a copy as CSV:
 
 ```
-.venv\Scripts\python -m sqlite3 backend/data/routemates.db "SELECT * FROM students"
+.venv\Scripts\python -m backend.scripts.backup_students
 ```
 
 | Test | Expected | Actual | Result |
 | --- | --- | --- | --- |
-| B1 Add a student | The row has exactly the values you typed |  |  |
-| B2 Edit a student | The row changes, and there is no second row |  |  |
-| B3 Delete, then undo | The row disappears, then returns with the same values |  |  |
-| B4 Same registration number twice | Only one row |  |  |
-| B5 Restart the server | All students are still there; the queue and undo history are empty |  |  |
+| B1 Add a student | The row has exactly the values you typed | Name, area, role and junction of 2099-CS-777 as entered | Pass |
+| B2 Edit a student | The row changes, and there is no second row | Row changed, still one row | Pass |
+| B3 Delete, then undo | The row disappears, then returns with the same values | Row of 2099-CE-104 returned with the same values | Pass |
+| B4 Same registration number twice | Only one row | Message that the number already exists, one row | Pass |
+| B5 Restart the server | All students are still there; the queue and undo history are empty | 121 students kept, undo and results empty. Empty queue: automated test | Pass |
 | B6 Road distances | Five routes from different areas to UET, one of them using a one-way road, have about the same length on openstreetmap.org directions and use roads that a car can really drive |  |  |
 
 For B6, small differences are normal, because the map was exported on one day and leaves out service lanes. If you exported with `--roads main`, expect larger differences.
@@ -147,12 +160,12 @@ Test what happens to one part when another part changes.
 | Test | Expected | Actual | Result |
 | --- | --- | --- | --- |
 | P1 Move a rider closer, then match again | The new detour is used, also in variant D |  |  |
-| P2 Delete a rider, then match again | The rider is gone from the results |  |  |
+| P2 Delete a rider, then match again | The rider is gone from the results | 2099-CE-104 gone, the other 4 riders stayed | Pass |
 | P3 Undo that delete, then match again | The rider is back in the results |  |  |
-| P4 Delete a driver who is waiting in the queue | A clear message when the request is processed, no crash |  |  |
+| P4 Delete a driver who is waiting in the queue | A clear message when the request is processed, no crash | Message that the driver was deleted while waiting, request removed | Pass |
 | P5 Change a driver’s seats to 0 | The car is full message appears |  |  |
-| P6 Change R or L after viewing results | A new search uses the new values |  |  |
-| P7 Open old results after a rider is deleted | The page still opens, without an error |  |  |
+| P6 Change R or L after viewing results | A new search uses the new values | R = 0 gave no rider, R = 4 km gave riders again | Pass |
+| P7 Open old results after a rider is deleted | The page still opens, without an error | Old details page still opened | Pass |
 
 ## 6. End-to-End Testing
 
@@ -199,9 +212,9 @@ There is no login, so the login, password and role tests in the example do not a
 
 | Test | Expected | Actual | Result |
 | --- | --- | --- | --- |
-| S1 Name: `<script>alert(1)</script>` | Shown as plain text, nothing runs |  |  |
-| S2 Search: `' OR 1=1 --` | “Not found”, and all students are still there |  |  |
-| S3 Open `/backend/app.py` and `/data/routemates.db` in the browser | 404 for both |  |  |
+| S1 Name: `<script>alert(1)</script>` | Shown as plain text, nothing runs | Shown as plain text in the list | Pass |
+| S2 Search: `' OR 1=1 --` | “Not found”, and all students are still there | Student not found, nothing changed | Pass |
+| S3 Open `/main.py` and `/.env` in the browser | 404 for both | 404 for both | Pass |
 | S4 Cause an error with a wrong value | Clear message, no Python code or file path shown |  |  |
 | S5 Look at the repository on GitHub | No password, database file, real student data or `.venv` |  |  |
 | S6 Open an address that does not exist, on the online website | A plain 404 page, not the Flask debugger |  |  |
@@ -261,16 +274,16 @@ AI may write the benchmark script, because it only measures your functions.
 
 ### Result table
 
-Average per driver:
+Average per driver, measured on 26 December 2026. Charts and explanations: [benchmark results](../benchmark-results.md).
 
 | Variant | Time 50 (ms) | Time 200 (ms) | Time 500 (ms) | Visited 50 | Visited 200 | Visited 500 |
 | --- | --- | --- | --- | --- | --- | --- |
-| A |  |  |  |  |  |  |
-| B |  |  |  |  |  |  |
-| C0 |  |  |  |  |  |  |
-| C1 |  |  |  |  |  |  |
-| C2 |  |  |  |  |  |  |
-| D |  |  |  |  |  |  |
+| A | 4,373.70 | 17,368.83 | 40,408.50 | 386,022 | 1,491,156 | 3,716,459 |
+| B | 78.76 | 77.14 | 76.65 | 7,569 | 7,569 | 7,569 |
+| C0 | 91.84 | 76.85 | 82.42 | 7,569 | 7,569 | 7,569 |
+| C1 | 2.78 | 2.04 | 2.16 | 249 | 249 | 249 |
+| C2 | 1.59 | 1.00 | 1.97 | 143 | 143 | 143 |
+| D | 2.20 | 1.41 | 2.36 | 143 | 143 | 143 |
 
 Make two charts for the report with Matplotlib, as the proposal says: time against students, and visited vertices against students. Under each chart, write two or three sentences about what it shows. Install Matplotlib on the laptop only:
 
@@ -330,7 +343,7 @@ Fix Critical first, then High. With the deadline on Sunday, list Medium and Low 
 
 ### Using AI to fix issues
 
-For pages, Flask and SQLite, AI may fix the code. For `core/`, `algorithms/` and `matching/`, use this prompt and make the change yourself:
+For pages, NiceGUI and MySQL, AI may fix the code. For `core/`, `algorithms/` and `matching/`, use this prompt and make the change yourself:
 
 ```text
 This test fails: [paste the test and the error]

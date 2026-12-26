@@ -1,0 +1,13 @@
+[run]
+branch = True
+source = backend, ui, main
+omit =
+    backend/tests/*
+    backend/benchmark/*
+    backend/scripts/export_map.py
+dynamic_context = test_function
+data_file = ${ROUTEMATES_COVERAGE_FILE-.coverage}
+
+[report]
+exclude_also =
+    if __name__ == "__main__":

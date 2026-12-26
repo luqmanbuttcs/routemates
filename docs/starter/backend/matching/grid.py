@@ -17,5 +17,9 @@ class GridIndex:
         raise NotImplementedError("Phase 6")
 
     def near(self, lat, lon, metres):
-        """Return the students in every cell that touches the circle."""
+        """Return a list of the students in every cell that touches the circle.
+
+        Too many is fine, because the search checks them. Too few is a bug. Do not walk over cells
+        outside the rows and columns that hold students, or a huge radius would never finish.
+        """
         raise NotImplementedError("Phase 6")

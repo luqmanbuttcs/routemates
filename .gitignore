@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.nicegui/
+cache/
+*.sql.gz
+backups/
+*.log
+*.new
+*.old
+.coverage
+.hypothesis/

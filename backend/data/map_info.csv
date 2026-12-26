@@ -1,0 +1,18 @@
+key,value
+export_date,2026-12-26
+roads,main
+distance_m,15000
+uet_gate,Gate 3
+uet_id,1
+uet_junction_offset_m,26
+junctions,7723
+directed_edges,15814
+total_length_m,4361713
+junctions_that_cannot_reach_uet,149
+separate_pieces_found,127
+junctions_dropped_in_other_pieces,324
+road_pieces_removed_not_public,300
+removed access=no,270
+removed access=private,14
+removed motor_vehicle=destination,12
+removed motor_vehicle=no,4

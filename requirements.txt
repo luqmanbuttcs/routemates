@@ -1,0 +1,5 @@
+# Needed to run RouteMates, on the laptop and on Railway. Tested with Python 3.14.11.
+nicegui==4.2.0
+mysql-connector-python==26.10.0
+python-dotenv==1.2.5
+argon2-cffi==25.1.0

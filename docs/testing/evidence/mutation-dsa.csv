@@ -1,0 +1,290 @@
+file,line,mistake,result,noticed by
+backend/algorithms/bfs.py,12,False  ->  True,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/algorithms/bfs.py,12,[False] * len(graph)  ->  [False] + len(graph),noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/algorithms/bfs.py,13,True  ->  False,noticed,test_algorithms.py::test_bfs_single_junction
+backend/algorithms/bfs.py,16,not waiting.is_empty()  ->  waiting.is_empty(),noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/algorithms/bfs.py,19,not reached[neighbour]  ->  reached[neighbour],noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/algorithms/bfs.py,20,True  ->  False,noticed,endless loop
+backend/algorithms/binary_search.py,11,0  ->  1,noticed,test_algorithms.py::test_count_up_to_with_equal_values[-1-0]
+backend/algorithms/binary_search.py,12,1  ->  2,noticed,test_algorithms.py::test_count_up_to_with_equal_values[5-5]
+backend/algorithms/binary_search.py,12,len(sorted_items) - 1  ->  len(sorted_items) + 1,noticed,test_algorithms.py::test_count_up_to_with_equal_values[3-4]
+backend/algorithms/binary_search.py,13,first <= last  ->  first < last,noticed,test_algorithms.py::test_count_up_to_with_equal_values[5-5]
+backend/algorithms/binary_search.py,14,(first + last) // 2  ->  (first + last) * 2,noticed,test_algorithms.py::test_count_up_to_with_equal_values[-1-0]
+backend/algorithms/binary_search.py,14,2  ->  3,noticed,endless loop
+backend/algorithms/binary_search.py,14,first + last  ->  first - last,noticed,test_algorithms.py::test_count_up_to_with_equal_values[1-1]
+backend/algorithms/binary_search.py,15,key(sorted_items[middle]) <= limit  ->  key(sorted_items[middle]) < limit,noticed,test_algorithms.py::test_count_up_to_with_equal_values[1-1]
+backend/algorithms/binary_search.py,16,1  ->  2,noticed,test_algorithms.py::test_count_up_to_with_equal_values[1-1]
+backend/algorithms/binary_search.py,16,middle + 1  ->  middle - 1,noticed,endless loop
+backend/algorithms/binary_search.py,18,1  ->  2,noticed,test_dsa_contracts.py::test_count_up_to[P-068]
+backend/algorithms/binary_search.py,18,middle - 1  ->  middle + 1,noticed,endless loop
+backend/algorithms/dijkstra.py,28,[INFINITY] * len(graph)  ->  [INFINITY] + len(graph),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,29,[INFINITY] * len(graph)  ->  [INFINITY] + len(graph),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,30,False  ->  True,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,30,[False] * len(graph)  ->  [False] + len(graph),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,31,[None] * len(graph)  ->  [None] + len(graph),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,32,0  ->  1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,34,0  ->  1,noticed,endless loop
+backend/algorithms/dijkstra.py,36,0  ->  1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,37,not heap.is_empty()  ->  heap.is_empty(),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,40,continue  ->  pass,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/algorithms/dijkstra.py,41,distance > radius  ->  distance >= radius,noticed,test_algorithms.py::test_radius_includes_the_limit_and_leaves_the_rest_unknown
+backend/algorithms/dijkstra.py,42,break  ->  pass,noticed,test_algorithms.py::test_radius_includes_the_limit_and_leaves_the_rest_unknown
+backend/algorithms/dijkstra.py,43,True  ->  False,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/algorithms/dijkstra.py,45,1  ->  2,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,45,visited_count += 1  ->  visited_count -= 1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,46,wanted is not None  ->  wanted is None,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,46,wanted is not None and wanted[vertex]  ->  wanted is not None or wanted[vertex],noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,47,1  ->  2,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,47,missing -= 1  ->  missing += 1,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,48,0  ->  1,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,48,missing == 0  ->  missing != 0,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,49,break  ->  pass,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,50,distance + to_uet[vertex]  ->  distance - to_uet[vertex],noticed,test_algorithms.py::test_pruning_settles_a_junction_but_does_not_continue_from_it
+backend/algorithms/dijkstra.py,50,distance + to_uet[vertex] - to_uet[source]  ->  distance + to_uet[vertex] + to_uet[source],noticed,test_algorithms.py::test_pruning_settles_a_junction_but_does_not_continue_from_it
+backend/algorithms/dijkstra.py,50,distance + to_uet[vertex] - to_uet[source] > detour_limit  ->  distance + to_uet[vertex] - to_uet[source] >= detour_limit,noticed,test_algorithms.py::test_pruning_settles_a_junction_but_does_not_continue_from_it
+backend/algorithms/dijkstra.py,50,to_uet is not None  ->  to_uet is None,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,50,to_uet is not None and distance + to_uet[vertex] - to_uet[source] > detour_limit  ->  to_uet is not None or distance + to_uet[vertex] - to_uet[source] > detour_limit,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,51,continue  ->  pass,noticed,test_algorithms.py::test_pruning_settles_a_junction_but_does_not_continue_from_it
+backend/algorithms/dijkstra.py,53,distance + metres  ->  distance - metres,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,54,through_here < best[neighbour]  ->  through_here <= best[neighbour],noticed,endless loop
+backend/algorithms/dijkstra.py,63,0  ->  1,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,64,marks is not None  ->  marks is None,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/algorithms/dijkstra.py,67,1  ->  2,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,67,count += 1  ->  count -= 1,noticed,test_algorithms.py::test_early_stop_waits_until_the_wanted_junction_is_settled
+backend/algorithms/dijkstra.py,79,previous[vertex] is not None  ->  previous[vertex] is None,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/algorithms/dijkstra.py,83,not backwards.is_empty()  ->  backwards.is_empty(),noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/algorithms/haversine.py,4,6371009  ->  6371010,noticed,test_dsa_mutants.py::test_p053_opposite_ends_of_the_earth
+backend/algorithms/haversine.py,11,(second - first) / 2  ->  (second - first) * 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,11,2  ->  3,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,11,second - first  ->  second + first,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,12,2  ->  3,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,12,lon2 - lon1  ->  lon2 + lon1,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,12,math.radians(lon2 - lon1) / 2  ->  math.radians(lon2 - lon1) * 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,2  ->  3,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,2  ->  3,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,half_height ** 2  ->  half_height * 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,half_height ** 2 + math.cos(first) * math.cos(second) * half_width ** 2  ->  half_height ** 2 - math.cos(first) * math.cos(second) * half_width ** 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,half_width ** 2  ->  half_width * 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,math.cos(first) * math.cos(second)  ->  math.cos(first) + math.cos(second),noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,13,math.cos(first) * math.cos(second) * half_width ** 2  ->  math.cos(first) * math.cos(second) + half_width ** 2,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,14,1.0  ->  2.0,SURVIVED,
+backend/algorithms/haversine.py,14,2  ->  3,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,14,2 * EARTH_RADIUS_METRES  ->  2 + EARTH_RADIUS_METRES,noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/haversine.py,14,"2 * EARTH_RADIUS_METRES * math.asin(math.sqrt(min(1.0, part)))  ->  2 * EARTH_RADIUS_METRES + math.asin(math.sqrt(min(1.0, part)))",noticed,test_algorithms.py::test_haversine_known_distances
+backend/algorithms/merge_sort.py,15,0  ->  1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,15,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,15,len(result) - 1  ->  len(result) + 1,SURVIVED,
+backend/algorithms/merge_sort.py,21,first >= last  ->  first > last,noticed,test_algorithms.py::test_merge_sort_small_lists[values1]
+backend/algorithms/merge_sort.py,23,(first + last) // 2  ->  (first + last) * 2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,23,2  ->  3,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,23,first + last  ->  first - last,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,25,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values5]
+backend/algorithms/merge_sort.py,25,middle + 1  ->  middle - 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,31,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,31,middle + 1  ->  middle - 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,32,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,32,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,32,last + 1  ->  last - 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,32,middle + 1  ->  middle - 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,33,0  ->  1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,34,0  ->  1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,36,i < len(left)  ->  i <= len(left),noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,36,i < len(left) and j < len(right)  ->  i < len(left) or j < len(right),noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,36,j < len(right)  ->  j <= len(right),noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,37,key(left[i]) <= key(right[j])  ->  key(left[i]) < key(right[j]),noticed,test_algorithms.py::test_merge_sort_is_stable
+backend/algorithms/merge_sort.py,39,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values4]
+backend/algorithms/merge_sort.py,39,i += 1  ->  i -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,42,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values5]
+backend/algorithms/merge_sort.py,42,j += 1  ->  j -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,43,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,43,place += 1  ->  place -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,44,i < len(left)  ->  i <= len(left),noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,46,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values5]
+backend/algorithms/merge_sort.py,46,i += 1  ->  i -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,47,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values5]
+backend/algorithms/merge_sort.py,47,place += 1  ->  place -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values5]
+backend/algorithms/merge_sort.py,48,j < len(right)  ->  j <= len(right),noticed,test_algorithms.py::test_merge_sort_small_lists[values2]
+backend/algorithms/merge_sort.py,50,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values4]
+backend/algorithms/merge_sort.py,50,j += 1  ->  j -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values3]
+backend/algorithms/merge_sort.py,51,1  ->  2,noticed,test_algorithms.py::test_merge_sort_small_lists[values4]
+backend/algorithms/merge_sort.py,51,place += 1  ->  place -= 1,noticed,test_algorithms.py::test_merge_sort_small_lists[values4]
+backend/core/circular_queue.py,13,16  ->  17,SURVIVED,
+backend/core/circular_queue.py,15,1  ->  2,noticed,test_dsa_properties.py::test_queue_is_first_in_first_out
+backend/core/circular_queue.py,15,capacity < 1  ->  capacity <= 1,noticed,test_dsa_properties.py::test_queue_is_first_in_first_out
+backend/core/circular_queue.py,16,raise ValueError('A queue needs at least one place')  ->  pass,noticed,test_structures.py::test_structures_refuse_wrong_input
+backend/core/circular_queue.py,17,[None] * capacity  ->  [None] + capacity,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,18,0  ->  1,noticed,test_dsa_contracts.py::test_o041_to_o050_queue_with_two_places
+backend/core/circular_queue.py,19,0  ->  1,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,23,self.count == len(self.places)  ->  self.count != len(self.places),noticed,test_matching.py::test_random_maps_against_networkx[a]
+backend/core/circular_queue.py,25,(self.front + self.count) % len(self.places)  ->  (self.front + self.count) // len(self.places),noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,25,self.front + self.count  ->  self.front - self.count,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,27,1  ->  2,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,27,self.count += 1  ->  self.count -= 1,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,32,raise IndexError('The queue is empty')  ->  pass,noticed,test_structures.py::test_queue_dequeue_when_empty
+backend/core/circular_queue.py,35,(self.front + 1) % len(self.places)  ->  (self.front + 1) // len(self.places),noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,35,1  ->  2,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,35,self.front + 1  ->  self.front - 1,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,36,1  ->  2,noticed,test_algorithms.py::test_bfs_second_map_separate_piece
+backend/core/circular_queue.py,36,self.count -= 1  ->  self.count += 1,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,41,2  ->  3,noticed,test_dsa_contracts.py::test_o041_to_o050_queue_with_two_places
+backend/core/circular_queue.py,41,2 * len(self.places)  ->  2 + len(self.places),noticed,test_dsa_mutants.py::test_o038_o047_table_and_queue_double_when_they_grow
+backend/core/circular_queue.py,41,[None] * (2 * len(self.places))  ->  [None] + 2 * len(self.places),noticed,test_structures.py::test_queue_order_when_it_grows_after_wrapping
+backend/core/circular_queue.py,43,(self.front + position) % len(self.places)  ->  (self.front + position) // len(self.places),noticed,test_structures.py::test_queue_order_when_it_grows_after_wrapping
+backend/core/circular_queue.py,43,self.front + position  ->  self.front - position,noticed,test_structures.py::test_queue_order_when_it_grows_after_wrapping
+backend/core/circular_queue.py,45,0  ->  1,noticed,test_structures.py::test_queue_order_when_it_grows_after_wrapping
+backend/core/circular_queue.py,49,0  ->  1,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/circular_queue.py,49,self.count == 0  ->  self.count != 0,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/graph.py,24,0  ->  1,noticed,test_dsa_contracts.py
+backend/core/graph.py,24,0  ->  1,noticed,test_dsa_contracts.py
+backend/core/graph.py,24,0 <= end < len(self)  ->  0 < end < len(self),noticed,test_dsa_contracts.py
+backend/core/graph.py,24,0 <= start < len(self)  ->  0 < start < len(self),noticed,test_dsa_contracts.py
+backend/core/graph.py,24,0 <= start < len(self) and 0 <= end < len(self)  ->  0 <= start < len(self) or 0 <= end < len(self),noticed,test_structures.py::test_structures_refuse_wrong_input
+backend/core/graph.py,24,not (0 <= start < len(self) and 0 <= end < len(self))  ->  0 <= start < len(self) and 0 <= end < len(self),noticed,test_dsa_contracts.py
+backend/core/graph.py,25,raise IndexError('A road must join two junctions of this graph')  ->  pass,noticed,test_structures.py::test_structures_refuse_wrong_input
+backend/core/graph.py,26,0  ->  1,noticed,test_dsa_contracts.py
+backend/core/graph.py,26,metres < 0  ->  metres <= 0,noticed,test_dsa_contracts.py
+backend/core/graph.py,27,raise ValueError('A road cannot have a negative length')  ->  pass,noticed,test_structures.py::test_structures_refuse_wrong_input
+backend/core/hash_table.py,9,31  ->  32,SURVIVED,
+backend/core/hash_table.py,11,2147483647  ->  2147483648,SURVIVED,
+backend/core/hash_table.py,12,2  ->  3,noticed,test_dsa_contracts.py::test_o038_table_grows_exactly_above_two_per_bucket
+backend/core/hash_table.py,21,key % LARGE_PRIME  ->  key // LARGE_PRIME,noticed,test_dsa_contracts.py::test_keys_that_look_alike
+backend/core/hash_table.py,22,7  ->  8,SURVIVED,
+backend/core/hash_table.py,25,(number * MULTIPLIER + ord(character)) % LARGE_PRIME  ->  (number * MULTIPLIER + ord(character)) // LARGE_PRIME,noticed,test_dsa_contracts.py::test_keys_that_look_alike
+backend/core/hash_table.py,25,number * MULTIPLIER  ->  number + MULTIPLIER,noticed,test_dsa_contracts.py::test_keys_that_look_alike
+backend/core/hash_table.py,25,number * MULTIPLIER + ord(character)  ->  number * MULTIPLIER - ord(character),SURVIVED,
+backend/core/hash_table.py,29,(number * MULTIPLIER + key_to_number(part)) % LARGE_PRIME  ->  (number * MULTIPLIER + key_to_number(part)) // LARGE_PRIME,noticed,test_dsa_mutants.py::test_o040_keys_are_spread_over_the_buckets[cells
+backend/core/hash_table.py,29,number * MULTIPLIER  ->  number + MULTIPLIER,noticed,test_dsa_mutants.py::test_o040_keys_are_spread_over_the_buckets[cells
+backend/core/hash_table.py,29,number * MULTIPLIER + key_to_number(part)  ->  number * MULTIPLIER - key_to_number(part),SURVIVED,
+backend/core/hash_table.py,31,"raise TypeError('A key must be a text, a whole number or a tuple of these')  ->  pass",SURVIVED,
+backend/core/hash_table.py,45,16  ->  17,SURVIVED,
+backend/core/hash_table.py,47,1  ->  2,noticed,test_structures.py::test_table_with_one_bucket_still_works
+backend/core/hash_table.py,47,capacity < 1  ->  capacity <= 1,noticed,test_structures.py::test_table_with_one_bucket_still_works
+backend/core/hash_table.py,48,raise ValueError('A hash table needs at least one bucket')  ->  pass,noticed,test_structures.py::test_structures_refuse_wrong_input
+backend/core/hash_table.py,50,0  ->  1,noticed,test_structures.py::test_table_put_get_replace
+backend/core/hash_table.py,61,key_to_number(key) % len(self.buckets)  ->  key_to_number(key) // len(self.buckets),noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/hash_table.py,66,item.key == key  ->  item.key != key,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/hash_table.py,67,entry is not None  ->  entry is None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/hash_table.py,71,1  ->  2,noticed,test_structures.py::test_table_put_get_replace
+backend/core/hash_table.py,71,self.size += 1  ->  self.size -= 1,noticed,test_structures.py::test_table_put_get_replace
+backend/core/hash_table.py,72,MAX_LOAD * len(self.buckets)  ->  MAX_LOAD + len(self.buckets),noticed,test_dsa_contracts.py::test_o035_o036_o037_o040_every_key_in_one_chain
+backend/core/hash_table.py,72,self.size > MAX_LOAD * len(self.buckets)  ->  self.size >= MAX_LOAD * len(self.buckets),noticed,test_dsa_contracts.py::test_o038_table_grows_exactly_above_two_per_bucket
+backend/core/hash_table.py,77,item.key == key  ->  item.key != key,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/hash_table.py,78,entry is None  ->  entry is not None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/hash_table.py,83,item.key == key  ->  item.key != key,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,84,entry is None  ->  entry is not None,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,85,raise KeyError(key)  ->  pass,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,86,item is entry  ->  item is not entry,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,87,1  ->  2,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,87,self.size -= 1  ->  self.size += 1,noticed,test_structures.py::test_table_remove
+backend/core/hash_table.py,93,2  ->  3,noticed,test_dsa_contracts.py::test_o038_table_grows_exactly_above_two_per_bucket
+backend/core/hash_table.py,93,2 * len(old_buckets)  ->  2 + len(old_buckets),noticed,test_dsa_mutants.py::test_o038_o047_table_and_queue_double_when_they_grow
+backend/core/linked_list.py,22,0  ->  1,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,27,1  ->  2,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,27,self.size += 1  ->  self.size -= 1,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,36,current is not None  ->  current is None,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/core/linked_list.py,36,current is not None and (not matches(current.value))  ->  current is not None or not matches(current.value),noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,36,not matches(current.value)  ->  matches(current.value),noticed,endless loop
+backend/core/linked_list.py,39,current is None  ->  current is not None,noticed,endless loop
+backend/core/linked_list.py,40,False  ->  True,noticed,test_structures.py::test_list_remove_says_whether_it_removed
+backend/core/linked_list.py,41,before is None  ->  before is not None,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,45,1  ->  2,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,45,self.size -= 1  ->  self.size += 1,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/linked_list.py,46,True  ->  False,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/core/linked_list.py,51,current is not None  ->  current is None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/core/linked_list.py,60,current is not None  ->  current is None,noticed,test_algorithms.py::test_bfs_first_map_only_junction_6_cannot_reach_uet
+backend/core/min_heap.py,19,1  ->  2,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/core/min_heap.py,19,len(self.items) - 1  ->  len(self.items) + 1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,27,raise IndexError('The heap is empty')  ->  pass,SURVIVED,
+backend/core/min_heap.py,28,0  ->  1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,30,not self.is_empty()  ->  self.is_empty(),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,31,0  ->  1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,32,0  ->  1,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,37,0  ->  1,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/core/min_heap.py,37,position > 0  ->  position >= 0,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/core/min_heap.py,38,(position - 1) // 2  ->  (position - 1) * 2,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,38,1  ->  2,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/core/min_heap.py,38,2  ->  3,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[25]
+backend/core/min_heap.py,38,position - 1  ->  position + 1,noticed,test_algorithms.py::test_dijkstra_counts_a_junction_once_even_with_old_heap_entries
+backend/core/min_heap.py,39,0  ->  1,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,39,0  ->  1,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,39,self.items[parent][0] <= self.items[position][0]  ->  self.items[parent][0] < self.items[position][0],SURVIVED,
+backend/core/min_heap.py,46,True  ->  False,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,1  ->  2,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2  ->  3,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2  ->  3,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2  ->  3,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2 * position  ->  2 + position,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2 * position  ->  2 + position,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,48,2 * position + 1  ->  2 * position - 1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,48,2 * position + 2  ->  2 * position - 2,noticed,endless loop
+backend/core/min_heap.py,49,0  ->  1,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,49,0  ->  1,noticed,test_algorithms.py::test_dijkstra_bfs_and_path_on_random_maps[0]
+backend/core/min_heap.py,49,child < len(self.items)  ->  child <= len(self.items),noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,49,child < len(self.items) and self.items[child][0] < self.items[smallest][0]  ->  child < len(self.items) or self.items[child][0] < self.items[smallest][0],noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,49,self.items[child][0] < self.items[smallest][0]  ->  self.items[child][0] <= self.items[smallest][0],SURVIVED,
+backend/core/min_heap.py,51,smallest == position  ->  smallest != position,noticed,endless loop
+backend/core/min_heap.py,62,0  ->  1,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/min_heap.py,62,len(self.items) == 0  ->  len(self.items) != 0,noticed,test_algorithms.py::test_dijkstra_first_map_from_the_driver
+backend/core/stack.py,25,True  ->  False,noticed,endless loop
+backend/core/stack.py,31,raise IndexError('The stack is empty')  ->  pass,noticed,test_structures.py::test_stack_pop_when_empty
+backend/core/stack.py,36,0  ->  1,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/core/stack.py,36,len(self.values) == 0  ->  len(self.values) != 0,noticed,test_algorithms.py::test_path_gives_road_numbers_in_travel_order
+backend/matching/detour.py,6,driver_to_passenger + passenger_to_uet  ->  driver_to_passenger - passenger_to_uet,noticed,test_algorithms.py::test_detour_of_the_first_map[2000-12800-800]
+backend/matching/detour.py,6,driver_to_passenger + passenger_to_uet - driver_to_uet  ->  driver_to_passenger + passenger_to_uet + driver_to_uet,noticed,test_algorithms.py::test_detour_of_the_first_map[2000-12800-800]
+backend/matching/grid.py,11,1000  ->  1001,SURVIVED,
+backend/matching/grid.py,12,31.5  ->  32.5,SURVIVED,
+backend/matching/grid.py,13,CELL_METRES / EARTH_RADIUS_METRES  ->  CELL_METRES * EARTH_RADIUS_METRES,noticed,test_dsa_mutants.py::test_a_length_that_was_rounded_down_never_loses_a_rider[a]
+backend/matching/grid.py,14,CELL_LATITUDE / math.cos(math.radians(MAP_LATITUDE))  ->  CELL_LATITUDE * math.cos(math.radians(MAP_LATITUDE)),SURVIVED,
+backend/matching/grid.py,19,lat / CELL_LATITUDE  ->  lat * CELL_LATITUDE,noticed,test_dsa_mutants.py::test_no_search_when_nobody_is_near[d]
+backend/matching/grid.py,24,lon / CELL_LONGITUDE  ->  lon * CELL_LONGITUDE,SURVIVED,
+backend/matching/grid.py,29,metres / EARTH_RADIUS_METRES  ->  metres * EARTH_RADIUS_METRES,SURVIVED,
+backend/matching/grid.py,30,2  ->  3,SURVIVED,
+backend/matching/grid.py,30,abs(math.radians(lat)) + angle  ->  abs(math.radians(lat)) - angle,noticed,test_matching.py::test_grid_with_a_huge_radius_is_quick
+backend/matching/grid.py,30,abs(math.radians(lat)) + angle >= math.pi / 2  ->  abs(math.radians(lat)) + angle > math.pi / 2,SURVIVED,
+backend/matching/grid.py,30,math.pi / 2  ->  math.pi * 2,noticed,test_matching.py::test_grid_with_a_huge_radius_is_quick
+backend/matching/grid.py,31,360  ->  361,SURVIVED,
+backend/matching/grid.py,32,math.sin(angle) / math.cos(math.radians(lat))  ->  math.sin(angle) * math.cos(math.radians(lat)),noticed,test_matching.py::test_grid_never_misses_someone_inside_the_circle
+backend/matching/grid.py,49,students is None  ->  students is not None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,53,self.first_row is None  ->  self.first_row is not None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,66,not students.remove(lambda other: other.registration_number == number)  ->  students.remove(lambda other: other.registration_number == number),noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,66,other.registration_number == number  ->  other.registration_number != number,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,66,students is None  ->  students is not None,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,66,students is None or not students.remove(lambda other: other.registration_number == number)  ->  students is None and (not students.remove(lambda other: other.registration_number == number)),noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,67,raise ValueError(f'{number} is not in this cell of the grid')  ->  pass,noticed,test_matching.py::test_grid_refuses_to_remove_someone_who_is_not_there
+backend/matching/grid.py,68,0  ->  1,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,68,len(students) == 0  ->  len(students) != 0,noticed,test_matching.py::test_grid_keeps_two_students_in_one_cell_and_removes_one
+backend/matching/grid.py,78,self.first_row is None  ->  self.first_row is not None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,80,metres / EARTH_RADIUS_METRES  ->  metres * EARTH_RADIUS_METRES,noticed,test_dsa_mutants.py::test_no_search_when_nobody_is_near[d]
+backend/matching/grid.py,82,1  ->  2,SURVIVED,
+backend/matching/grid.py,82,lat + up  ->  lat - up,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,82,lat - up  ->  lat + up,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,82,"min(row_of(lat + up), self.last_row) + 1  ->  min(row_of(lat + up), self.last_row) - 1",noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,83,lon - side  ->  lon + side,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,84,1  ->  2,SURVIVED,
+backend/matching/grid.py,84,lon + side  ->  lon - side,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/grid.py,84,"min(column_of(lon + side), self.last_column) + 1  ->  min(column_of(lon + side), self.last_column) - 1",noticed,test_matching.py::test_hand_calculated_cases[D4-d]
+backend/matching/grid.py,86,students is not None  ->  students is None,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/variants.py,28,10  ->  11,SURVIVED,
+backend/matching/variants.py,33,onward == INFINITY  ->  onward != INFINITY,noticed,test_matching.py::test_hand_calculated_cases[D1-a]
+backend/matching/variants.py,33,pickup == INFINITY  ->  pickup != INFINITY,noticed,test_matching.py::test_hand_calculated_cases[D1-a]
+backend/matching/variants.py,33,pickup == INFINITY or onward == INFINITY  ->  pickup == INFINITY and onward == INFINITY,SURVIVED,
+backend/matching/variants.py,36,extra > detour_limit  ->  extra >= detour_limit,noticed,test_matching.py::test_hand_calculated_cases[D2-a]
+backend/matching/variants.py,36,pickup > radius  ->  pickup >= radius,noticed,test_matching.py::test_hand_calculated_cases[D4-a]
+backend/matching/variants.py,36,pickup > radius or extra > detour_limit  ->  pickup > radius and extra > detour_limit,noticed,test_matching.py::test_hand_calculated_cases[D1-a]
+backend/matching/variants.py,52,match is not None  ->  match is None,noticed,test_matching.py::test_hand_calculated_cases[D1-b]
+backend/matching/variants.py,66,visited += visited_here  ->  visited -= visited_here,noticed,test_matching.py::test_hand_calculated_cases[D1-a]
+backend/matching/variants.py,69,match is not None  ->  match is None,noticed,test_matching.py::test_hand_calculated_cases[D1-a]
+backend/matching/variants.py,93,radius + ROUNDING_METRES  ->  radius - ROUNDING_METRES,noticed,test_matching.py::test_hand_calculated_cases[D9-c0]
+backend/matching/variants.py,93,straight <= radius + ROUNDING_METRES  ->  straight < radius + ROUNDING_METRES,SURVIVED,
+backend/matching/variants.py,95,0  ->  1,noticed,test_matching.py::test_hand_calculated_cases[D9-c0]
+backend/matching/variants.py,95,len(near) == 0  ->  len(near) != 0,noticed,test_matching.py::test_hand_calculated_cases[D1-c0]
+backend/matching/variants.py,96,0  ->  1,noticed,test_dsa_mutants.py::test_no_search_when_nobody_is_near[c0]
+backend/matching/variants.py,127,radius + ROUNDING_METRES  ->  radius - ROUNDING_METRES,noticed,test_dsa_mutants.py::test_a_length_that_was_rounded_down_never_loses_a_rider[d]
+backend/matching/variants.py,128,False  ->  True,noticed,test_dsa_mutants.py::test_visited_junctions_are_counted_exactly
+backend/matching/variants.py,128,[False] * len(road_map.graph)  ->  [False] + len(road_map.graph),noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/variants.py,129,False  ->  True,noticed,test_dsa_mutants.py::test_no_search_when_nobody_is_near[d]
+backend/matching/variants.py,131,road_map.to_uet[passenger.vertex] != INFINITY  ->  road_map.to_uet[passenger.vertex] == INFINITY,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/variants.py,132,True  ->  False,noticed,test_dsa_mutants.py::test_visited_junctions_are_counted_exactly
+backend/matching/variants.py,133,True  ->  False,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/variants.py,134,not anyone  ->  anyone,noticed,test_matching.py::test_hand_calculated_cases[D1-d]
+backend/matching/variants.py,135,0  ->  1,noticed,test_dsa_mutants.py::test_no_search_when_nobody_is_near[d]

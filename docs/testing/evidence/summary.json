@@ -1,0 +1,122 @@
+{
+ "modules": [
+  "| Module | Scenarios | Passed | Failed | Blocked | Not Run |",
+  "| --- | --- | --- | --- | --- | --- |",
+  "| Authentication | 27 | 27 | 0 | 0 | 0 |",
+  "| UET Email Validation | 26 | 26 | 0 | 0 | 0 |",
+  "| Account Management | 20 | 20 | 0 | 0 | 0 |",
+  "| Authorization | 24 | 24 | 0 | 0 | 0 |",
+  "| Student Portal | 39 | 39 | 0 | 0 | 0 |",
+  "| Driver Portal | 39 | 39 | 0 | 0 | 0 |",
+  "| Car and Motorcycle | 34 | 34 | 0 | 0 | 0 |",
+  "| Ride Requests | 18 | 17 | 0 | 0 | 1 |",
+  "| Ride Offers | 41 | 41 | 0 | 0 | 0 |",
+  "| Matching | 52 | 51 | 0 | 0 | 1 |",
+  "| Routing and Map | 40 | 40 | 0 | 0 | 0 |",
+  "| Booking | 19 | 19 | 0 | 0 | 0 |",
+  "| Seat Management | 19 | 19 | 0 | 0 | 0 |",
+  "| DSA Structures | 69 | 65 | 0 | 0 | 4 |",
+  "| Algorithms | 74 | 74 | 0 | 0 | 0 |",
+  "| Database | 31 | 31 | 0 | 0 | 0 |",
+  "| Security | 40 | 40 | 0 | 0 | 0 |",
+  "| UI/UX | 37 | 35 | 0 | 1 | 1 |",
+  "| Concurrency | 13 | 13 | 0 | 0 | 0 |",
+  "| Local Setup | 41 | 39 | 0 | 0 | 2 |",
+  "| **Total** | 703 | 693 | 0 | 1 | 9 |",
+  ""
+ ],
+ "pytest": {
+  "PASS": 923
+ },
+ "coverage": [
+  [
+   "DSA (core, algorithms, matching)",
+   "465 of 466",
+   "99.8 %",
+   "165 of 166",
+   "99.4 %"
+  ],
+  [
+   "Accounts and permissions",
+   "313 of 315",
+   "99.4 %",
+   "80 of 82",
+   "97.6 %"
+  ],
+  [
+   "Bookings and matching service",
+   "361 of 362",
+   "99.7 %",
+   "119 of 120",
+   "99.2 %"
+  ],
+  [
+   "All services",
+   "907 of 911",
+   "99.6 %",
+   "251 of 254",
+   "98.8 %"
+  ],
+  [
+   "Storage",
+   "182 of 183",
+   "99.5 %",
+   "67 of 70",
+   "95.7 %"
+  ],
+  [
+   "Scripts",
+   "268 of 271",
+   "98.9 %",
+   "67 of 68",
+   "98.5 %"
+  ],
+  [
+   "User interface",
+   "1493 of 1522",
+   "98.1 %",
+   "305 of 334",
+   "91.3 %"
+  ],
+  [
+   "Everything",
+   "3397 of 3439",
+   "98.8 %",
+   "857 of 896",
+   "95.6 %"
+  ]
+ ],
+ "components": 485,
+ "untested": [
+  "backend/benchmark/make_charts.py: draw",
+  "backend/benchmark/make_charts.py: label_ends",
+  "backend/benchmark/make_charts.py: main",
+  "backend/benchmark/run_benchmark.py: make_person",
+  "backend/benchmark/run_benchmark.py: simple",
+  "backend/benchmark/run_benchmark.py: measure",
+  "backend/benchmark/run_benchmark.py: main",
+  "backend/scripts/export_map.py: road_filter",
+  "backend/scripts/export_map.py: closed_by",
+  "backend/scripts/export_map.py: download",
+  "backend/scripts/export_map.py: metres_from_gate",
+  "backend/scripts/export_map.py: show_junctions",
+  "backend/scripts/export_map.py: text",
+  "backend/scripts/export_map.py: road_points",
+  "backend/scripts/export_map.py: save_together",
+  "backend/scripts/export_map.py: save"
+ ],
+ "browsers": {
+  "chrome": [
+   66,
+   66,
+   501,
+   501
+  ],
+  "edge": [
+   66,
+   66,
+   501,
+   501
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+....................................F................F.F....F..F.....    [100%]
+================================== FAILURES ===================================
+_ test_whole_number_is_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] _
+backend\tests\qa\test_inputs.py:47: in test_whole_number_is_refused
+    checks.whole_number(value, "It", 1, 7)
+backend\services\checks.py:60: in whole_number
+    number = float(value)
+             ^^^^^^^^^^^^
+E   OverflowError: int too large to convert to float
+_ test_kilometres_are_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] _
+backend\tests\qa\test_inputs.py:62: in test_kilometres_are_refused
+    checks.metres(value, "R", 30000)
+backend\services\checks.py:71: in metres
+    number = float(kilometres)
+             ^^^^^^^^^^^^^^^^^
+E   OverflowError: int too large to convert to float
+________________ test_checks_answer_rubbish_with_a_user_error _________________
+  + Exception Group Traceback (most recent call last):
+  |   File "...\backend\tests\qa\test_inputs.py", line 66, in test_checks_answer_rubbish_with_a_user_error
+  |     @given(st.sampled_from(["text", "student_email", "whole_number", "metres", "departure"]), rubbish)
+  |                    ^^^
+  | ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "...\backend\tests\qa\test_inputs.py", line 70, in test_checks_answer_rubbish_with_a_user_error
+    |     getattr(checks, name)(value, *more)
+    |     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+    |   File "...\backend\services\checks.py", line 71, in metres
+    |     number = float(kilometres)
+    | OverflowError: int too large to convert to float
+    | Failing test case: test_checks_answer_rubbish_with_a_user_error(
+    |     name='metres',
+    |     value=10_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000,
+    | )
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "...\backend\tests\qa\test_inputs.py", line 70, in test_checks_answer_rubbish_with_a_user_error
+    |     getattr(checks, name)(value, *more)
+    |     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+    |   File "...\backend\services\checks.py", line 60, in whole_number
+    |     number = float(value)
+    | OverflowError: int too large to convert to float
+    | Failing test case: test_checks_answer_rubbish_with_a_user_error(
+    |     name='whole_number',
+    |     value=10_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000,
+    | )
+    +------------------------------------
+_________ test_t008_t009_a_time_with_a_zone_is_changed_to_lahore_time _________
+backend\tests\qa\test_inputs.py:124: in test_t008_t009_a_time_with_a_zone_is_changed_to_lahore_time
+    assert checks.departure(utc) == datetime(2028, 2, 29, 7, 30)
+E   assert datetime.datetime(2028, 2, 29, 2, 30) == datetime.datetime(2028, 2, 29, 7, 30)
+E    +  where datetime.datetime(2028, 2, 29, 2, 30) = <function departure at 0x0000013371FA09E0>(datetime.datetime(2028, 2, 29, 2, 30, tzinfo=datetime.timezone.utc))
+E    +    where <function departure at 0x0000013371FA09E0> = checks.departure
+E    +  and   datetime.datetime(2028, 2, 29, 7, 30) = datetime(2028, 2, 29, 7, 30)
+_____________________ test_offer_and_request_with_rubbish _____________________
+backend\tests\qa\test_inputs.py:145: in test_offer_and_request_with_rubbish
+    @given(junction=rubbish, label=rubbish, departure=rubbish, seats=rubbish, radius=rubbish, detour=rubbish)
+                   ^^^^^^^^^^^^^^^
+backend\tests\qa\test_inputs.py:153: in test_offer_and_request_with_rubbish
+    action()
+backend\tests\qa\test_inputs.py:149: in <lambda>
+    lambda: rides.publish_offer(driver, DRIVER_HOME, label, world.departure, seats, radius, detour),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\storage\database.py:116: in run
+    return action(*values, **named)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+backend\services\rides.py:54: in publish_offer
+    values = check_offer(junction_id, label, departure, radius_km, detour_km)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\services\rides.py:47: in check_offer
+    checks.metres(radius_km, "R, the pickup distance,", config.MAX_RADIUS_METRES),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\services\checks.py:71: in metres
+    number = float(kilometres)
+             ^^^^^^^^^^^^^^^^^
+E   OverflowError: int too large to convert to float
+E   Failing test case: test_offer_and_request_with_rubbish(
+E       # The test always failed when commented parts were varied together.
+E       shared_world=(<backend.tests.app.conftest.World object at 0x0000013373CFAF90>,
+E        613,
+E        614),
+E       junction=None,  # or any other generated value
+E       label=True,
+E       departure=None,  # or any other generated value
+E       seats=None,  # or any other generated value
+E       radius=10_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000_000,
+E       detour=None,  # or any other generated value
+E   )
+=========================== short test summary info ===========================
+FAILED backend/tests/qa/test_inputs.py::test_whole_number_is_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+FAILED backend/tests/qa/test_inputs.py::test_kilometres_are_refused[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+FAILED backend/tests/qa/test_inputs.py::test_checks_answer_rubbish_with_a_user_error
+FAILED backend/tests/qa/test_inputs.py::test_t008_t009_a_time_with_a_zone_is_changed_to_lahore_time
+FAILED backend/tests/qa/test_inputs.py::test_offer_and_request_with_rubbish
+5 failed, 64 passed in 79.75s (0:01:19)
